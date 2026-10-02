@@ -1,6 +1,4 @@
-# Manual do Usuário / User Manual — Template LaTeX SBC (2026)
-# Manual do Usuário / User Manual — Template LaTeX SBC (2026)
-
+# Manual do Usuário / User Manual — Template LaTeX SBC 
 > **Sociedade Brasileira de Computação (SBC)**  
 > Versão Oficial / Official Release: **2026**  
 > Conformidade com Acessibilidade Universal / Universal Accessibility Compliance: **WCAG 2.2 Nível AA & ABNT NBR 17225**
