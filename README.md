@@ -62,7 +62,7 @@ O modelo padrão e universalmente acessível em língua inglesa encontra-se dire
 A pasta **`examples/`** contém modelos pré-configurados para os demais cenários de publicação e as versões já compiladas em PDF de cada modelo:
 
 ```text
-sbc_template/
+SBCArt/
 ├── SBCart.cls                     # Classe oficial SBC (Release 2026)
 ├── sbc-template-accessible.tex    # Modelo padrão na raiz (coluna simples, acessível)
 ├── README.md                      # Manual completo bilíngue (Português/Inglês)
@@ -145,13 +145,30 @@ Texto da conclusão.
 ## 3. Compilação: Overleaf e Local
 
 ### No Overleaf (Recomendado)
-1. Crie um novo projeto: **"New Project" $\rightarrow$ "Upload Project"**.
-2. Selecione o arquivo compactado `SBC_Template_2026_Acessivel.zip`.
-3. O Overleaf detectará automaticamente o arquivo **`sbc-template-accessible.tex`** na raiz como o documento principal (*Main Document*).
-4. Caso deseje utilizar outro modelo (por exemplo, `examples/sbc-template-pt-BR-duas-colunas.tex`), basta abrir o **Menu** no canto superior esquerdo do Overleaf e alterar o campo **"Main Document"** para o arquivo desejado, ou copiar o arquivo para a raiz substituindo o conteúdo de `sbc-template-accessible.tex`.
-5. Verifique se o **Compiler** está configurado como **pdfLaTeX** (padrão do Overleaf).
+
+Você pode utilizar o template no Overleaf de forma imediata através de duas maneiras:
+
+#### Método A: Download do ZIP diretamente do GitHub
+1. No topo da página do repositório no GitHub, clique no botão verde **`<> Code`** e selecione **`Download ZIP`** (ou use o link direto [**`SBCArt-main.zip`**](https://github.com/sociedadebrasileiradecomputacao/SBCArt/archive/refs/heads/main.zip)).
+2. No Overleaf, clique em **"New Project" $\rightarrow$ "Upload Project"** e envie o arquivo `.zip` baixado.
+3. O Overleaf descompactará o repositório e detectará automaticamente o arquivo **`sbc-template-accessible.tex`** na raiz como o documento principal (*Main Document*).
+4. Caso deseje utilizar outro modelo (por exemplo, `examples/sbc-template-pt-BR-duas-colunas.tex`), basta abrir o **Menu** no canto superior esquerdo do Overleaf e alterar o campo **"Main Document"** para o arquivo desejado, ou copiar o conteúdo do modelo escolhido substituindo `sbc-template-accessible.tex`.
+5. Verifique se o **Compiler** nas configurações do Overleaf está definido como **pdfLaTeX** (padrão).
+
+#### Método B: Importação Direta do Repositório (Overleaf com GitHub)
+1. No Overleaf, selecione **"New Project" $\rightarrow$ "Import from GitHub"**.
+2. Escolha o repositório `sociedadebrasileiradecomputacao/SBCArt`.
+3. O projeto será sincronizado e estará pronto para edição e compilação imediata.
 
 ### Compilação Local via Linha de Comando
+
+Clone o repositório em sua máquina:
+
+```bash
+git clone https://github.com/sociedadebrasileiradecomputacao/SBCArt.git
+cd SBCArt
+```
+
 Com uma distribuição TeX Live, MacTeX ou MiKTeX instalada:
 
 ```bash
@@ -530,7 +547,7 @@ The default, universally accessible single-column template in English is located
 The **`examples/`** folder contains pre-configured templates for other publication workflows and pre-compiled demonstration PDFs for every template:
 
 ```text
-sbc_template/
+SBCArt/
 ├── SBCart.cls                     # Official SBC document class (Release 2026)
 ├── sbc-template-accessible.tex    # Default template at root (single-column, accessible)
 ├── README.md                      # Full bilingual user manual (Portuguese/English)
@@ -609,14 +626,31 @@ Concluding remarks.
 ## 3. Compilation: Overleaf & Local
 
 ### On Overleaf (Recommended)
-1. Create a new project: **"New Project" $\rightarrow$ "Upload Project"**.
-2. Select the archive `SBC_Template_2026_Acessivel.zip`.
-3. Overleaf will automatically detect **`sbc-template-accessible.tex`** at the project root as the **Main Document**.
-4. To switch to another template (e.g., `examples/sbc-template-two-columns.tex`), open the **Menu** at the top-left of Overleaf and select the file in the **"Main Document"** dropdown, or copy it to the root replacing `sbc-template-accessible.tex`.
-5. Ensure that the **Compiler** under the Overleaf settings is set to **pdfLaTeX** (default).
+
+You can use this template on Overleaf right away using either of two methods:
+
+#### Method A: Download Repository ZIP from GitHub
+1. At the top of this GitHub repository page, click the green **`<> Code`** button and select **`Download ZIP`** (or use the direct link [**`SBCArt-main.zip`**](https://github.com/sociedadebrasileiradecomputacao/SBCArt/archive/refs/heads/main.zip)).
+2. On Overleaf, click **"New Project" $\rightarrow$ "Upload Project"** and upload the downloaded `.zip` file.
+3. Overleaf will unpack the repository and automatically detect **`sbc-template-accessible.tex`** at the root as the **Main Document**.
+4. To switch to another template (e.g., `examples/sbc-template-two-columns.tex`), open the **Menu** at the top-left of Overleaf and select the file in the **"Main Document"** dropdown, or copy its contents into `sbc-template-accessible.tex`.
+5. Ensure that the **Compiler** in the Overleaf settings is set to **pdfLaTeX** (default).
+
+#### Method B: Direct GitHub Import (Overleaf + GitHub Integration)
+1. In Overleaf, select **"New Project" $\rightarrow$ "Import from GitHub"**.
+2. Select the repository `sociedadebrasileiradecomputacao/SBCArt`.
+3. The project will be imported and ready for immediate writing and compilation.
 
 ### Local Command-Line Compilation
-Using TeX Live, MacTeX, or MiKTeX:
+
+Clone the repository to your machine:
+
+```bash
+git clone https://github.com/sociedadebrasileiradecomputacao/SBCArt.git
+cd SBCArt
+```
+
+With TeX Live, MacTeX, or MiKTeX installed:
 
 ```bash
 # Automated build via latexmk:
