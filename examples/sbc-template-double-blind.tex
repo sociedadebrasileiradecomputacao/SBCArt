@@ -1,0 +1,146 @@
+\documentclass[twocolumn,english,blind]{SBCart}
+% ==============================================================================
+% SBC Conference Template — Double-Blind Peer Review (English)
+% Sociedade Brasileira de Computação (SBC) — Release 2026
+% Compliant with Universal Accessibility (WCAG 2.2 Level AA & ABNT NBR 17225)
+% ==============================================================================
+
+\usepackage{booktabs} % Publication-quality horizontal rules
+
+% --- ARTICLE AND VEHICLE METADATA ---
+\metadata{
+  pubname={Brazilian Symposium on Computing},
+  pubacron={SBC-EVENT},
+  copyrightyear=2026,
+  category={Full Paper},
+  idjems={XXX}, % In double-blind review, keep as XXX or submission number
+}
+
+% --- TITLE DECLARATION ---
+\title{
+  mainlanguagetitle={Double-Blind Review Paper Template for SBC Publications},
+}
+
+% Running header for pages 2+ (avoid author names in blind review):
+\shortauthor{Anonymous Submission}
+\shorttitle{Double-Blind Review Paper Template}
+
+% --- AUTHOR(S) AND AFFILIATION(S) ---
+% NOTE: In "blind" mode, author and institution details are automatically 
+% omitted from the title block and PDF metadata for anonymous peer review.
+% You can leave these blocks populated; they will be revealed when switching to "notblind".
+\author{
+  firstName={Anonymous},
+  lastName={Author},
+  email={anonymous@institution.org},
+  orcid={0000-0000-0000-0000},
+  institutionID={ANON},
+  country={BR}
+}
+
+\institution{ANON}{Anonymous Institution}
+
+% --- ABSTRACT AND KEYWORDS ---
+\abstract{
+  This document provides the official double-blind peer review template for submissions to Brazilian Computer Society (SBC) conferences and symposia. By passing the \texttt{blind} option to the \texttt{SBCart} class, all identifying author and affiliation data are automatically omitted from the generated document and PDF metadata. Authors should ensure that no self-identifying references, acknowledgements, or explicit project URLs appear in the body of the manuscript during the review phase.
+}
+
+\keywords{Double-Blind Review \sep Anonymous Submission \sep SBC Template \sep Digital Accessibility}
+
+% ==============================================================================
+\begin{document}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Many scientific conferences organized by the SBC adopt a **double-blind review** policy. Under this protocol, the identities of authors and reviewers are kept anonymous to mitigate unconscious bias and ensure fair academic assessment \cite{Knuth:96}.
+
+This template is configured with the \verb|blind| class option:
+\begin{small}
+\begin{verbatim}
+\documentclass[twocolumn,english,blind]{SBCart}
+\end{verbatim}
+\end{small}
+
+When your paper is accepted for publication, you can reveal the author details for the camera-ready version simply by changing the option to \verb|notblind|:
+\begin{small}
+\begin{verbatim}
+\documentclass[twocolumn,english,notblind]{SBCart}
+\end{verbatim}
+\end{small}
+
+\section{Guidelines for Anonymization}
+\label{sec:anonymization}
+
+To maintain rigorous anonymity during the peer review process, authors should adhere to the following best practices:
+
+\begin{enumerate}
+  \item **Author Names and Affiliations**: Do not include author names, email addresses, institutional logos, or affiliations in the text or headers. The \verb|blind| option automatically masks the title block.
+  \item **Self-Citations**: Refer to your own previous work in the third person. For example, write \emph{``Prior work by Smith et al. \cite{alves03:simi} demonstrated...''} instead of \emph{``In our previous paper \cite{alves03:simi}, we demonstrated...''}.
+  \item **Acknowledgements and Grants**: Omit the \verb|\acknowledgements{...}| and \verb|\funding{...}| commands from the submission draft, or state that funding information will be provided in the final version.
+  \item **Code Repositories and Datasets**: If citing source code or data, use an anonymized service (e.g., Anonymous GitHub) rather than personal or institutional accounts containing identifying usernames.
+\end{enumerate}
+
+\section{Formatting and Accessible Elements}
+\label{sec:formatting}
+
+\subsection{Figures with Alt-Text}
+Figures should be formatted with descriptive alternative text via \verb|\sbcimage|:
+
+\begin{figure}[htbp]
+  \centering
+  \sbcimage[width=0.85\columnwidth]{figures/xkcd_552_correlation.png}{Webcomic illustrating that correlation does not imply causation, showing a character discussing statistics with another.}
+  \caption{Sample figure with integrated accessibility description.}
+  \label{fig:comic}
+\end{figure}
+
+For wide illustrations spanning across both columns, use the \verb|figure*| environment:
+
+\begin{figure*}[t]
+  \centering
+  \sbcimage[width=0.9\textwidth]{figures/graph-functions.pdf}{Comparative multi-line chart illustrating the operational efficiency of different algorithms across workload sizes.}
+  \caption{Two-column wide figure displaying operational efficiency across benchmark workloads.}
+  \label{fig:wide_chart}
+\end{figure*}
+
+\subsection{Tables}
+Tables are formatted with clean horizontal lines from \texttt{booktabs}:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Evaluation results comparing execution time across baselines.}
+  \label{tab:results}
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Method} & \textbf{Time (s)} & \textbf{Speedup} \\
+    \midrule
+    Sequential & 124.5 & $1.0\times$ \\
+    Parallel (4 threads) & 33.2 & $3.75\times$ \\
+    Distributed (GPU) & 8.9 & $13.99\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Equations}
+Equations are vocalized by screen readers via the integrated \texttt{axessibility} package:
+
+\begin{equation}
+  \label{eq:normal_dist}
+  f(x) = \frac{1}{\sigma \sqrt{2\pi}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right)
+\end{equation}
+
+\section{Bibliographic Citations}
+\label{sec:citations}
+
+Citations follow the Brazilian ABNT numeric standard. Use \verb|\cite{...}| for parenthetical citations \cite{floats2014} and \verb|\citeonline{...}| for in-sentence references, as shown by \citeonline{bobaoglu93:concepts}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This template ensures that your submission adheres strictly to SBC double-blind review criteria while complying with universal accessibility standards.
+
+% --- BIBLIOGRAPHY ---
+\SBCprintbibliography
+
+\end{document}

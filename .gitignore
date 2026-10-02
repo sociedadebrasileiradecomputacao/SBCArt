@@ -8,7 +8,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# LaTeX (arquivos gerados na compilação)
+# LaTeX (arquivos auxiliares gerados na compilação)
 *.aux
 *.log
 *.out
@@ -25,7 +25,3 @@ Thumbs.db
 
 # Word (arquivos temporários)
 ~$*
-
-# Node / build de temas
-node_modules/
-dist/

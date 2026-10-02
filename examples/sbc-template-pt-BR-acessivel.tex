@@ -1,0 +1,133 @@
+\documentclass[onecolumn,portuguese,notblind]{SBCart}
+% ==============================================================================
+% Modelo de Artigo da SBC — Coluna Simples Acessível (Português)
+% Sociedade Brasileira de Computação (SBC) — Versão 2026
+% Conformidade com Acessibilidade Universal (WCAG 2.2 Nível AA & ABNT NBR 17225)
+% ==============================================================================
+
+\usepackage{booktabs} % Tabelas elegantes de alta qualidade científica
+
+% --- METADADOS DO ARTIGO E DO VEÍCULO ---
+\metadata{
+  pubname={Simpósio Brasileiro de Computação},
+  pubacron={SBC-EVENTO},
+  copyrightyear=2026,
+  category={Artigo Completo/Full Paper},
+  idjems={12345}, % ID de submissão no JEMS/SOL (use XXX para revisão)
+}
+
+% --- DECLARAÇÃO DE TÍTULO ---
+\title{
+  mainlanguagetitle={Modelo de Artigo em Coluna Simples Acessível para Publicações da SBC},
+  translatedtitle={Accessible Single-Column Paper Template for SBC Publications},
+}
+
+% Cabeçalhos curtos para páginas 2+:
+\shortauthor{Silva e Santos}
+\shorttitle{Modelo em Coluna Simples Acessível}
+
+% --- AUTOR(ES) E AFILIAÇÃO(ÕES) ---
+\author{
+  firstName={Maria Alice},
+  lastName={Silva},
+  email={maria.silva@universidade.edu.br},
+  orcid={0000-0002-1825-0097},
+  institutionID={UFXX},
+  country={BR}
+}
+
+\author{
+  firstName={João Pedro},
+  lastName={Santos},
+  email={jpedro@instituto.org.br},
+  orcid={0000-0001-5000-0000},
+  institutionID={INST, SBC},
+  country={BR}
+}
+
+\institution{UFXX}{Departamento de Ciência da Computação, Universidade Federal de Exemplo}
+\institution{INST}{Instituto Nacional de Pesquisa e Tecnologia}
+\institution{SBC}{Sociedade Brasileira de Computação}
+
+% --- RESUMO E ABSTRACT ---
+\resumo{
+  Este documento apresenta o modelo oficial em coluna simples para artigos submetidos a conferências, simpósios e periódicos da Sociedade Brasileira de Computação (SBC). O formato de coluna única (\texttt{onecolumn}) proporciona uma experiência de leitura acessível e confortável em telas digitais, tablets e leitores de livros digitais, alinhando-se aos princípios do design universal. O template traz instruções práticas para inclusão de figuras com audiodescrição via \texttt{\textbackslash sbcimage}, tabelas profissionais com \texttt{booktabs}, vocalização de fórmulas matemáticas por leitores de tela via \texttt{axessibility} e referências bibliográficas automáticas sob as normas ABNT NBR 6023.
+}
+
+\abstract{
+  This document presents the official single-column template for papers submitted to conferences, symposia, and journals of the Brazilian Computer Society (SBC). The single-column format offers an accessible and comfortable reading experience on digital screens and e-readers. This template incorporates accessible figures with alt-text via \texttt{\textbackslash sbcimage}, professional tables, math formula speech synthesis with \texttt{axessibility}, and automated ABNT NBR 6023 citations.
+}
+
+\palavraschave{Coluna Simples \sep Acessibilidade Digital \sep Modelo SBC \sep Editoração Científica}
+\keywords{Single-Column Layout \sep Digital Accessibility \sep SBC Template \sep Scientific Publishing}
+
+% --- DECLARAÇÕES (Definidas no preâmbulo, impressas antes da bibliografia) ---
+\acknowledgements{Os autores agradecem à Sociedade Brasileira de Computação (SBC) pelo fomento à ciência aberta, acessível e inclusiva.}
+\funding{O presente trabalho foi realizado com apoio parcial de agências de fomento à pesquisa.}
+
+% ==============================================================================
+\begin{document}
+\maketitle
+
+\section{Introdução}
+\label{sec:intro}
+
+O formato em coluna simples (\texttt{onecolumn}) é indicado para relatórios técnicos, teses, dissertações, artigos de periódicos ou chamadas de trabalhos (CFP) que priorizem a legibilidade contínua em ambientes digitais \cite{Knuth:96}.
+
+Todas as diretrizes visuais preservam a identidade institucional da SBC, incorporando as exigências internacionais de **Acessibilidade Digital Universal** conforme as normas **WCAG 2.2 Nível AA** e **ABNT NBR 17225** \cite{floats2014}.
+
+\section{Recursos Acessíveis}
+\label{sec:recursos}
+
+\subsection{Figuras com Audiodescrição}
+Todas as imagens devem incluir audiodescrição textual detalhada para sintetizadores de voz através da macro \verb|\sbcimage|:
+
+\begin{figure}[htbp]
+  \centering
+  \sbcimage[width=0.65\columnwidth]{figures/xkcd_552_correlation.png}{Tirinha ilustrativa discutindo estatística, demonstrando de forma cômica que correlação estatística não implica causalidade.}
+  \caption{Exemplo de figura com descrição textual acessível integrada.}
+  \label{fig:tirinha}
+\end{figure}
+
+\subsection{Tabelas Científicas}
+As tabelas devem possuir legenda posicionada acima do conteúdo e utilizar réguas horizontais limpas do pacote \texttt{booktabs}:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparativo de desempenho entre abordagens sequencial e paralela.}
+  \label{tab:desempenho}
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Configuração} & \textbf{Vazão (req/s)} & \textbf{Latência P99 (ms)} & \textbf{Ganho (Speedup)} \\
+    \midrule
+    Linha de Base (Sequencial) & 1.250 & 45,2 & $1{,}0\times$ \\
+    Otimizado (4 núcleos)      & 4.890 & 12,1 & $3{,}9\times$ \\
+    Distribuído (8 núcleos)    & 9.340 & 6,4  & $7{,}5\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Equações Matemáticas Vocalizáveis}
+Com o pacote \texttt{axessibility}, equações matemáticas destacadas geram anotações sonoras para leitores de tela:
+
+\begin{equation}
+  \label{eq:bhaskara}
+  x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+\end{equation}
+
+Expressões na linha de texto, como $E = mc^2$ ou complexidade $\mathcal{O}(n \log n)$, são escritas entre cifrões.
+
+\section{Citações e Referências Bibliográficas}
+\label{sec:citacoes}
+
+As referências seguem a norma brasileira ABNT NBR 6023 em ordem de citação numérica. Citações parentéticas utilizam \verb|\cite{...}| \cite{alves03:simi}, enquanto citações com autores no corpo do texto utilizam \verb|\citeonline{...}|, como exemplificado por \citeonline{bobaoglu93:concepts}.
+
+\section{Conclusão}
+\label{sec:conclusao}
+
+Este modelo em coluna simples garante a disseminação do conhecimento científico em computação de forma inclusiva, estruturada e de alta qualidade técnica.
+
+% --- BIBLIOGRAFIA ---
+\SBCprintbibliography
+
+\end{document}

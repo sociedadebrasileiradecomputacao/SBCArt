@@ -1,0 +1,136 @@
+\documentclass[twocolumn,english,notblind]{SBCart}
+% ==============================================================================
+% SBC Conference and Journal Template — Standard Two-Column (English)
+% Sociedade Brasileira de Computação (SBC) — Release 2026
+% Compliant with Universal Accessibility (WCAG 2.2 Level AA & ABNT NBR 17225)
+% ==============================================================================
+
+\usepackage{booktabs} % Publication-quality horizontal rules
+
+% --- ARTICLE AND VEHICLE METADATA ---
+\metadata{
+  pubname={Brazilian Symposium on Computing},
+  pubacron={SBC-EVENT},
+  copyrightyear=2026,
+  category={Full Paper},
+  idjems={12345}, % JEMS submission ID (use XXX for initial review)
+}
+
+% --- TITLE DECLARATION ---
+\title{
+  mainlanguagetitle={Standard Two-Column Paper Template for SBC Publications},
+}
+
+% Running headers for pages 2+:
+\shortauthor{Smith and Johnson}
+\shorttitle{Standard Two-Column Paper Template}
+
+% --- AUTHOR(S) AND AFFILIATION(S) ---
+\author{
+  firstName={Alice},
+  lastName={Smith},
+  email={alice.smith@university.edu},
+  orcid={0000-0002-1825-0097},
+  institutionID={UNIV},
+  country={US}
+}
+
+\author{
+  firstName={Bob},
+  lastName={Johnson},
+  email={bjohnson@institute.org},
+  orcid={0000-0001-5000-0000},
+  institutionID={INST, SBC},
+  country={BR}
+}
+
+\institution{UNIV}{Department of Computer Science, University of Example}
+\institution{INST}{National Institute for Research and Technology}
+\institution{SBC}{Sociedade Brasileira de Computação}
+
+% --- ABSTRACT AND KEYWORDS ---
+\abstract{
+  This document provides the official standard two-column LaTeX template for papers submitted to conferences, symposia, and proceedings published by the Brazilian Computer Society (SBC). The two-column format (\texttt{twocolumn}) represents the traditional layout for SBC OpenLib proceedings. This modernized 2026 version incorporates digital accessibility best practices, including figure descriptions via \texttt{\textbackslash sbcimage}, voice-accessible formulas through \texttt{axessibility}, clean ORCID speech synthesis, and WCAG 2.2 Level AA color contrast.
+}
+
+\keywords{Two-Column Layout \sep SBC Conference Proceedings \sep Digital Accessibility \sep LaTeX Template}
+
+% --- DECLARATIONS (Defined in preamble, printed before bibliography) ---
+\acknowledgements{The authors thank the Brazilian Computer Society (SBC) for promoting open, accessible, and high-impact computing research.}
+\funding{This study was financed in part by national research funding agencies.}
+
+% ==============================================================================
+\begin{document}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The two-column layout is the established standard for research papers published in SBC conference proceedings and symposium tracks \cite{Knuth:96}. This template demonstrates how to structure sections, include single-column and wide span floats, format mathematical notation, and handle bibliographic references compliant with ABNT NBR 6023.
+
+All visual styles preserve the classic typography and geometry of SBC publications while integrating modern digital accessibility enhancements \cite{floats2014}.
+
+\section{Formatting Elements}
+\label{sec:elements}
+
+\subsection{Single-Column Figures and Wide Floats}
+When placing an image within a single column, constrain its width to \verb|\columnwidth|:
+
+\begin{figure}[htbp]
+  \centering
+  \sbcimage[width=0.85\columnwidth]{figures/xkcd_552_correlation.png}{Webcomic illustrating that correlation does not imply causation, showing a character discussing statistics.}
+  \caption{Single-column figure with accessible description.}
+  \label{fig:comic}
+\end{figure}
+
+For wide figures spanning across both columns, use the starred \verb|figure*| environment:
+
+\begin{figure*}[t]
+  \centering
+  \sbcimage[width=0.9\textwidth]{figures/graph-functions.pdf}{Comparative multi-line chart illustrating the operational efficiency of different algorithms across workload sizes.}
+  \caption{Wide figure spanning both columns displaying operational efficiency across benchmark workloads.}
+  \label{fig:wide_chart}
+\end{figure*}
+
+\subsection{Tables}
+Tables should follow professional typesetting practices, using horizontal rules from \texttt{booktabs} without vertical lines:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Evaluation results comparing execution time across baselines.}
+  \label{tab:results}
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Method} & \textbf{Time (s)} & \textbf{Speedup} \\
+    \midrule
+    Sequential & 124.5 & $1.0\times$ \\
+    Parallel (4 threads) & 33.2 & $3.75\times$ \\
+    Distributed (GPU) & 8.9 & $13.99\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Mathematics}
+Equations are vocalized by screen readers via the integrated \texttt{axessibility} package:
+
+\begin{equation}
+  \label{eq:normal_dist}
+  f(x) = \frac{1}{\sigma \sqrt{2\pi}} \exp\left( -\frac{(x - \mu)^2}{2\sigma^2} \right)
+\end{equation}
+
+Inline formulas such as $\mathcal{O}(V + E)$ or $\lambda \in \mathbb{R}^+$ can be placed directly within paragraphs.
+
+\section{Bibliographic Citations}
+\label{sec:citations}
+
+Citations follow the Brazilian ABNT numeric system. Use \verb|\cite{...}| for parenthetical citations \cite{alves03:simi} and \verb|\citeonline{...}| for in-sentence references, as shown by \citeonline{bobaoglu93:concepts}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This template ensures full compliance with SBC editorial standards and universal digital accessibility guidelines.
+
+% --- BIBLIOGRAPHY ---
+\SBCprintbibliography
+
+\end{document}
