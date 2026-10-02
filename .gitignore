@@ -1,0 +1,31 @@
+# Sistema
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Editores
+.vscode/
+.idea/
+
+# LaTeX (arquivos gerados na compilação)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+
+# Word (arquivos temporários)
+~$*
+
+# Node / build de temas
+node_modules/
+dist/
