@@ -1,0 +1,145 @@
+\documentclass[twocolumn]{SBCArt}
+
+\title{SBCArt: Diretrizes e Manual do Novo Modelo Oficial de Artigos da SBC (Duas Colunas)}
+
+\translatedtitle{SBCArt: Guidelines and Manual for the New Official SBC Article Template (Two Columns)}
+
+\shorttitle{Manual do Modelo SBCArt (2 Colunas)}
+\shortauthor{Viterbo et al. 2026}
+
+%% Metadados da publicação para JEMS3 e SBC OpenLib (SOL)
+\metadata
+  {
+    publicationTitle={Simpósio Brasileiro de Computação},
+    publicationAcronym={SBC 2026},
+    idjems={12345},
+    publicationYear=2026,
+    bibstyle=sbc,
+  }
+
+%% Declaração de Autores e Instituições (formato tradicional no modo duas colunas)
+\author
+  {
+    first=José,
+    last=Viterbo,
+    email=viterbo@ic.uff.br,
+    institution={UFF,SBC},
+    country=Brasil,
+    orcid=0000-0002-0339-6624,
+  }
+
+\author
+  {
+    first=Nelson,
+    middle=Silva,
+    last=Lago,
+    email=lago@ime.usp.br,
+    institution={USP},
+    country=Brasil,
+    orcid=0000-0002-4306-8078,
+  }
+
+\author
+  {
+    first=Raphael,
+    middle=Malinski,
+    last=Vieira,
+    email=rmvieira@inf.ufrgs.br,
+    institution={UFRGS},
+    country=Brasil,
+    orcid=0009-0009-1113-0867,
+  }
+
+\author
+  {
+    first=Lisandro,
+    last=Granville,
+    email=granville@inf.ufrgs.br,
+    institution={UFRGS,SBC},
+    country=Brasil,
+    orcid=0000-0001-8956-8660,
+  }
+
+\institution{UFF}{Universidade Federal Fluminense}
+\institution{SBC}{Sociedade Brasileira de Computação}
+\institution{USP}{Universidade de São Paulo}
+\institution{UFRGS}{Universidade Federal do Rio Grande do Sul}
+
+%% Resumo e Palavras-chave
+\resumo{Este exemplo demonstra a diagramação em duas colunas (\texttt{twocolumn}) do novo modelo oficial SBCArt. Embora a coluna simples seja a recomendação prioritária para acessibilidade digital (facilitando a leitura assistiva e o zoom), a classe SBCArt mantém compatibilidade total com o layout clássico de duas colunas, preservando as cores de alto contraste, fórmulas matemáticas assistivas com \texttt{axessibility} e imagens descritas com \texttt{\string\figuraacessivel}.}
+
+\abstract{This example demonstrates the two-column layout (\texttt{twocolumn}) of the new SBCArt template. While single-column is recommended for digital accessibility, SBCArt fully supports two-column publishing while preserving WCAG-compliant high-contrast colors, assistive math, and accessible figures.}
+
+\palavraschave{SBCArt \sep Duas Colunas \sep Acessibilidade Digital \sep PDF/UA}
+\keywords{SBCArt \sep Two Columns \sep Digital Accessibility \sep PDF/UA}
+
+\contributeinfo{Todos os autores contribuíram igualmente para a elaboração deste exemplo.}
+\acknowledgements{Agradecemos à SBC e à CEIHC pelas diretrizes técnicas.}
+\funding{Projeto apoiado institucionalmente pela Sociedade Brasileira de Computação.}
+\datainfo{Códigos e dados complementares estão disponíveis no repositório oficial da SBC.}
+
+\begin{document}
+
+\maketitle
+
+\section{Introdução}
+
+O modelo \textbf{SBCArt} oferece suporte nativo à opção \texttt{twocolumn}. O bloco de título, resumo e afiliações abrange a largura total da página, seguido pela divisão automática do texto em duas colunas equilibradas. O modelo adere rigorosamente à Lei Brasileira de Inclusão (Lei nº 13.146/2015), ABNT NBR 17225, WCAG 2.2 e ISO 14289-1 (PDF/UA-1), permitindo citações no sistema autor-data~\cite{Knuth:96,floats2014}.
+
+\section{Configuração}
+
+Para produzir artigos em duas colunas, basta carregar a classe com o modificador correspondente:
+\begin{verbatim}
+\documentclass[twocolumn]{SBCArt}
+\end{verbatim}
+
+\section{Figuras com Hover e Fórmulas}
+
+Figuras estreitas utilizam o ambiente \texttt{figure} padrão e ocupam uma única coluna. O comando \verb|\figuraacessivel| embute texto alternativo e exibe um \emph{hover tooltip} ao repousar o cursor do mouse sobre a imagem:
+
+\begin{figure}[htbp]
+  \centering
+  \figuraacessivel{Diagrama de layout de página em tamanho A4 com margens}{width=0.95\columnwidth}{figuras/page-layout}
+  \caption{Layout ocupando uma coluna (passe o cursor para ver o texto alternativo).}
+  \label{fig:layout_2col}
+\end{figure}
+
+Figuras largas podem utilizar o ambiente \texttt{figure*} para se estenderem sobre ambas as colunas. As fórmulas matemáticas incorporam anotações acessíveis:
+\begin{equation}
+  E = m c^2 + \int_{0}^{\infty} \psi(x) \, dx
+\end{equation}
+
+\section{Algoritmos em Duas Colunas}
+
+Algoritmos em pseudocódigo utilizam os pacotes leves \texttt{algorithm} e \texttt{algpseudocode}, adaptando-se perfeitamente à largura da coluna:
+
+\begin{algorithm}[H]
+  \caption{Busca em Largura (BFS)}\label{alg:bfs_2col}
+  \begin{algorithmic}[1]
+    \Require Grafo $G = (V, E)$, raiz $s \in V$
+    \Ensure Distâncias $d$, predecessores $\pi$
+    \ForAll{$v \in V \setminus \{s\}$}
+      \State $d[v] \gets \infty$, $\pi[v] \gets \text{NIL}$
+    \EndFor
+    \State $d[s] \gets 0$, $\pi[s] \gets \text{NIL}$
+    \State $Q \gets \text{fila empty}$; \Call{Push}{$Q, s$}
+    \While{$Q \neq \emptyset$}
+      \State $u \gets$ \Call{Pop}{$Q$}
+      \ForAll{$v \in \text{Adj}[u]$}
+        \If{$d[v] = \infty$}
+          \State $d[v] \gets d[u] + 1$, $\pi[v] \gets u$
+          \State \Call{Push}{$Q, v$}
+        \EndIf
+      \EndFor
+    \EndWhile
+    \State \Return $d, \pi$
+  \end{algorithmic}
+\end{algorithm}
+
+\section{Conclusão}
+
+O SBCArt assegura elegância visual e conformidade técnica tanto em coluna simples quanto em duas colunas.
+
+\bibliography{bibliografia}
+
+\end{document}

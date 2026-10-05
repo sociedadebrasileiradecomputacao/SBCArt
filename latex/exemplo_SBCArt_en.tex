@@ -1,0 +1,216 @@
+\documentclass[english]{SBCArt}
+
+\title{SBCArt: Guidelines and Manual for the New Official SBC Article Template}
+
+\translatedtitle{SBCArt: Diretrizes e Manual do Novo Modelo Oficial de Artigos da SBC}
+
+\shorttitle{SBCArt Template Manual}
+\shortauthor{Viterbo et al. 2026}
+
+%% Publication Metadata for JEMS3 and SBC OpenLib (SOL)
+\metadata
+  {
+    publicationTitle={Brazilian Symposium on Computing},
+    publicationAcronym={SBC 2026},
+    idjems={12345},
+    publicationYear=2026,
+    bibstyle=sbc,
+  }
+
+%% Authors and Affiliations
+\author
+  {
+    first=José,
+    last=Viterbo,
+    email=viterbo@ic.uff.br,
+    institution={UFF,SBC},
+    country=Brazil,
+    orcid=0000-0002-0339-6624,
+  }
+
+\author
+  {
+    first=Nelson,
+    middle=Silva,
+    last=Lago,
+    email=lago@ime.usp.br,
+    institution={USP},
+    country=Brazil,
+    orcid=0000-0002-4306-8078,
+  }
+
+\author
+  {
+    first=Raphael,
+    middle=Malinski,
+    last=Vieira,
+    email=rmvieira@inf.ufrgs.br,
+    institution={UFRGS},
+    country=Brazil,
+    orcid=0009-0009-1113-0867,
+  }
+
+\author
+  {
+    first=Lisandro,
+    last=Granville,
+    email=granville@inf.ufrgs.br,
+    institution={UFRGS,SBC},
+    country=Brazil,
+    orcid=0000-0001-8956-8660,
+  }
+
+\institution{UFF}{Universidade Federal Fluminense}
+\institution{SBC}{Sociedade Brasileira de Computação}
+\institution{USP}{Universidade de São Paulo}
+\institution{UFRGS}{Universidade Federal do Rio Grande do Sul}
+
+%% Abstract and Keywords
+\abstract{This paper presents SBCArt, the new official article template of the Brazilian Computer Society (SBC). Designed for modern academic publishing, fast compilation, and strict digital accessibility compliance (PDF/UA and SBC/CEIHC guidelines), SBCArt provides unified support for single- and two-column layouts, single- and double-blind peer review, and multilingual capabilities (Portuguese, English, and Spanish). We describe typographic contrast requirements, assistive mathematical formulas, mandatory descriptive alternative text for graphics, and complete metadata interoperability with the JEMS3 submission platform and the SBC OpenLib digital repository.}
+
+\keywords{SBCArt \sep Article Template \sep Digital Accessibility \sep PDF/UA \sep JEMS3}
+
+%% Complementary Declarations
+\contributeinfo{JV and NSL conceived the editorial framework. LG and RMV engineered the JEMS3 metadata pipeline and compilation performance. The SBC IT Directorate and CEIHC integrated accessibility guidelines and matrix variations.}
+
+\acknowledgements{We thank the Special Committee on Human-Computer Interaction (CEIHC) and the Committee for Inclusion, Diversity, and Equity (CIDE) for their fundamental contributions regarding digital accessibility.}
+
+\funding{This project was developed under the auspices of the Brazilian Computer Society (SBC) with institutional support from the scientific community.}
+
+\datainfo{Source code, compilation tools, and sample documents are available in the official SBC repository.}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+The SBC OpenLib\footnote{\url{https://sol.sbc.org.br}} (SOL) is the official digital library of the Brazilian Computer Society (SBC), hosting proceedings, journals, and books published in Brazil. The \textbf{SBCArt} template was developed to modernize this editorial infrastructure, providing accessible, elegant, and maintainable documents for the scientific community.
+
+The template is provided in two strictly equivalent formats: \LaTeX\ (\texttt{SBCArt.cls}) and Microsoft Word (\texttt{SBCArt.docx}). Both formats share the same visual standards, high-contrast palette, accessible reading order, and automated metadata extraction.
+
+\section{The SBCArt Variation Matrix}
+
+SBCArt eliminates the proliferation of divergent templates by consolidating all editorial dimensions into a single configurable class:
+
+\begin{enumerate}
+  \item \textbf{Layout:} Support for \texttt{onecolumn} (single column, recommended default for accessibility) and \texttt{twocolumn} (traditional two-column layout).
+  \item \textbf{Review Mode:} Support for \texttt{singleblind} (with author names, affiliations, and funding) and \texttt{doubleblind} (anonymous review, automatically stripping author names, affiliations, acknowledgments, and XMP metadata).
+  \item \textbf{Languages:} Native support for English (\texttt{english}), Portuguese (\texttt{portuguese}), and Spanish (\texttt{spanish}), adjusting hyphenation, section labels, and license notices.
+  \item \textbf{Typography:} Accessible sans-serif family (\texttt{sans}, default) based on Nimbus Sans / Helvetica, and serif family (\texttt{serif}) based on Times.
+\end{enumerate}
+
+Authors configure their document simply by passing options to the document class:
+\begin{verbatim}
+\documentclass[english]{SBCArt}
+\end{verbatim}
+
+\section{Digital Accessibility Guidelines and Legal Standards}
+
+SBCArt is designed in strict compliance with Brazilian and international accessibility legislation and standards:
+\begin{itemize}
+  \item \textbf{Brazilian National Legislation}: Brazilian Inclusion Law (LBI -- Law No. 13.146/2015, Arts. 42 and 67), Federal Decree No. 5.296/2004, and Electronic Government Accessibility Model (eMAG -- Ordinance SEDGGD/ME No. 5.801/2020);
+  \item \textbf{Brazilian Technical Standards}: ABNT NBR 17225 (\emph{Accessibility in Digital Documents -- PDF Format}) and ABNT NBR 9050 (\emph{Universal Design Principles});
+  \item \textbf{International Standards}: W3C Web Content Accessibility Guidelines (WCAG 2.2, Levels AA and AAA success criteria), ISO 14289-1 (PDF/UA-1), ISO 32000-1 (PDF), US Section 508 of the Rehabilitation Act, and European Standard EN 301 549;
+  \item \textbf{SBC/CEIHC Guidelines}: Recommendations from the special technical report by Sacramento, Rodrigues, and Oliveira~\cite{sacramento2026acessibilidade}.
+\end{itemize}
+
+\subsection{Linear Reading Order and Author Block}
+Single-column reading eliminates multi-column disorientation for screen-reader users and reduces excessive horizontal panning for zoomed displays. Furthermore, institutional affiliations, email addresses, and interactive ORCID identifiers are placed directly adjacent to author names in a single linear sequence, eliminating numeric superscripts that impose cognitive burden.
+
+\subsection{Colors and Contrast Ratios}
+All typography and graphic elements satisfy WCAG 2.2 Level AA criteria:
+\begin{itemize}
+  \item Subtitles in high-contrast gray (\#6E6E6E), with a 5.9:1 contrast ratio against white (exceeding WCAG AA 4.5:1 minimum);
+  \item Hyperlinks in institutional blue (\#1051C1), achieving a 6.4:1 contrast ratio;
+  \item Redundant visual cues: all hyperlinks are mandatorily underlined (\verb|\uline|), ensuring that color is never the sole visual differentiator.
+\end{itemize}
+
+\subsection{Assistive Mathematical Formulas}
+Formulas compiled via \LaTeX\ incorporate accessibility annotations using the \texttt{axessibility} package, enabling screen readers to vocalize mathematical structures properly:
+\begin{equation}
+  E = m c^2 + \int_{0}^{\infty} \psi(x) \, dx
+\end{equation}
+
+\section{Accessible Graphics with Hover Tooltips and Tables}
+
+All figures must include concise and descriptive alternative text via \verb|\figuraacessivel|:
+\begin{verbatim}
+\figuraacessivel{Descriptive alternative text}{width}{filename}
+\end{verbatim}
+
+\noindent\textbf{Hover Tooltip Behavior:} In addition to embedding the accessible \texttt{/TU} (Text/Tooltip) attribute read by screen synthesizers, \verb|\figuraacessivel| renders a floating hover popup in compliant PDF readers (Adobe Acrobat, PDF-XChange, and modern web browsers) when the pointer rests over the image.
+
+\begin{figure}[htbp]
+  \centering
+  \figuraacessivel{Page layout diagram showing A4 paper dimensions with 17.5mm lateral margins, 27mm top margin, and 24mm bottom margin.}{width=0.85\linewidth}{figuras/page-layout}
+  \caption{SBCArt page layout and dimension specification (hover pointer to view alternative text).}
+  \label{fig:layout}
+\end{figure}
+
+Data visualizations must use redundant encoding (varying dashes, line widths, and distinct point markers) in addition to color:
+
+\begin{figure}[htbp]
+  \centering
+  \figuraacessivel{Comparative growth chart of mathematical functions displaying linear, quadratic, and logarithmic curves with distinct line styles and markers.}{width=0.85\linewidth}{figuras/graph-functions}
+  \caption{Mathematical complexity functions with redundant visual encoding.}
+  \label{fig:grafico}
+\end{figure}
+
+Tables must follow semantic conventions without vertical rules:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Accessibility contrast ratios in SBCArt elements.}
+  \label{tab:contraste}
+  \begin{tabular}{llcc}
+    \toprule
+    Element & Hex Color & Contrast Ratio & WCAG Level \\
+    \midrule
+    Body text & \#000000 & 21.0:1 & AAA \\
+    Subtitles & \#6E6E6E & 5.9:1 & AA \\
+    Hyperlinks & \#1051C1 & 6.4:1 & AA \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Accessible Algorithms and Pseudocode}
+
+SBCArt natively bundles \texttt{algorithm} and \texttt{algpseudocode}, optimized for zero-overhead compilation and automated localization. Algorithms should provide line numbering and semantic keywords to maximize screen-reader navigation, as illustrated in Algorithm~\ref{alg:bfs_en}.
+
+\begin{algorithm}[H]
+  \caption{Breadth-First Search with Predecessor Tracking (BFS)}\label{alg:bfs_en}
+  \begin{algorithmic}[1]
+    \Require Graph $G = (V, E)$, root vertex $s \in V$
+    \Ensure Distance array $d$ and predecessor tree $\pi$
+    \Statex \Comment{\emph{Initialization of distances and predecessor tree}}
+    \ForAll{$v \in V \setminus \{s\}$}
+      \State $d[v] \gets \infty$, $\pi[v] \gets \text{NIL}$
+    \EndFor
+    \State $d[s] \gets 0$, $\pi[s] \gets \text{NIL}$
+    \State $Q \gets \text{empty queue}$; \Call{Enqueue}{$Q, s$}
+    \While{$Q$ is not empty}
+      \State $u \gets$ \Call{Dequeue}{$Q$}
+      \ForAll{neighbor $v \in \text{Adj}[u]$}
+        \If{$d[v] = \infty$}
+          \State $d[v] \gets d[u] + 1$
+          \State $\pi[v] \gets u$
+          \State \Call{Enqueue}{$Q, v$}
+        \EndIf
+      \EndFor
+    \EndWhile
+    \State \Return $d, \pi$
+  \end{algorithmic}
+\end{algorithm}
+
+\section{Citations and References}
+
+SBCArt supports author-date citations (\texttt{sbc.bst}, default) as well as numerical citations (\texttt{sbc-num.bst}). Citations can be formatted using \verb|\cite|~\cite{sacramento2026acessibilidade} or textual mentions~\cite{sacramento2026acessibilidade}.
+
+\section{Conclusion}
+
+SBCArt establishes an accessible and modern benchmark for Brazilian scientific publishing in Computer Science, bridging academic rigor with universal digital inclusion.
+
+\bibliography{bibliografia}
+
+\end{document}

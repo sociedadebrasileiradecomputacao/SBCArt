@@ -1,3 +1,16 @@
+% sbc-num.bst -- estilo NUMERICO do template da SBC.
+%
+% E o abntex2-num.bst com UMA alteracao, marcada adiante na funcao
+% compose.url: a URL da referencia sai como \sbcurl{...} em vez de texto
+% puro entre $<$ e $>$, para que a classe possa colori-la e torna-la
+% clicavel, como no template 2024.
+%
+% O arquivo tem nome PROPRIO justamente por causa dessa alteracao: com o nome
+% original, uma copia limpa do CTAN sobrescreveria o remendo e as URLs
+% voltariam a sair pretas e mortas, sem erro nenhum que denunciasse. O par
+% deste arquivo e o sbc.bst, autor-data, que tambem foi alterado (la, para
+% declarar o campo url, que o original nem lia).
+%
 %% abntex2-num.bst, v<VERSION> laurocesar
 %% Copyright 2012-<COPYRIGHT_YEAR> by abnTeX2 group at http://www.abntex.net.br/ 
 %%
@@ -970,9 +983,9 @@ FUNCTION {compose.url}
  get.url.type
  bbl.url.available
  abnt.url.package #0 =
-   { "$<$"   *
+   { "\sbcurl{"   *
    abnt.doi abnt.doi.expand.to.url = 'expand.doi {s} if$
-   * "$>$" *} 'skip$ if$
+   * "}" *} 'skip$ if$
  abnt.url.package #1 =
    { "\url{" * filter.url.html * "}" *} 'skip$ if$
  abnt.url.package #2 =

@@ -1,0 +1,248 @@
+% Exemplo Oficial do Template SBCArt (LaTeX)
+% Sociedade Brasileira de Computação (SBC)
+%
+% Este documento é o manual oficial do modelo SBCArt e serve simultaneamente
+% como exemplo prático de uso. Ele exercita os recursos de acessibilidade (PDF/UA),
+% a matriz de configurações e a estrutura semântica exigida pela SBC.
+%
+% MATRIZ DE OPÇÕES SUPORTADAS:
+% - Layout:    onecolumn (padrão acessível) ou twocolumn (tradicional)
+% - Revisão:   singleblind (padrão com autores) ou doubleblind / anonymous (anônimo)
+% - Idioma:    portuguese (padrão) / english / spanish
+% - Tipografia: sans (padrão sem serifa CEIHC) ou serif (Times)
+% - Paginação: numeropaginas (opcional, desligado por padrão)
+%
+% Exemplos de uso:
+%   \documentclass{SBCArt}                          % 1 coluna, autores, pt-BR, sem serifa
+%   \documentclass[twocolumn]{SBCArt}               % 2 colunas, autores, pt-BR
+%   \documentclass[doubleblind]{SBCArt}             % Anônimo para revisão duplo-cega
+%   \documentclass[english]{SBCArt}                 % Artigo em inglês
+%   \documentclass[spanish]{SBCArt}                 % Artigo em espanhol
+%
+\documentclass{SBCArt}
+
+\title{SBCArt: Diretrizes e Manual do Novo Modelo Oficial de Artigos da SBC}
+
+\translatedtitle{SBCArt: Guidelines and Manual for the New Official SBC Article Template}
+
+\shorttitle{Manual do Modelo SBCArt}
+\shortauthor{Viterbo et al. 2026}
+
+%% Metadados da publicação para JEMS3 e SBC OpenLib (SOL)
+\metadata
+  {
+    publicationTitle={Simpósio Brasileiro de Computação},
+    publicationAcronym={SBC 2026},
+    idjems={12345},
+    publicationYear=2026,
+    bibstyle=sbc, % sbc (autor-data, padrão recomendado) ou sbc-num (numérico)
+  }
+
+%% Declaração de Autores e Instituições
+%% No modo 'doubleblind' (ou 'anonymous'), estes dados são automaticamente omitidos.
+%% Os identificadores ORCID são exibidos com ícone interativo e link direto em linha.
+\author
+  {
+    first=José,
+    last=Viterbo,
+    email=viterbo@ic.uff.br,
+    institution={UFF,SBC},
+    country=Brasil,
+    orcid=0000-0002-0339-6624,
+  }
+
+\author
+  {
+    first=Nelson,
+    middle=Silva,
+    last=Lago,
+    email=lago@ime.usp.br,
+    institution={USP},
+    country=Brasil,
+    orcid=0000-0002-4306-8078,
+  }
+
+\author
+  {
+    first=Raphael,
+    middle=Malinski,
+    last=Vieira,
+    email=rmvieira@inf.ufrgs.br,
+    institution={UFRGS},
+    country=Brasil,
+    orcid=0009-0009-1113-0867,
+  }
+
+\author
+  {
+    first=Lisandro,
+    last=Granville,
+    email=granville@inf.ufrgs.br,
+    institution={UFRGS,SBC},
+    country=Brasil,
+    orcid=0000-0001-8956-8660,
+  }
+
+\institution{UFF}{Universidade Federal Fluminense}
+\institution{SBC}{Sociedade Brasileira de Computação}
+\institution{USP}{Universidade de São Paulo}
+\institution{UFRGS}{Universidade Federal do Rio Grande do Sul}
+
+%% Resumo e Palavras-chave
+\resumo{Este artigo apresenta o novo modelo oficial de artigos da Sociedade Brasileira de Computação (SBCArt), concebido para ser moderno, ultrarrápido na compilação e estritamente aderente às diretrizes de acessibilidade digital (PDF/UA e recomendações da CEIHC/SBC). O template unifica o suporte a coluna simples e dupla, modalidades de revisão aberta e duplo-cega, bem como operação multilíngue (Português, Inglês e Espanhol). Demonstram-se os padrões de contraste tipográfico, fórmulas matemáticas assistivas, imagens com descrição textual obrigatória e a preservação integral dos metadados para indexação automática na SBC OpenLib e submissão no JEMS3.}
+
+\abstract{This paper presents SBCArt, the new official article template of the Brazilian Computer Society (SBC). Designed for modern academic publishing, fast compilation, and strict digital accessibility compliance (PDF/UA and SBC/CEIHC guidelines), SBCArt provides unified support for single- and two-column layouts, single- and double-blind peer review, and multilingual capabilities (Portuguese, English, and Spanish). We describe typographic contrast requirements, assistive mathematical formulas, mandatory descriptive alternative text for graphics, and complete metadata interoperability with the JEMS3 submission platform and the SBC OpenLib digital repository.}
+
+\palavraschave{SBCArt \sep Modelo de Artigo \sep Acessibilidade Digital \sep PDF/UA \sep JEMS3}
+\keywords{SBCArt \sep Article Template \sep Digital Accessibility \sep PDF/UA \sep JEMS3}
+
+%% Declarações Complementares Obrigatórias e Opcionais
+\contributeinfo{JV e NSL conceberam os fundamentos do modelo editorial. LG e RMV projetaram a arquitetura de metadados JEMS3 e compilação rápida. A Diretoria de TI e a CEIHC integraram as diretrizes de acessibilidade e a matriz de variações.}
+
+\acknowledgements{Agradecemos à Comissão Especial de Interação Humano-Computador (CEIHC) e à Comissão para Inclusão, Diversidade e Equidade (CIDE) pelas contribuições fundamentais sobre acessibilidade digital.}
+
+\funding{Este projeto foi desenvolvido no âmbito da Sociedade Brasileira de Computação (SBC) com apoio institucional da comunidade científica.}
+
+\datainfo{Os códigos-fonte, ferramentas de compilação e amostras estão disponíveis no repositório oficial da SBC.}
+
+\begin{document}
+
+\maketitle
+
+\section{Introdução}
+
+A SBC OpenLib\footnote{\url{https://sol.sbc.org.br}} (SOL) é a biblioteca digital oficial da Sociedade Brasileira de Computação (SBC), abrigando os anais de simpósios, conferências, congressos, periódicos e livros de informática publicados no Brasil. O modelo \textbf{SBCArt} foi desenvolvido para modernizar essa infraestrutura editorial, garantindo documentos elegantes, inclusivos e de fácil manutenção por toda a comunidade acadêmica.
+
+O modelo existe em duas versões rigorosamente equivalentes: em \LaTeX\ (classe \texttt{SBCArt.cls}) e em formato Microsoft Word (\texttt{SBCArt.docx}). Ambas as versões compartilham os mesmos princípios visuais, tipografia de alto contraste, ordem lógica de leitura assistiva e suporte à extração de metadados editoriais.
+
+\section{A Matriz de Variações do SBCArt}
+
+O SBCArt foi concebido para eliminar a proliferação de templates divergentes, consolidando em um único pacote as seguintes dimensões editoriais:
+
+\begin{enumerate}
+  \item \textbf{Layout:} Suporte a \texttt{onecolumn} (coluna simples, padrão recomendado para acessibilidade) e \texttt{twocolumn} (duas colunas tradicionais).
+  \item \textbf{Modalidade de Revisão:} Suporte a \texttt{singleblind} (com nomes dos autores, afiliações e financiamentos) e \texttt{doubleblind} (avaliação anônima, suprimindo automaticamente nomes, afiliações, agradecimentos e metadados de autoria).
+  \item \textbf{Idiomas:} Suporte nativo a Português (\texttt{portuguese}), Inglês (\texttt{english}) e Espanhol (\texttt{spanish}), com hifenização automática e termos pré-traduzidos.
+  \item \textbf{Tipografia Acessível:} Família sem serifa (\texttt{sans}, padrão) baseada em Nimbus Sans / Helvetica (equivalente métrica da Arial), e família serifada (\texttt{serif}) baseada em Times.
+\end{enumerate}
+
+Para alternar entre as configurações, o autor apenas especifica as opções desejadas na declaração da classe:
+\begin{verbatim}
+\documentclass[onecolumn,singleblind,portuguese]{SBCArt}
+\end{verbatim}
+
+\section{Diretrizes e Normas de Acessibilidade Digital}
+
+O SBCArt foi concebido em estrita concordância com o conjunto de normas e legislações nacionais e internacionais de acessibilidade em tecnologia e publicações científicas:
+\begin{itemize}
+  \item \textbf{Legislação Nacional}: Lei Brasileira de Inclusão da Pessoa com Deficiência (LBI -- Lei nº 13.146/2015, Arts. 42 e 67), Decreto Federal nº 5.296/2004 e Modelo de Acessibilidade em Governo Eletrônico (eMAG -- Portaria SEDGGD/ME nº 5.801/2020);
+  \item \textbf{Normas Técnicas Brasileiras}: ABNT NBR 17225 (\emph{Acessibilidade em Documentos Digitais -- Formato PDF}) e ABNT NBR 9050 (\emph{Princípios de Desenho Universal});
+  \item \textbf{Padrões Internacionais}: W3C Web Content Accessibility Guidelines (WCAG 2.2, critérios de sucesso Níveis AA e AAA), ISO 14289-1 (PDF/UA-1), ISO 32000-1 (PDF Specification), Section 508 do Rehabilitation Act (EUA) e Norma Europeia EN 301 549;
+  \item \textbf{Recomendações da CEIHC/SBC}: As 10 diretrizes do relatório técnico elaborado por Sacramento, Rodrigues e Oliveira~\cite{sacramento2026acessibilidade}.
+\end{itemize}
+
+\subsection{Ordem Linear de Leitura e Autoria}
+A leitura em coluna simples evita saltos transversais em softwares leitores de tela e dispensa a rolagem horizontal excessiva por pessoas usuárias de zoom. Além disso, a filiação institucional, o endereço eletrônico e o identificador ORCID são vinculados diretamente ao nome de cada autor em linha contínua, abolindo o uso de números sobrescritos que impõem sobrecarga cognitiva e desorientação sonora.
+
+\subsection{Cores e Contraste Tipográfico}
+Todos os elementos de texto e gráficos atendem ou superam os critérios da norma ABNT NBR 17225 e das diretrizes internacionais WCAG 2.2:
+\begin{itemize}
+  \item Subtítulos em cinza de alto contraste (\#6E6E6E), com razão de contraste de 5.9:1 sobre fundo branco (superando o patamar mínimo de 4.5:1 da WCAG AA);
+  \item Hiperlinks no padrão azul institucional (\#1051C1), alcançando contraste de 6.4:1;
+  \item Reforço visual duplo: todos os links são obrigatoriamente sublinhados (\verb|\uline|), garantindo que a cor não seja a única pista semântica de interatividade.
+\end{itemize}
+
+\subsection{Fórmulas Matemáticas Assistivas}
+Fórmulas matemáticas compiladas via \LaTeX\ incorporam anotações de acessibilidade via pacote \texttt{axessibility}, permitindo que leitores de tela interpretem o código matemático subjacente de forma precisa. Por exemplo, a relação de equivalência massa-energia:
+\begin{equation}
+  E = m c^2 + \int_{0}^{\infty} \psi(x) \, dx
+\end{equation}
+
+\subsection{Mudança de Idioma no Texto}
+Trechos em língua estrangeira devem ser semanticamente sinalizados utilizando o comando do Babel \verb|\foreignlanguage{english}{...}|. Isso orienta os sintetizadores de voz a comutarem a pronúncia para o idioma correto, como na expressão \foreignlanguage{english}{human-computer interaction}.
+
+\section{Figuras com Hover e Tabelas Acessíveis}
+
+Todas as figuras inseridas no artigo devem ser acompanhadas de texto alternativo conciso e significativo através do comando \verb|\figuraacessivel|:
+\begin{verbatim}
+\figuraacessivel{Descrição clara da imagem}{largura}{arquivo}
+\end{verbatim}
+
+\noindent\textbf{Comportamento em Hover e Leitores de Tela:} Além de prover a anotação acessível \texttt{/TU} (Text/Tooltip) lida por sintetizadores de voz, o comando \verb|\figuraacessivel| exibe uma caixa flutuante informativa (\emph{hover tooltip}) quando o usuário repousa o cursor do mouse sobre a imagem em visualizadores de PDF que suportam anotações (Adobe Acrobat Reader, PDF-XChange e navegadores modernos).
+
+Caso o autor tente inserir uma figura sem descrição textual, a classe emitirá um erro fatal de compilação, impedindo a submissão de artigos inacessíveis.
+
+\begin{figure}[!h]
+  \centering
+  \figuraacessivel{Diagrama esquemático do layout da página A4 no SBCArt, ilustrando a mancha centralizada de 175 por 246 milímetros e as margens superior de 27 milímetros e laterais de 17,5 milímetros.}{width=0.85\linewidth}{figuras/page-layout}
+  \caption{Esquema visual da geometria de página do modelo SBCArt (passe o mouse para ver o texto alternativo).}
+  \label{fig:layout}
+\end{figure}
+
+\begin{figure}[!h]
+  \centering
+  \sbcimage[width=0.85\linewidth]{figuras/graph-functions}{Gráfico de linhas com redundância de canal: linha contínua azul com círculos representando complexidade linear; linha tracejada vermelha com quadrados representando complexidade quadrática; e linha pontilhada verde com triângulos representando complexidade logarítmica.}
+  \caption{Demonstração de gráfico acessível com traços e marcadores geométricos distintos para cada série, além do uso de cor (inserido via \string\sbcimage).}
+  \label{fig:grafico}
+\end{figure}
+
+Tabelas devem ser estruturadas de forma limpa, priorizando cabeçalhos explícitos e dispensando linhas verticais:
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Recurso Editorial} & \textbf{Opção SBCArt} & \textbf{Padrão} \\
+    \midrule
+    Layout de Colunas & \texttt{onecolumn} / \texttt{twocolumn} & \texttt{onecolumn} \\
+    Modalidade de Avaliação & \texttt{singleblind} / \texttt{doubleblind} & \texttt{singleblind} \\
+    Idioma Primário & \texttt{portuguese} / \texttt{english} / \texttt{spanish} & \texttt{portuguese} \\
+    Família Tipográfica & \texttt{sans} / \texttt{serif} & \texttt{sans} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Resumo da matriz de parametrização da classe SBCArt.}
+  \label{tab:matriz}
+\end{table}
+
+\section{Algoritmos e Pseudocódigo Acessível}
+
+O SBCArt inclui suporte nativo aos pacotes \texttt{algorithm} e \texttt{algpseudocode}, configurados para manter alto desempenho de compilação e adaptação automática ao idioma do documento.
+
+Para maximizar a acessibilidade cognitiva e a leitura sequencial por tecnologias assistivas, recomenda-se o uso de numeração de linhas explícita e palavras-chave estruturadas, como exemplificado no Algoritmo~\ref{alg:bfs}.
+
+\begin{algorithm}[H]
+  \caption{Busca em Largura com Gravação de Predecessores (BFS)}\label{alg:bfs}
+  \begin{algorithmic}[1]
+    \Require Grafo $G = (V, E)$, vértice raiz $s \in V$
+    \Ensure Vetor de distâncias $d$ e árvore de predecessores $\pi$
+    \Statex \Comment{\emph{Inicialização de distâncias e predecessores}}
+    \ForAll{$v \in V \setminus \{s\}$}
+      \State $d[v] \gets \infty$, $\pi[v] \gets \text{NULO}$
+    \EndFor
+    \State $d[s] \gets 0$, $\pi[s] \gets \text{NULO}$
+    \State $Q \gets \text{fila vazia}$; \Call{Enfileirar}{$Q, s$}
+    \While{$Q$ não estiver vazia}
+      \State $u \gets$ \Call{Desenfileirar}{$Q$}
+      \ForAll{vizinho $v \in \text{Adj}[u]$}
+        \If{$d[v] = \infty$}
+          \State $d[v] \gets d[u] + 1$
+          \State $\pi[v] \gets u$
+          \State \Call{Enfileirar}{$Q, v$}
+        \EndIf
+      \EndFor
+    \EndWhile
+    \State \Return $d, \pi$
+  \end{algorithmic}
+\end{algorithm}
+
+\section{Citações e Metadados do JEMS3}
+
+O SBCArt adota por padrão o sistema de citação autor-data da ABNT, exemplificado por \citeonline{Knuth:96}, recomendado pela CEIHC para reduzir o deslocamento contínuo entre o corpo do texto e a lista bibliográfica. Caso o comitê de programa exija o formato numérico, basta declarar \texttt{bibstyle=sbc-num} no comando \verb|\metadata|.
+
+Exemplos de citações no texto: obras de referência~\cite{Knuth:96,floats2014}, artigos em anais de congressos~\cite{alves03:simi} e capítulos temáticos~\cite{bobaoglu93:concepts}.
+
+Os metadados no padrão XMP são gravados com a versão de template \texttt{1.0}, garantindo validação imediata no upload do JEMS3. O recorte automático de referências pela plataforma é assegurado por marcadores estruturais invisíveis gerados no início e no término da seção bibliográfica impressa via \verb|\SBCprintbibliography|.
+
+\SBCprintbibliography
+
+\end{document}

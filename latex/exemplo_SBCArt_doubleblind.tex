@@ -1,0 +1,145 @@
+\documentclass[doubleblind]{SBCArt}
+
+\title{SBCArt: Diretrizes e Manual do Novo Modelo Oficial de Artigos da SBC (Revisão Double-Blind)}
+
+\translatedtitle{SBCArt: Guidelines and Manual for the New Official SBC Article Template (Double-Blind Review)}
+
+\shorttitle{Manual do Modelo SBCArt (Double-Blind)}
+\shortauthor{Autores Anônimos}
+
+%% Metadados da publicação para JEMS3 e SBC OpenLib (SOL)
+\metadata
+  {
+    publicationTitle={Simpósio Brasileiro de Computação},
+    publicationAcronym={SBC 2026},
+    idjems={12345},
+    publicationYear=2026,
+    bibstyle=sbc,
+  }
+
+%% Declaração de Autores e Instituições
+%% No modo doubleblind, estes dados permanecem no código mas são AUTOMATICAMENTE
+%% suprimidos do PDF gerado e dos metadados XMP, garantindo o anonimato na revisão.
+\author
+  {
+    first=José,
+    last=Viterbo,
+    email=viterbo@ic.uff.br,
+    institution={UFF,SBC},
+    country=Brasil,
+    orcid=0000-0002-0339-6624,
+  }
+
+\author
+  {
+    first=Nelson,
+    middle=Silva,
+    last=Lago,
+    email=lago@ime.usp.br,
+    institution={USP},
+    country=Brasil,
+    orcid=0000-0002-4306-8078,
+  }
+
+\author
+  {
+    first=Raphael,
+    middle=Malinski,
+    last=Vieira,
+    email=rmvieira@inf.ufrgs.br,
+    institution={UFRGS},
+    country=Brasil,
+    orcid=0009-0009-1113-0867,
+  }
+
+\author
+  {
+    first=Lisandro,
+    last=Granville,
+    email=granville@inf.ufrgs.br,
+    institution={UFRGS,SBC},
+    country=Brasil,
+    orcid=0000-0001-8956-8660,
+  }
+
+\institution{UFF}{Universidade Federal Fluminense}
+\institution{SBC}{Sociedade Brasileira de Computação}
+\institution{USP}{Universidade de São Paulo}
+\institution{UFRGS}{Universidade Federal do Rio Grande do Sul}
+
+%% Resumo e Palavras-chave
+\resumo{Este exemplo demonstra o modo de avaliação anônima (\texttt{doubleblind} ou \texttt{anonymous}) do novo modelo oficial SBCArt. A opção omite automaticamente os nomes dos autores, filiações, e-mails, seções de agradecimentos e agências de fomento, além de mascarar metadados embutidos no PDF. Ao final da fase de revisão, os autores apenas removem a opção \texttt{doubleblind} para produzir a versão final (camera-ready) sem alterar nenhuma outra linha do documento.}
+
+\abstract{This example demonstrates the double-blind anonymous review mode (\texttt{doubleblind} or \texttt{anonymous}) of the SBCArt template. Author names, affiliations, emails, funding, and acknowledgments are automatically suppressed from the compiled PDF and embedded metadata.}
+
+\palavraschave{SBCArt \sep Revisão Double-Blind \sep Avaliação Anônima \sep Acessibilidade Digital}
+\keywords{SBCArt \sep Double-Blind Review \sep Anonymous Review \sep Digital Accessibility}
+
+\contributeinfo{Os autores contribuíram conjuntamente para a concepção do modelo.}
+\acknowledgements{Agradecemos às agências de fomento e revisores que apoiaram este estudo.}
+\funding{Projeto financiado pelo CNPq e CAPES.}
+\datainfo{Códigos e dados complementares estão disponíveis no repositório oficial da SBC.}
+
+\begin{document}
+
+\maketitle
+
+\section{Introdução}
+
+A integridade do processo de avaliação pelos pares em diversas conferências e periódicos da SBC exige anonimato mútuo (\foreignlanguage{english}{double-blind peer review}). No modelo anterior, autores frequentemente esqueciam de remover agradecimentos, e-mails ou deixavam seus nomes nos metadados do documento.
+
+No \textbf{SBCArt}, o anonimato é garantido programmaticamente através da opção \texttt{doubleblind}, preservando integralmente todas as normas de acessibilidade digital (Lei nº 13.146/2015, ABNT NBR 17225, WCAG 2.2 e ISO 14289-1) e suporte a citações autor-data~\cite{Knuth:96}:
+\begin{verbatim}
+\documentclass[doubleblind]{SBCArt}
+\end{verbatim}
+
+\section{Recursos do Modo Double-Blind}
+
+Ao ativar esta opção:
+\begin{enumerate}
+  \item O bloco de autores e filiações é substituído pelo aviso formal padronizado \emph{Autores omitidos para avaliação duplo-cega};
+  \item As declarações de agradecimentos (\verb|\acknowledgements|) e fontes de financiamento (\verb|\funding|) são suprimidas;
+  \item Os metadados XMP de autoria gravados no PDF são limpos, impedindo identificação através de leitores de PDF ou ferramentas forenses.
+\end{enumerate}
+
+\section{Algoritmos e Pseudocódigo}
+
+O modelo inclui suporte nativo a pseudocódigo acessível com \texttt{algorithm} e \texttt{algpseudocode}:
+
+\begin{algorithm}[H]
+  \caption{Busca em Largura (BFS)}\label{alg:bfs_anon}
+  \begin{algorithmic}[1]
+    \Require Grafo $G = (V, E)$, raiz $s \in V$
+    \Ensure Distâncias $d$, predecessores $\pi$
+    \ForAll{$v \in V \setminus \{s\}$}
+      \State $d[v] \gets \infty$, $\pi[v] \gets \text{NIL}$
+    \EndFor
+    \State $d[s] \gets 0$, $\pi[s] \gets \text{NIL}$
+    \State $Q \gets \text{fila vazia}$; \Call{Enfileirar}{$Q, s$}
+    \While{$Q$ não estiver vazia}
+      \State $u \gets$ \Call{Desenfileirar}{$Q$}
+      \ForAll{vizinho $v \in \text{Adj}[u]$}
+        \If{$d[v] = \infty$}
+          \State $d[v] \gets d[u] + 1$, $\pi[v] \gets u$
+          \State \Call{Enfileirar}{$Q, v$}
+        \EndIf
+      \EndFor
+    \EndWhile
+    \State \Return $d, \pi$
+  \end{algorithmic}
+\end{algorithm}
+
+\section{Transição para Versão Final (Camera-Ready)}
+
+Após a aprovação do artigo, para gerar a versão final definitiva com autoria completa, os autores necessitam apenas alterar o cabeçalho para a opção padrão:
+\begin{verbatim}
+\documentclass{SBCArt}
+\end{verbatim}
+
+\section{Conclusão}
+
+O SBCArt simplifica o fluxo de trabalho editorial e protege o anonimato da comunidade científica brasileira.
+
+\bibliography{bibliografia}
+
+\end{document}

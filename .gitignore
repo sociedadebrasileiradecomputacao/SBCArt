@@ -1,27 +1,30 @@
-# Sistema
-.DS_Store
-Thumbs.db
-*~
-*.swp
-
-# Editores
-.vscode/
-.idea/
-
-# LaTeX (arquivos auxiliares gerados na compilação)
+# LaTeX intermediate files
 *.aux
+*.bbl
+*.blg
 *.log
 *.out
 *.toc
 *.lof
 *.lot
-*.bbl
-*.blg
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.upa
+*.upb
 *.nav
 *.snm
+*.vrb
 
-# Word (arquivos temporários)
-~$*
+# Word temporary files
+~$*.docx
+~$*.doc
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS artifacts
+.DS_Store
+Thumbs.db
