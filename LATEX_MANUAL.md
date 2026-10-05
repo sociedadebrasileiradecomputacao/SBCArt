@@ -375,18 +375,18 @@ The visual design of SBCArt is directly grounded in the official SBC Brand Usage
 | Visual Element | Official SBC Reference | Calibrated Hex Code | Contrast Ratio | Conformance Level | Primary Usage |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Institutional Blue** | Process Blue C/U (`#1479BE`) | `#1051C1` | **6.4:1** on white | WCAG 2.2 AAA | Underlined hyperlinks, abstract frame rule, `destaque`/`definicao` boxes. |
-| **Institutional Green** | Pantone 3278 C/U (`#0A846C`) | `#0D856C` | **4.75:1** on white | WCAG 2.2 AA | `exemplo` boxes, technical diagrams, and header micro-stripe. |
-| **Institutional Yellow**| Pantone 7548 C/U (`#F5C414`) | `#F6C61D` | Visual Accent | Brand Identity | Accent segment of the header tricolor rule. |
+| **Institutional Green** | Pantone 3278 C/U (`#0A846C`) | `#0D856C` | **4.75:1** on white | WCAG 2.2 AA | `exemplo` boxes, technical diagrams, and header rule segment. |
+| **Institutional Yellow**| Pantone 7548 C/U (`#F5C414`) | `#F6C61D` | Visual Accent | Brand Identity | Header rule segment. |
 | **Warning Amber** | Accessible Amber Alert | `#D97706` | **4.8:1** on white | WCAG 2.2 AA | Warning and ethical alert boxes (`aviso` / `warning`). |
-| **Dark Gray (Text)** | Pantone Cool Gray 11 (`#808184`) | `#6E6E6E` | **5.9:1** on white | WCAG 2.2 AA | Subtitles, secondary metadata, and `observacao` callouts. |
+| **Dark Gray (Text)** | Pantone Cool Gray 11 (`#808184`) | `#6E6E6E` | **5.9:1** on white | WCAG 2.2 AA | Subtitles, secondary metadata, `observacao` callouts, and gray header rule segment. |
 | **Light Gray (Border)** | Pantone Cool Gray 4 (`#D1D3D4`) | `#CBD5E1` | Subtle Divider | Visual Comfort | Subtle dividing rules and structural borders. |
 | **Soft Tint** | Slate 50 | `#F8FAFC` | **> 20:1** with black text | WCAG 2.2 AAA | Low eye-strain background fill for callouts and abstract. |
 
 > [!NOTE]
 > **Scientific Rationale for Calibration:** The original print logo blue (`#1479BE`) yields a 3.6:1 contrast ratio against white, below the 4.5:1 minimum required by WCAG AA. Calibrating to `#1051C1` preserves SBC's authentic blue identity while achieving 6.4:1 contrast (WCAG AAA). Similarly, `#6E6E6E` ensures 5.9:1 contrast for secondary headers.
 
-### 12.2 Header Micro-Branding Stripe
-Beneath the Creative Commons CC BY 4.0 license line on page 1, SBCArt features an institutional tricolor rule: a 36pt Blue bar, an 18pt Green bar, and a 9pt Yellow bar, followed by a continuous Slate Gray divider. This delivers instant visual distinction without raster image overhead.
+### 12.2 Balanced Four-Color Header Stripe
+Beneath the Creative Commons CC BY 4.0 license line on page 1, SBCArt features an institutional colored rule showcasing SBC's four official colors in perfectly balanced proportions (25% each): Blue (`#1051C1`), Yellow (`#F6C61D`), Green (`#0D856C`), and Gray (`#6E6E6E`), separated by clean 2pt micro-spaces. This delivers instant visual branding without raster image overhead.
 
 ### 12.3 Redundant Channel Encoding in Figures
 In accordance with SBC's *Plain Language Data Visualizations Guide* (Oliveira, Cappelli & Oliveira, 2023) and CEIHC recommendations:

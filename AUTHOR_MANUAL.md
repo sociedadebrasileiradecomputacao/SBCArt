@@ -540,10 +540,10 @@ SBCArt combines rigorous academic formatting with the official visual identity o
 | Visual Element | Official SBC Reference | Calibrated Hex Code | Contrast Ratio | Conformance Level | Primary Usage |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Institutional Blue** | Process Blue C/U (`#1479BE` / `#1A79BF`) | `#1051C1` | **6.4:1** on white | WCAG 2.2 AAA | Permanently underlined hyperlinks, abstract sidebar, `destaque` and `definicao` boxes. |
-| **Institutional Green** | Pantone 3278 C/U (`#0A846C` / `#0D856C`) | `#0D856C` | **4.75:1** on white | WCAG 2.2 AA | Example boxes (`exemplo`), technical illustrations, and header accent stripe. |
-| **Institutional Yellow**| Pantone 7548 C/U (`#F5C414` / `#F6C61D`) | `#F6C61D` | Visual Accent | Brand Identity | Micro-accent segment of the header tricolor rule. |
+| **Institutional Green** | Pantone 3278 C/U (`#0A846C` / `#0D856C`) | `#0D856C` | **4.75:1** on white | WCAG 2.2 AA | Example boxes (`exemplo`), technical illustrations, and header rule segment. |
+| **Institutional Yellow**| Pantone 7548 C/U (`#F5C414` / `#F6C61D`) | `#F6C61D` | Visual Accent | Brand Identity | Header rule segment. |
 | **Warning Amber** | Accessible Amber Alert | `#D97706` | **4.8:1** on white | WCAG 2.2 AA | Warning and ethical consideration boxes (`aviso` / `warning`). |
-| **Dark Gray (Text)** | Pantone Cool Gray 11 C/U (`#808184`) | `#6E6E6E` | **5.9:1** on white | WCAG 2.2 AA | Translated subtitles, license text, and note boxes (`observacao` / `note`). |
+| **Dark Gray (Text)** | Pantone Cool Gray 11 C/U (`#808184`) | `#6E6E6E` | **5.9:1** on white | WCAG 2.2 AA | Translated subtitles, license text, note boxes, and gray header rule segment. |
 | **Light Gray (Border)** | Pantone Cool Gray 4 C/U (`#D1D3D4`) | `#CBD5E1` | Subtle Divider | Visual Comfort | Subtle dividing rules and structural transition borders. |
 | **Soft Callout Tint** | Slate 50 | `#F8FAFC` | **> 20:1** with black text | WCAG 2.2 AAA | Low eye-strain background shading for callouts and abstract box. |
 
@@ -561,8 +561,8 @@ To highlight core findings, technical caveats, practical examples, and formal de
 
 *In Microsoft Word*, apply the corresponding styles: `SBCDestaque`, `SBCDefinicao`, `SBCObservacao`, `SBCExemplo`, and `SBCAviso`.
 
-### 14.3 Header Micro-Branding Stripe
-Beneath the Creative Commons CC BY 4.0 license line on the first page, SBCArt features a subtle institutional tricolor rule: a 36pt Blue bar, an 18pt Green bar, and a 9pt Yellow bar, followed by a continuous Slate Gray divider. This delivers instant visual distinction without raster image overhead.
+### 14.3 Balanced Four-Color Header Stripe
+Beneath the Creative Commons CC BY 4.0 license line on the first page, SBCArt features an institutional colored rule showcasing SBC's four official colors in perfectly balanced proportions (25% each): Blue (`#1051C1`), Yellow (`#F6C61D`), Green (`#0D856C`), and Gray (`#6E6E6E`), separated by clean 2pt micro-spaces. This delivers instant visual distinction without raster image overhead.
 
 ### 14.4 Redundant Channel Encoding in Figures
 In accordance with SBC's *Plain Language Data Visualizations Guide* (Oliveira, Cappelli & Oliveira, 2023) and CEIHC recommendations (2026):

@@ -642,13 +642,16 @@
 \newcommand*{\@sbc@numero}{\if@sbcart@numeropaginas\thepage\fi}
 
 \newlength{\sbc@ruleAboveHead}
-\setlength{\sbc@ruleAboveHead}{0pt}
+\newdimen\@sbc@regualen
 \newcommand*{\@sbc@reguadocabecalho}{%
   \par\vspace{3.5pt}%
-  \noindent\textcolor{sbc@azul}{\rule{36pt}{1.2pt}}\hspace{1.5pt}%
-  \textcolor{sbc@verde}{\rule{18pt}{1.2pt}}\hspace{1.5pt}%
-  \textcolor{sbc@amarelo}{\rule{9pt}{1.2pt}}\hspace{2pt}%
-  \textcolor{sbc@cinzaborda}{\rule{\dimexpr\textwidth-68pt\relax}{0.6pt}}%
+  \setlength{\@sbc@regualen}{\dimexpr(\textwidth - 6.5pt)/4\relax}%
+  \noindent\mbox{%
+    \textcolor{sbc@azul}{\rule{\@sbc@regualen}{1.2pt}}\hspace{2pt}%
+    \textcolor{sbc@amarelo}{\rule{\@sbc@regualen}{1.2pt}}\hspace{2pt}%
+    \textcolor{sbc@verde}{\rule{\@sbc@regualen}{1.2pt}}\hspace{2pt}%
+    \textcolor{sbc@cinza}{\rule{\@sbc@regualen}{1.2pt}}%
+  }\par
 }
 
 \def\ps@sbc{%

@@ -176,18 +176,18 @@ O padrão cromático do SBCArt deriva diretamente do *Manual de Usos da Identida
 | :--- | :--- | :--- | :--- | :--- |
 | **Texto de Corpo** | `#000000` | **21.0:1** | AAA (Excede 7.0:1) | Máximo contraste e legibilidade de leitura. |
 | **Azul Institucional SBC** | `#1051C1` | **6.4:1** | AAA / AA (Excede 4.5:1)| Hiperlinks com sublinhado permanente, filete de resumo, caixas `destaque` e `definicao`. |
-| **Verde Institucional SBC**| `#0D856C` | **4.75:1** | AA (Excede 4.5:1) | Pantone 3278 C/U oficial: caixas de exemplo (`exemplo`) e acento tricolor do cabeçalho. |
-| **Amarelo Institucional** | `#F6C61D` | Acento visual | Identidade Gráfica | Pantone 7548 C/U oficial: micro-acento da régua do cabeçalho. |
+| **Verde Institucional SBC**| `#0D856C` | **4.75:1** | AA (Excede 4.5:1) | Pantone 3278 C/U oficial: caixas de exemplo (`exemplo`) e segmento da régua do cabeçalho. |
+| **Amarelo Institucional** | `#F6C61D` | Acento visual | Identidade Gráfica | Pantone 7548 C/U oficial: segmento da régua do cabeçalho. |
 | **Âmbar de Aviso** | `#D97706` | **4.8:1** | AA (Excede 4.5:1) | Caixas de aviso editorial, ética e acessibilidade (`aviso`). |
-| **Subtítulos e Metadados** | `#6E6E6E` | **5.9:1** | AA (Excede 4.5:1) | Pantone Cool Gray 11 calibrado: subtítulos traduzidos e caixas `observacao`. |
+| **Subtítulos e Metadados** | `#6E6E6E` | **5.9:1** | AA (Excede 4.5:1) | Pantone Cool Gray 11 calibrado: subtítulos traduzidos, caixas `observacao` e segmento cinza da régua. |
 | **Filetes e Réguas** | `#CBD5E1` | Divisória suave | Conforto Visual | Linhas divisórias estruturais de transição. |
 | **Fundo de Destaque** | `#F8FAFC` | **> 20:1** | AAA | Fundo suave de alto conforto visual das caixas semânticas e do resumo. |
 
 **Duplo Reforço Perceptivo**: Todos os links no documento recebem sublinhado tipográfico permanente (`\uline`), cumprindo a exigência de que a cor **nunca** seja o único meio de transmitir informação ou identificar elementos clicáveis.
 
-### 5.4 Régua Tricolor Institucional no Cabeçalho
-No topo da primeira página, sob a linha de licença Creative Commons CC BY 4.0, o SBCArt exibe uma elegante régua tricolor institucional:
-$$\text{Barra Azul (36pt)} \quad \mid \quad \text{Barra Verde (18pt)} \quad \mid \quad \text{Barra Amarela (9pt)} \quad \mid \quad \text{Filete Cinza Contínuo}$$
+### 5.4 Régua Institucional Colorida no Cabeçalho
+No topo da primeira página, sob a linha de licença Creative Commons CC BY 4.0, o SBCArt exibe uma elegante régua institucional com as quatro cores oficiais da SBC distribuídas de forma perfeitamente balanceada (25% cada):
+$$\text{Azul (25\%)} \quad \mid \quad \text{Amarelo (25\%)} \quad \mid \quad \text{Verde (25\%)} \quad \mid \quad \text{Cinza (25\%)}$$
 Essa assinatura gráfica assegura identificação institucional imediata da SBC sem o custo computacional ou de acessibilidade de carregar imagens externas no cabeçalho.
 
 ### 5.5 Imagens com Hover Tooltip e Texto Alternativo Obrigatório
@@ -249,7 +249,7 @@ Trechos ou termos em línguas estrangeiras (ex.: citações em inglês dentro de
 
 ### 5.10 Design Editorial Moderno e Caixas de Destaque Semânticas
 O modelo incorpora inovações de diagramação editorial de alto padrão, combinando apuro visual com rigorosa utilidade e acessibilidade:
-- **Banner Editorial no Topo da Página 1**: Apresenta a identificação da publicação à esquerda, o selo `SBC OpenLib • Acesso Aberto` à direita, a licença CC-BY 4.0 hiperlinkada e a régua tricolor institucional SBC (Azul, Verde, Amarelo e cinza);
+- **Banner Editorial no Topo da Página 1**: Apresenta a identificação da publicação à esquerda, o selo `SBC OpenLib • Acesso Aberto` à direita, a licença CC-BY 4.0 hiperlinkada e a régua colorida institucional SBC balanceada em quatro cores (Azul, Amarelo, Verde e Cinza);
 - **Bloco de Resumo Institucional**: Moldura estilizada com filete vertical em azul SBC de 2.5pt e fundo suave em cinza-gelo (`#F8FAFC`, contraste com o texto preto > 20:1, atendendo ao nível AAA da WCAG 2.2);
 - **Caixas de Destaque Semânticas**: Ambientes nativos de alta performance (`destaque`, `definicao`, `observacao`, `exemplo`, `aviso`, com aliases `takeaway`, `definition`, `note`, `example`, `warning`) para realçar mensagens centrais, definições, advertências e casos de uso sem a sobrecarga de pacotes pesados como `tcolorbox`;
 - **Paridade Total no Word**: Estilos equivalentes (`SBCResumo`, `SBCDestaque`, `SBCDefinicao`, `SBCObservacao`, `SBCExemplo`, `SBCAviso`) integrados nativamente aos arquivos `.docx` através de bordas e sombreamento OpenXML.

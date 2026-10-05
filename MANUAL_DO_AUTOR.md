@@ -545,9 +545,9 @@ O modelo SBCArt foi concebido integrando de forma autêntica o Manual de Usos da
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Azul Institucional** | Process Blue C/U (`#1479BE` / `#1A79BF`) | `#1051C1` | **6.4:1** sobre branco | WCAG 2.2 AAA | Hiperlinks com sublinhado permanente, filete lateral do resumo, caixas `destaque` e `definicao`. |
 | **Verde Institucional** | Pantone 3278 C/U (`#0A846C` / `#0D856C`) | `#0D856C` | **4.75:1** sobre branco | WCAG 2.2 AA | Caixas de exemplo (`exemplo`), ilustrações técnicas e segmento da régua do cabeçalho. |
-| **Amarelo Institucional**| Pantone 7548 C/U (`#F5C414` / `#F6C61D`) | `#F6C61D` | Acento Visual | Identidade de Marca | Micro-acento institucional na régua tricolor do cabeçalho. |
+| **Amarelo Institucional**| Pantone 7548 C/U (`#F5C414` / `#F6C61D`) | `#F6C61D` | Acento Visual | Identidade de Marca | Segmento da régua do cabeçalho institucional. |
 | **Âmbar Alerta** | Alerta Acessível | `#D97706` | **4.8:1** sobre branco | WCAG 2.2 AA | Caixas de advertência, anonimização e aspectos éticos (`aviso` / `warning`). |
-| **Cinza Escuro (Texto)** | Pantone Cool Gray 11 C/U (`#808184`) | `#6E6E6E` | **5.9:1** sobre branco | WCAG 2.2 AA | Subtítulos traduzidos, linha de licença e caixas de observação (`observacao` / `note`). |
+| **Cinza Escuro (Texto)** | Pantone Cool Gray 11 C/U (`#808184`) | `#6E6E6E` | **5.9:1** sobre branco | WCAG 2.2 AA | Subtítulos traduzidos, linha de licença, caixas `observacao` e segmento cinza da régua. |
 | **Cinza Claro (Borda)** | Pantone Cool Gray 4 C/U (`#D1D3D4`) | `#CBD5E1` | Divisor Sutil | Conforto Visual | Filetes divisórios finos e transições estruturais. |
 | **Fundo Suave** | Slate 50 | `#F8FAFC` | **> 20:1** com texto preto | WCAG 2.2 AAA | Fundo suave de baixo cansaço visual para caixas de destaque e bloco de resumo. |
 
@@ -565,8 +565,8 @@ Para enfatizar conclusões, ressalvas técnicas, exemplos práticos e definiçõ
 
 *No Microsoft Word*, utilize os estilos correspondentes: `SBCDestaque`, `SBCDefinicao`, `SBCObservacao`, `SBCExemplo` e `SBCAviso`.
 
-### 14.3 Régua Tricolor Institucional no Cabeçalho
-Abaixo da linha de licença Creative Commons CC BY 4.0 na primeira página, o modelo exibe uma régua tricolor institucional: uma barra azul de 36pt, uma barra verde de 18pt e uma barra amarela de 9pt, seguidas por um filete fino contínuo em cinza-ardósia. Esse toque confere distinção visual imediata com peso gráfico zero.
+### 14.3 Régua Institucional Colorida no Cabeçalho
+Abaixo da linha de licença Creative Commons CC BY 4.0 na primeira página, o modelo exibe uma elegante régua institucional com as quatro cores oficiais da SBC distribuídas de forma perfeitamente balanceada (25% cada): uma barra em azul institucional (`#1051C1`), uma barra em amarelo (`#F6C61D`), uma barra em verde (`#0D856C`) e uma barra em cinza (`#6E6E6E`), separadas por micro-espaços de 2pt. Esse toque confere distinção visual imediata com peso gráfico zero.
 
 ### 14.4 Redundância Multicanal em Gráficos
 Em estrito cumprimento ao *Guia de Gráficos em Linguagem Simples* da SBC (Oliveira, Cappelli e Oliveira, 2023) e ao parecer da CEIHC (2026):

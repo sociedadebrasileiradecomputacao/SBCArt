@@ -397,18 +397,18 @@ O design visual do modelo SBCArt baseia-se no Manual de Usos da Marca da SBC e n
 | Elemento Visual | Referência Oficial SBC | Hex Calibrado | Taxa de Contraste | Nível WCAG | Aplicação Primária |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Azul Institucional** | Process Blue C/U (`#1479BE`) | `#1051C1` | **6.4:1** sobre branco | WCAG 2.2 AAA | Links sublinhados, barra do resumo e caixas de `destaque`/`definicao`. |
-| **Verde Institucional** | Pantone 3278 C/U (`#0A846C`) | `#0D856C` | **4.75:1** sobre branco | WCAG 2.2 AA | Caixas de `exemplo`, ilustrações técnicas e faixa do cabeçalho. |
-| **Amarelo Institucional**| Pantone 7548 C/U (`#F5C414`) | `#F6C61D` | Acento visual | Identidade de Marca | Micro-acento na régua tricolor do cabeçalho institucional. |
+| **Verde Institucional** | Pantone 3278 C/U (`#0A846C`) | `#0D856C` | **4.75:1** sobre branco | WCAG 2.2 AA | Caixas de `exemplo`, ilustrações técnicas e segmento da régua do cabeçalho. |
+| **Amarelo Institucional**| Pantone 7548 C/U (`#F5C414`) | `#F6C61D` | Acento visual | Identidade de Marca | Segmento da régua do cabeçalho institucional. |
 | **Âmbar Alerta** | Alerta Acessível | `#D97706` | **4.8:1** sobre branco | WCAG 2.2 AA | Caixas de advertência (`aviso` / `warning`) e considerações éticas. |
-| **Cinza Escuro (Texto)** | Pantone Cool Gray 11 (`#808184`) | `#6E6E6E` | **5.9:1** sobre branco | WCAG 2.2 AA | Subtítulos traduzidos, metadados e caixas de `observacao`. |
+| **Cinza Escuro (Texto)** | Pantone Cool Gray 11 (`#808184`) | `#6E6E6E` | **5.9:1** sobre branco | WCAG 2.2 AA | Subtítulos traduzidos, metadados, caixas `observacao` e segmento cinza da régua. |
 | **Cinza Claro (Borda)** | Pantone Cool Gray 4 (`#D1D3D4`) | `#CBD5E1` | Divisor sutil | Conforto Visual | Filetes divisórios sutis e transições estruturais. |
 | **Fundo Suave** | Slate 50 | `#F8FAFC` | **> 20:1** com texto preto | WCAG 2.2 AAA | Sombreamento de fundo com baixo cansaço visual para caixas. |
 
 > [!NOTE]
 > **Racional Científico da Calibração:** O azul da marca para impressão (`#1479BE`) possui contraste de 3.6:1 sobre branco, abaixo do limiar de 4.5:1 exigido pela WCAG AA e ABNT NBR 17225. A calibração para `#1051C1` preserva a autêntica identidade da SBC ao mesmo tempo em que atinge 6.4:1 (nível AAA). De forma idêntica, `#6E6E6E` assegura 5.9:1 para subtítulos.
 
-### 12.2 Régua Tricolor do Cabeçalho Institucional
-Abaixo da linha de licença Creative Commons CC BY 4.0 na primeira página, o modelo inclui uma elegante régua tricolor institucional: uma barra azul de 36pt, uma barra verde de 18pt e uma barra amarela de 9pt, seguidas por um filete contínuo em cinza-ardósia. Esse toque visual garante imediata identificação institucional da SBC com tempo zero de compilação.
+### 12.2 Régua Institucional Colorida no Cabeçalho
+Abaixo da linha de licença Creative Commons CC BY 4.0 na primeira página, o modelo inclui uma elegante régua institucional com as quatro cores oficiais da SBC distribuídas de forma perfeitamente balanceada (25% cada): uma barra em azul institucional (`#1051C1`), uma barra em amarelo (`#F6C61D`), uma barra em verde (`#0D856C`) e uma barra em cinza (`#6E6E6E`), separadas por micro-espaços de 2pt. Esse toque visual garante imediata identificação institucional da SBC com tempo zero de compilação.
 
 ### 12.3 Redundância Multicanal em Gráficos
 Em cumprimento ao *Guia de Gráficos em Linguagem Simples* da SBC (Oliveira, Cappelli e Oliveira, 2023) e ao relatório da CEIHC (2026):
