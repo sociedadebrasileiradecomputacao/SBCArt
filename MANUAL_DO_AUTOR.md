@@ -637,3 +637,4 @@ Em caso de dúvidas técnicas, sugestões ou relatos de inconsistência no templ
 - **Repositório Oficial no GitHub**: [https://github.com/sociedadebrasileiradecomputacao/SBCArt](https://github.com/sociedadebrasileiradecomputacao/SBCArt)
 
 *A Sociedade Brasileira de Computação agradece a sua colaboração para uma ciência brasileira de excelência, universalmente acessível e inclusiva!*
+

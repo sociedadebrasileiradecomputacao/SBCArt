@@ -632,3 +632,4 @@ For technical questions, suggestions, or template inquiries:
 - **Official GitHub Repository**: [https://github.com/sociedadebrasileiradecomputacao/SBCArt](https://github.com/sociedadebrasileiradecomputacao/SBCArt)
 
 *The Brazilian Computer Society thanks you for advancing open, universally accessible, and inclusive computer science!*
+
