@@ -37,6 +37,7 @@ EXAMPLES=("exemplo_SBCArt" "exemplo_SBCArt_en" "exemplo_SBCArt_es" "exemplo_SBCA
             echo "     ✓ latex/$ex.pdf gerado com sucesso."
         fi
     done
+    rm -f *.aux *.bbl *.blg *.log *.out *.upa *.upb *.toc *.lof *.lot *.fls *.fdb_latexmk *.synctex.gz
 )
 
 echo ""
@@ -44,6 +45,11 @@ echo "[3/3] Executando checagens automáticas de acessibilidade (a11y)..."
 if [ -f "tools/a11y.py" ] && [ -f "latex/exemplo_SBCArt.pdf" ]; then
     python3 tools/a11y.py latex/exemplo_SBCArt.pdf
 fi
+
+# Limpeza de artefatos temporários do Python e do SO
+find "$DIR" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+find "$DIR" -name "*.pyc" -delete 2>/dev/null || true
+find "$DIR" -name ".DS_Store" -delete 2>/dev/null || true
 
 echo "================================================================================"
 echo " Concluído! Todos os artefatos do SBCArt estão prontos."
