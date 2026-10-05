@@ -1,257 +1,437 @@
-# Definitive Author Manual — SBCArt
+# Comprehensive Author Manual — SBCArt
 **Brazilian Computer Society (SBC)**  
 *Information Technology Directorate (DTI/SBC)*  
 
 ---
 
-## 1. Welcome and Introduction
+## 1. Introduction and Welcome
 
 Dear Author,
 
-Welcome to **SBCArt**, the official publishing standard of the Brazilian Computer Society (SBC). SBCArt is used across all proceedings of SBC events (CSBC, SBSeg, SBBD, IHC, ERs, etc.), journals indexed in **SBC OpenLib (SOL)**, and manuscript submissions managed by the **JEMS3** platform.
+Welcome to **SBCArt**, the unified official scientific publication standard of the **Brazilian Computer Society (SBC)**. SBCArt is the mandatory template for all conference proceedings (CSBC, SBSeg, SBBD, IHC, ERs, SBRC, etc.), symposiums, journals indexed in the **SBC OpenLib (SOL)** digital repository, and submissions managed via the **JEMS3** editorial system.
 
-SBCArt was designed to transform national scientific publishing into a global benchmark of **Digital Accessibility**, **Typographic Modernity**, and **Editorial Efficiency**. This manual guides authors and reviewers in preparing high-impact papers that are fully accessible and comprehensible to all researchers, including individuals with disabilities using assistive technologies (such as screen readers, screen magnifiers, and braille displays).
+SBCArt was engineered to establish Brazilian scientific output as an international reference in **Digital Accessibility**, **Modern Typography**, and **Editorial Efficiency**. This manual provides detailed instructions for authors, reviewers, and editors to produce papers of the highest scholarly rigor that are completely usable and intelligible to everyone—with or without disabilities—leveraging modern assistive technologies (such as screen readers, screen magnifiers, refreshable Braille displays, and keyboard navigation).
 
 ---
 
 ## 2. Choosing Your Authoring Environment: LaTeX vs. Microsoft Word
 
-SBCArt guarantees **100% architectural and structural parity** between two authoring tools:
+SBCArt offers **100% visual and structural parity** between two supported environments:
 
-| Feature / Requirement | LaTeX (`latex/SBCArt.cls`) | Microsoft Word (`docx/SBCArt.docx`) |
+| Feature | LaTeX (`latex/SBCArt.cls`) | Microsoft Word (`docx/SBCArt.docx`) |
 | :--- | :--- | :--- |
-| **Engine / Compatibility** | pdfLaTeX (Type 1 fonts) | Microsoft Word 2016+ / Office 365 / LibreOffice |
-| **Compilation Speed** | Sub-second (<1s) local & Overleaf | Immediate (WYSIWYG) |
-| **Accessibility Marking** | Native `/StructTreeRoot`, `/MarkInfo`, `/TU` | Word accessibility checker & named XML styles |
-| **Math Accessibility** | Native with `axessibility` (ActualText) | Native Word Equation editor (MathML) |
-| **Image Descriptions** | Mandatory via `\accessiblefigure` / `\figuraacessivel` | Mandatory via Alt Text on Shapes/Images |
-| **JEMS3 Reference Clipping** | Structural markers (`##init_bibliography##`) | Structured `SBCReferencia` style |
+| **Target Audience** | Authors familiar with code, equations, and BibTeX | Authors accustomed to WYSIWYG editing |
+| **Engine / Format** | pdfLaTeX (TeX Live 2023+ recommended) | Microsoft Word 2016+, Office 365, LibreOffice |
+| **Image Accessibility** | Mandatory `\accessiblefigure` / `\figuraacessivel` macros | Built-in "Edit Alt Text..." panel |
+| **Multiple Images (Subfigures)** | Semantic `minipage` or `subcaption` package | Borderless tables or panels with individual alt text |
+| **Flexible / Full-width Tables** | `tabularx`, `adjustbox`, `table*`, and `booktabs` | Native tables with repeated headers and auto-fit |
+| **Pseudocode / Algorithms** | `algorithm` + `algpseudocode` (numbered lines) | `SBCAlgoritmo` style (monospace font & shaded background) |
+| **JEMS3 / SOL Metadata** | Injected natively into PDF header (XMP / PDF/UA) | Requires post-processing via `tools/metadados-docx.py` |
+| **Assistive Math** | Phonetic math reading via `axessibility` | Native Word equations (OMML/MathML) |
+| **Compilation Speed** | Sub-second (<1s with pdfLaTeX, ideal for Overleaf) | Standard Word document saving |
 
-Both pipelines produce valid, compliant documents. Choose the environment that best fits your workflow.
+Both ecosystems fully comply with national and international accessibility regulations. Choose the platform where you and your co-authors work most effectively.
 
 ---
 
-## 3. LaTeX Class Options and Variation Matrix
+## 3. Parametrized Options Matrix
 
-To configure your LaTeX document, declare the class options in `\documentclass`:
+SBCArt consolidates all editorial variations into a single class file.
+
+### 3.1 LaTeX Syntax
+In your `.tex` document preamble, configure desired options in the `\documentclass` declaration:
 
 ```latex
 \documentclass[<options>]{SBCArt}
 ```
 
-The available options include both English terms and Portuguese aliases:
+The template accepts options in **English** and **Portuguese** interchangeably:
 
 1. **Column Layout**:
-   - `onecolumn` or `singlecolumn` (alias: `umacoluna`) (*Recommended default for accessibility*): Single-column layout. Eliminates flow breaks, simplifies screen magnification, and provides uninterrupted reading for screen readers.
-   - `twocolumn` (alias: `duascolunas`): Classic two-column layout (8.0 cm columns, 0.8 cm gutter).
+   - `onecolumn`, `singlecolumn`, or `umacoluna` (*Default, strongly recommended for accessibility*): Single-column formatting (17.5 cm text width). Eliminates layout reading order jumps, facilitates text zoom on small screens, and provides uninterrupted screen reader flow.
+   - `twocolumn` or `duascolunas`: Traditional two-column layout (8.0 cm column width, 0.8 cm column separator). Broad floats spanning both columns must use `figure*` and `table*`.
 
 2. **Peer Review Mode**:
-   - `singleblind` or `notblind` (alias: `revisaoaberta`, `aberto`) (*Default*): Open review with author names, affiliations, emails, and ORCID badges visible.
-   - `doubleblind`, `blind`, or `anonymous` (alias: `duplocego`, `anonimo`): Anonymous submission for double-blind peer review. Author names, affiliations, emails, ORCID badges, and funding notes are automatically masked without breaking pagination.
+   - `singleblind`, `notblind`, or `aberto` (*Default*): Open review with author names, affiliations, emails, interactive ORCID badges, acknowledgements, and funding information visible.
+   - `doubleblind`, `blind`, `anonymous`, or `duplocego`: Anonymous submission for double-blind peer review. Author names, affiliations, emails, ORCID badges, acknowledgements, and funding sections are automatically suppressed and replaced with anonymization markers without disrupting pagination or cross-references.
 
-3. **Author Block Layout**:
-   - `authorsRunIn` or `authorsInParagraph` (alias: `autoresEmLinha`) (*Default in onecolumn*): Continuous linear authorship with name, affiliation, email, and ORCID without cognitive overhead of superscripts.
-   - `authorsTraditional` (alias: `autoresTradicional`) (*Default in twocolumn*): Traditional grouped names with numbered superscript blocks.
+3. **Author Disposition**:
+   - `authorsRunIn` or `autoresEmLinha` (*Default in onecolumn mode*): Continuous linear layout where author name, affiliation, email, and ORCID appear together on a single line without superscript index overload.
+   - `authorsTraditional` or `autoresTradicional` (*Default in twocolumn mode*): Traditional grouped author names followed by stacked affiliations numbered via superscripts.
 
-4. **Document Language**:
-   - `portuguese` or `brazilian` (alias: `portugues`) (*Default*)
-   - `english` (alias: `ingles`)
-   - `spanish` (alias: `espanhol`)
+4. **Primary Document Language**:
+   - `portuguese` or `portugues` (*Default*): Portuguese hyphenation and section labels ("Resumo", "Figura", "Tabela", "Algoritmo", "Referências").
+   - `english` or `ingles`: English hyphenation and section labels ("Abstract", "Figure", "Table", "Algorithm", "References").
+   - `spanish` or `espanhol`: Spanish hyphenation and section labels ("Resumen", "Figura", "Tabla", "Algoritmo", "Referencias").
 
-5. **Typography**:
-   - `sans` or `sansserif` (alias: `semserifa`) (*Default*): Helvetica/Nimbus Sans for superior screen legibility and dyslexia support.
-   - `serif` (alias: `comserifa`): Times-compatible typeface for classic print-oriented volumes.
+5. **Typographic Family**:
+   - `sans` or `semserifa` (*Default*): Sans-serif font (Nimbus Sans / Arial), recommended by accessibility specialists for superior screen legibility.
+   - `serif` or `comserifa`: Classical serif font (Nimbus Roman / Times New Roman).
 
 6. **Page Numbering**:
-   - Omitted (*Default*): Page numbers suppressed for proceedings integration.
-   - `pagenumbers` (alias: `numeropaginas`, `numeracaopaginas`): Page numbers displayed in the footer.
+   - Disabled by default (*Final camera-ready manuscripts for SBC proceedings and journals*).
+   - `pagenumbers`, `numeropaginas`, or `numeracaopaginas`: Displays footer page numbering during drafts or review rounds.
 
 7. **Hyperlink Colors**:
-   - `colorlinks` (alias: `linkscomcor`) (*Default*): High-contrast blue (`#1051C1`, 6.4:1 contrast ratio against white) with mandatory visual underline.
-   - `nocolorlinks` (alias: `semlinkscomcor`): Black text links.
+   - `colorlinks` or `linkscomcor` (*Default*): Hyperlinks colored in institutional blue `#1051C1` (6.4:1 contrast ratio) with permanent underlining.
+   - `nocolorlinks` or `semlinkscomcor`: Monochromatic links for pure black-and-white physical printing.
+
+### 3.2 Microsoft Word Templates
+Pre-configured templates are available in the `docx/` folder:
+- `docx/SBCArt.docx` — Single column, Portuguese, named authors;
+- `docx/SBCArt_2col.docx` — Two columns, Portuguese, traditional layout;
+- `docx/SBCArt_doubleblind.docx` — Anonymous single-column submission;
+- `docx/SBCArt_en.docx` — Single column, English;
+- `docx/SBCArt_es.docx` — Single column, Spanish.
 
 ---
 
-## 4. Metadata and Preamble Configuration
+## 4. Title, Authors, Institutions, and ORCID Identifiers
 
-All commands are fully bilingual, supporting both English and Portuguese syntax.
+### 4.1 Title and Translated Title
+Declare the title in the preamble. Non-English articles must supply an English translated title for international indexing:
 
 ```latex
-\documentclass[english]{SBCArt}
-
+% English primary title with Portuguese translation:
 \title{SBCArt: Guidelines and Manual for the New Official SBC Article Template}
 \translatedtitle{SBCArt: Diretrizes e Manual do Novo Modelo Oficial de Artigos da SBC}
 
-\shorttitle{SBCArt Author Manual}
-\shortauthor{Example et al. 2026}
+% Or using Portuguese commands:
+% \titulo{...}
+% \titulotraduzido{...}
 
-\metadata
-  {
-    publicationTitle   = {Anais do XLIV Congresso da SBC},
-    publicationAcronym = {CSBC 2026},
-    year               = {2026},
-    bibstyle           = {sbc}, % sbc (author-date, default) or sbc-num (numerical)
-    category           = {Full Paper},
-  }
+% Running headers:
+\shorttitle{SBCArt Template Manual} % or \titulocurto{...}
+\shortauthor{Example et al. (2026)} % or \autorcurto{...}
 ```
 
-### 4.1 Author and Affiliation Registration
+### 4.2 Golden Rule: "In-line Authors" (*Autoria em Linha*)
+Traditional academic articles relied on numerical superscripts next to author names referring to footnotes at the bottom of the page. This approach has been retired in SBCArt because it breaks sequential screen reader navigation and forces visually impaired readers to memorize arbitrary numbers.
 
-Register each author using an `\author{...}` block (or `\autor{...}`):
+In **single-column mode (default)**, all author attributes are presented in a unified in-line stream:
+$$\text{Author Name } [\text{iD: ORCID}] \ [ \text{Institution} \mid \text{email} \mid \text{ORCID: number} ]$$
+
+### 4.3 Registering Authors in LaTeX
+Register each author individually using `\author{...}` or `\autor{...}`:
 
 ```latex
 \author
   {
-    firstName      = João da Silva,
-    lastName       = Exemplo,
-    email          = joao@uniexemplo.edu.br,
-    institutionID  = {UniExemplo, IMT},
-    country        = Brazil,
-    orcid          = 0000-0002-1825-0097,
+    first=João,
+    middle=da Silva,
+    last=Exemplo,
+    email=joao@uniexemplo.edu.br,
+    institution={UniExemplo,IMT},
+    country=Brazil,
+    orcid=0000-0002-1825-0097,
   }
 
 \author
   {
-    first          = Maria,
-    middle         = dos Santos,
-    last           = Modelo,
-    email          = maria@instmodelo.org.br,
-    institution    = {IMT},
-    country        = Brazil,
-    orcid          = 0000-0001-5109-3700,
+    first=Maria,
+    middle=dos Santos,
+    last=Modelo,
+    email=maria@instmodelo.org.br,
+    institution={IMT},
+    country=Brazil,
+    orcid=0000-0001-5109-3700,
   }
 
-% Institutional mappings (name and address):
-\institution{UniExemplo}{University of Example, 0 Example Street, Example City, Brazil}
-\institution{IMT}{Model Institute of Technology, 100 Sample Ave, Model City, Brazil}
-
-% Extended notes or additional affiliations (optional):
-\extraAffiliationsLast{Researchers associated with demonstrative scientific programs.}
+% Institutional mappings and physical addresses:
+\institution{UniExemplo}{Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brazil}
+\institution{IMT}{Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brazil}
 ```
 
-#### Automatic Features:
-- **Interactive ORCID Badge**: The official Type 1 vector ORCID icon (`logos/orcid-icone.pdf`) is rendered beside each author name with zero compilation overhead. Hovering displays a native tooltip `ORCID: 0000-...`, and clicking directly opens `https://orcid.org/...`.
-- **Screen Reader Announcements**: The ORCID number is also announced in text for screen readers that do not parse raw link annotations.
+#### Automated Features in LaTeX:
+- **Interactive ORCID Badge**: The official ORCID icon is displayed adjacent to the author's name. Hovering the mouse triggers a tooltip showing `ORCID: 0000-0002-...`, and clicking opens the verified URL (`https://orcid.org/...`).
+- **Zero-Overhead Performance**: The icon is drawn from a pre-rendered Type 1 vector file (`logos/orcid-icone.pdf`), compiling instantly without heavy packages like `academicons` or TikZ.
+- **Double-Blind Anonymization**: When `doubleblind` mode is enabled, author information is completely suppressed and replaced by an anonymous review notice.
 
 ---
 
-## 5. Article Structure and Bilingual Commands
+## 5. Abstract, Resumo, Resumen, and Keywords
 
-The table below summarizes the bilingual command equivalents provided by `SBCArt.cls`:
+SBCArt natively supports bilingual abstracts adhering to international publishing standards.
 
-| Purpose | English Command | Portuguese Alias |
-| :--- | :--- | :--- |
-| Title | `\title{...}` | `\titulo{...}` |
-| Translated Title | `\translatedtitle{...}` | `\titulotraduzido{...}` |
-| Short Title (header) | `\shorttitle{...}` | `\titulocurto{...}` |
-| Short Author (header) | `\shortauthor{...}` | `\autorcurto{...}` |
-| Author Block | `\author{...}` | `\autor{...}` |
-| Institution | `\institution{id}{name}` | `\instituicao{id}{nome}` |
-| Publication Metadata | `\metadata{...}` | `\metadados{...}` |
-| Accessible Figure | `\accessiblefigure{alt}[opt]{file}` | `\figuraacessivel{alt}{opt}{file}` |
-| Compact Image | `\sbcimage[opt]{file}{alt}` | `\sbcfigura[opt]{file}{alt}` |
-| Abstract / Resumo | `\abstract{...}` | `\resumo{...}` (or `\resumen{...}`) |
-| Keywords | `\keywords{...}` | `\palavraschave{...}` (or `\palabrasclave{...}`) |
-| Author Contributions | `\authorcontributions{...}` / `\contributeinfo{...}` | `\contribuicoes{...}` |
-| Acknowledgements | `\acknowledgements{...}` | `\agradecimentos{...}` |
-| Funding | `\funding{...}` | `\financiamento{...}` |
-| Data Availability | `\dataavailability{...}` / `\datainfo{...}` | `\disponibilidadedados{...}` / `\dados{...}` |
-| Additional Information | `\furtherinfo{...}` | `\informacoesadicionais{...}` |
-| About the Authors | `\aboutauthors{...}` | `\sobreosautores{...}` |
-| Print Bibliography | `\SBCprintbibliography[file]` | `\SBCimprimirbibliografia[file]` |
-| Textual Citation | `\textcite{key}` | `\citeonline{key}` |
-
----
-
-## 6. Digital Accessibility Guidelines
-
-SBCArt strictly adheres to the **Brazilian Inclusion Law (LBI — Federal Law No. 13.146/2015)**, the **SBC Accessibility Guidelines (2026)**, the **ABNT NBR 17225:2024** standard, and international accessibility standards (**W3C WCAG 2.2 Levels AA/AAA**, **ISO 14289-1 PDF/UA-1**, **US Section 508**, and **European Standard EN 301 549**).
-
-### 6.1 Semantic Heading Hierarchy
-- Always use semantic headings (`\section`, `\subsection`, `\subsubsection` in LaTeX; `SBCArt_Secao`, `SBCArt_Subsecao` in Word).
-- **Never skip heading levels**: do not jump directly from Level 1 (`\section`) to Level 3 (`\subsubsection`). Screen readers use headings as quick navigation landmarks.
-- **Never simulate headings**: do not use bold body text to imitate a section title.
-
-### 6.2 Images and Figures: Alternative Text and Hover Tooltips
-In compliance with SBC accessibility guidelines, **all images must include meaningful alternative text**. Figures lacking alternative text trigger an intentional fatal compilation error in `SBCArt.cls`.
+### 5.1 LaTeX Syntax
+You can declare abstracts in the preamble (via macro) or immediately following `\maketitle` (via environment):
 
 ```latex
-% English canonical syntax:
+%% Method 1: Preamble macros (recommended):
+\abstract{This paper presents SBCArt, the new official article template of the SBC...}
+\keywords{SBCArt \sep Digital Accessibility \sep PDF/UA \sep JEMS3}
+
+\resumo{Este artigo apresenta o novo modelo oficial de artigos da SBC...}
+\palavraschave{SBCArt \sep Acessibilidade Digital \sep PDF/UA \sep JEMS3}
+
+%% Method 2: Document body environments:
+\begin{abstract}
+This paper outlines the architecture...
+\end{abstract}
+
+\begin{resumo}
+Este artigo descreve a arquitetura...
+\end{resumo}
+```
+
+### 5.2 Abstract Ordering by Language
+1. **English Manuscript (`english`)**:
+   - `\abstract` with `\keywords` comes first;
+   - `\resumo` with `\palavraschave` comes next, preceded by the Portuguese `\translatedtitle`.
+2. **Portuguese Manuscript (`portuguese`)**:
+   - `\resumo` with `\palavraschave` comes first;
+   - `\abstract` with `\keywords` comes next, preceded by the English `\translatedtitle`.
+3. **Spanish Manuscript (`spanish`)**:
+   - `\resumen` with `\palabrasclave` comes first;
+   - `\abstract` with `\keywords` comes next, preceded by the English `\translatedtitle`.
+
+---
+
+## 6. Peer Review: Double-blind vs. Single-blind
+
+The SBC editorial process adheres to strict peer review policies:
+
+### 6.1 Open Review (Single-blind)
+Configured with `\documentclass[singleblind]{SBCArt}` or by omitting the option:
+- All author names, affiliations, emails, and ORCID badges are displayed;
+- Acknowledgements (`\acknowledgements`) and funding statements (`\funding`) are printed normally.
+
+### 6.2 Anonymous Submission (Double-blind)
+Configured with `\documentclass[doubleblind]{SBCArt}` (or `anonymous`):
+- **Automatically suppressed by the template**:
+  - Author names, affiliations, emails, and ORCID badges;
+  - Acknowledgements and funding sections;
+  - Document author metadata in PDF catalog and XMP schema;
+  - Replaced by a clean notice: `[Paper submitted for anonymous evaluation (Double-blind review)]`.
+- **Mandatory Author Guidelines**:
+  1. **Self-Citations**: Never write *"In our previous paper [3], we proved..."*. Write *"In prior work, Silva et al. [3] proved..."*.
+  2. **Code & Data Repositories**: Do not link personal GitHub/GitLab accounts that include user identity in the URL. Use anonymous services (such as *Anonymous GitHub*) or state that *"data and code will be made available upon publication"*.
+  3. **Grant Names / Numbers**: Do not disclose identifiable funding agency grant titles or numbers that can be looked up in public research databases.
+
+---
+
+## 7. Column Formatting: Single-column vs. Double-column
+
+### 7.1 Single-column (`onecolumn` or `singlecolumn`) — *SBC Recommended Standard*
+- **Text Width**: 17.5 cm continuous line width;
+- **Accessibility Advantages**:
+  - **Linear Flow**: Reading via screen readers and Braille displays proceeds strictly sequentially without jarring jumps;
+  - **Reflow & Magnification**: Low-vision users magnifying the text to 200% or 300% can scroll vertically without horizontal panning;
+  - **Mobile Readability**: Renders cleanly on tablets and mobile screens.
+
+### 7.2 Double-column (`twocolumn`) — *Classic Layout*
+- **Column Dimensions**: 8.0 cm width per column, 0.8 cm column separator;
+- **Float Management**:
+  - Floats fitting within a single column use standard `\begin{figure}` and `\begin{table}`;
+  - Wide floats spanning **both columns** must use starred environments: `\begin{figure*}` and `\begin{table*}`. Starred floats are placed at the top of the next page by LaTeX.
+
+---
+
+## 8. Accessible Figures and Images
+
+Under standard **ABNT NBR 17225:2024** and SBC accessibility regulations, **every image must have meaningful alternative text**. Images lacking descriptions will trigger an intentional compile error in `SBCArt.cls`.
+
+### 8.1 Canonical Bilingual Macros
+SBCArt provides four equivalent macros, all equipped with native interactive hover tooltip (`/TU`) support for assistive technology:
+
+```latex
+% Option 1: Canonical English syntax
 \begin{figure}[htbp]
   \centering
-  \accessiblefigure
-    {Detailed alternative description explaining graphic components and trends for assistive tech.}
-    [width=0.85\linewidth]
-    {figuras/sample_diagram}
-  \caption{Visual caption printed in the document.}
-  \label{fig:sample}
+  \accessiblefigure{Detailed alternative text describing visual findings for screen readers}{width=0.85\linewidth}{figuras/my_graphic}
+  \caption{Printed caption in the document.}
+  \label{fig:example1}
 \end{figure}
 
-% Or using the compact syntax:
+% Option 2: Canonical Portuguese syntax
 \begin{figure}[htbp]
   \centering
-  \sbcimage[width=0.85\linewidth]{figuras/sample_diagram}{Detailed alternative description.}
-  \caption{Visual caption printed in the document.}
-  \label{fig:sample2}
+  \figuraacessivel{Texto alternativo detalhado para leitor de tela}{width=0.85\linewidth}{figuras/meu_grafico}
+  \caption{Legenda impressa no documento.}
+  \label{fig:example2}
+\end{figure}
+
+% Option 3: Compact English syntax (\sbcimage[options]{file}{alt})
+\begin{figure}[htbp]
+  \centering
+  \sbcimage[width=\linewidth]{figuras/my_graphic}{Comprehensive alternative description of figure.}
+  \caption{Printed caption.}
+  \label{fig:example3}
+\end{figure}
+
+% Option 4: Compact Portuguese syntax (\sbcfigura[opcoes]{arquivo}{alt})
+\begin{figure}[htbp]
+  \centering
+  \sbcfigura[width=\linewidth]{figuras/meu_grafico}{Texto alternativo completo da imagem.}
+  \caption{Legenda impressa.}
+  \label{fig:example4}
 \end{figure}
 ```
 
-#### How to Write Effective Alternative Text:
-- **Avoid redundancy**: do not begin with "Image of..." or "Figure showing...".
-- **Focus on the information conveyed**: describe the core purpose, system components, or relationship shown in the graphic.
-- **For quantitative charts**: specify the axes, primary trend, and key data points.
+### 8.2 Sizing and Responsive Width Adaptation
+To ensure figures never overflow text margins:
+- **Single-column or within-column**: Use `width=\linewidth` or fractions like `width=0.85\linewidth`.
+- **Responsive Context**: `\linewidth` adapts automatically to both single-column (17.5 cm) and double-column (8.0 cm) dimensions.
+- **Aspect Ratio & Height Constraining**: To prevent overly tall images from breaking vertical page boundaries, lock aspect ratio:
+  ```latex
+  {width=0.85\linewidth, height=8cm, keepaspectratio}
+  ```
 
-### 6.3 Multichannel Visual Redundancy in Plots
-Users with color-vision deficiencies (protanopia, deuteranopia, tritanopia, monochromacy) cannot differentiate series identified solely by color hues.
-- **Line plots**: differentiate curves using distinct stroke dash patterns (`solid`, `dashed`, `dotted`) and markers (`circle`, `square`, `triangle`), in addition to color.
-- **Bar charts**: use textured hatch fills or explicit direct numerical labels.
-- **Colormaps**: use perceptually uniform, colorblind-safe palettes (e.g., Viridis, Cividis, Okabe-Ito).
+### 8.3 Multiple Figures Side by Side (Subfigures and Panels)
+When displaying multiple comparative panels side by side, **each subfigure must have its own individual alternative text**, in addition to the overall group caption.
 
-### 6.4 Accessible Data Tables
-- Always provide a header row with clear column labels.
-- Do not use merged cells across irregular coordinates that disrupt screen-reader row/column tracking.
-- Include a descriptive `\caption` and refer to the table explicitly in the main text.
-
-### 6.5 Assistive Mathematical Formulas
-Equations compiled with `SBCArt.cls` automatically incorporate LaTeX ActualText annotations via the `axessibility` package:
+#### Method 1: Using `minipage` (100% universal and ultra-fast on Overleaf)
+Using `minipage` requires no extra packages and compiles instantly:
 
 ```latex
-\begin{equation}
-  E = m c^2 + \int_{0}^{\infty} \psi(x) \, dx
-  \label{eq:energy}
-\end{equation}
+\begin{figure}[htbp]
+  \centering
+  % First subfigure (48% width)
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \accessiblefigure{Scatter plot of Algorithm A showing fast convergence at 50 epochs.}{width=\linewidth}{figuras/plot_a}
+    \caption*{(a) Algorithm A Performance}
+    \label{fig:sub_a}
+  \end{minipage}
+  \hfill
+  % Second subfigure (48% width)
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \accessiblefigure{Scatter plot of Algorithm B showing oscillations until convergence at 120 epochs.}{width=\linewidth}{figuras/plot_b}
+    \caption*{(b) Algorithm B Performance}
+    \label{fig:sub_b}
+  \end{minipage}
+  \caption{Experimental comparison between Algorithms A and B: (a) fast convergence of A; (b) transient oscillations of B.}
+  \label{fig:comparison}
+\end{figure}
 ```
 
-Screen readers announce the mathematical formula correctly, and assistive software can copy the underlying LaTeX syntax directly.
-
-### 6.6 Language Changes in Running Text
-Foreign-language words or phrases embedded in the text must be semantically tagged with Babel's `\foreignlanguage{<language>}{...}`:
+#### Method 2: Using the `subcaption` Package
+If you prefer automatic LaTeX-managed `(a)` and `(b)` numbering, add `\usepackage{subcaption}` to your preamble:
 
 ```latex
-The design adopts the \foreignlanguage{english}{design pattern} standard.
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \accessiblefigure{Master node architecture including scheduler and memory monitor.}{width=\linewidth}{figuras/master_node}
+    \caption{Master Node Architecture}
+    \label{fig:master}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \accessiblefigure{Worker node architecture running containerized vector calculations.}{width=\linewidth}{figuras/worker_node}
+    \caption{Worker Node Architecture}
+    \label{fig:worker}
+  \end{subfigure}
+  \caption{Distributed computing cluster architecture.}
+  \label{fig:cluster}
+\end{figure}
 ```
 
-This instructs text-to-speech synthesizers to switch pronunciation models automatically.
+### 8.4 Multichannel Redundancy in Charts
+Colorblind individuals (protanopia, deuteranopia, tritanopia, or monochromacy) cannot distinguish data series based solely on color hue. Every visual distinction in charts must possess **multichannel redundancy**:
+1. **Color Channel**: High-contrast accessible palette (e.g., *Viridis*, *ColorBrewer*);
+2. **Stroke Style Channel**: Solid, dashed, dotted, or dash-dot line styles;
+3. **Geometric Marker Channel**: Distinct symbols on each series (circles $\bullet$, squares $\blacksquare$, triangles $\blacktriangle$, diamonds $\blacklozenge$);
+4. **Direct Labeling**: Place data labels directly adjacent to curves whenever possible, avoiding distant legend lookups.
 
 ---
 
-## 7. Algorithms and Source Code Listings
+## 9. Accessible Tables and Table Resizing
 
-Algorithms should be formatted using `algorithm` and `algpseudocode`:
+Tables must be structured exclusively for tabular data, never for page layout.
 
+### 9.1 Table Accessibility Rules
+- **Semantic Headers**: The top row must contain distinct header cells (`\textbf{...}`). Screen readers associate data cells with their respective column header.
+- **Clean Horizontal Rules (`booktabs`)**: Use `\toprule` at the top, `\midrule` below headers, and `\bottomrule` at the base.
+- **No Vertical Lines**: SBCArt strictly prohibits vertical column separators `|` (use `{llr}`, never `{|l|l|r|}`). Vertical lines clutter the layout and hinder users with low vision or dyslexia.
+- **Right Alignment for Numbers**: Align numerical data to the right (`r`) to maintain decimal alignment.
+
+### 9.2 Standard Table (Natural Width)
+```latex
+\begin{table}[htbp]
+  \caption{Performance metrics of evaluated models.}
+  \label{tab:performance}
+  \centering
+  \begin{tabular}{llrr}
+    \toprule
+    \textbf{Model} & \textbf{Paradigm} & \textbf{Accuracy (\%)} & \textbf{Latency (ms)} \\
+    \midrule
+    SBC-Linear     & Heuristic         & 94.8                   & 12.4                  \\
+    SBC-DeepNet    & Neural            & 98.2                   & 45.8                  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+```
+
+### 9.3 Table Auto-Fitting Text Width (`tabularx`)
+When a table contains lengthy descriptive text and needs to fit exactly within the text margins, use `tabularx` with `X` columns:
+
+```latex
+% In preamble: \usepackage{tabularx}
+\begin{table}[htbp]
+  \caption{Detailed comparison of proposed architectural approaches.}
+  \label{tab:comparative}
+  \centering
+  \begin{tabularx}{\linewidth}{lXrr}
+    \toprule
+    \textbf{Method} & \textbf{Functional Description and Access Characteristics} & \textbf{Complexity} & \textbf{Score} \\
+    \midrule
+    Traditional     & Uses disconnected superscripts linking to distant footnotes. & $O(n^2)$ & 4.2 \\
+    SBCArt Linear   & In-line sequential authors, institutions, and verified links. & $O(n)$ & 9.8 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+```
+
+### 9.4 Resizing with `adjustbox` or `\resizebox`
+When a technical table has many numerical columns slightly exceeding the column width, you can resize the table block:
+
+```latex
+% Using adjustbox (in preamble: \usepackage{adjustbox}):
+\begin{table}[htbp]
+  \caption{Consolidated benchmark evaluation matrix.}
+  \label{tab:benchmark}
+  \centering
+  \begin{adjustbox}{width=\linewidth}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Benchmark} & \textbf{T1} & \textbf{T2} & \textbf{T3} & \textbf{T4} & \textbf{T5} & \textbf{Mean} \\
+    \midrule
+    Scenario Alpha     & 12.3        & 14.1        & 11.8        & 12.0        & 13.5        & 12.74         \\
+    Scenario Beta      & 45.0        & 42.8        & 44.1        & 43.9        & 46.2        & 44.40         \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+```
+
+> **Accessibility Note**: Avoid shrinking tables excessively (fonts smaller than 8pt become illegible to low-vision readers). If a table is excessively wide in two-column mode, use `\begin{table*} ... \end{table*}` across both columns rather than compressing it.
+
+---
+
+## 10. Pseudocode and Accessible Algorithms
+
+SBCArt includes native support for `algorithm` and `algpseudocode`, configured for screen reader phonetic reading and fast compilation.
+
+### 10.1 Complete Structured Algorithm Example
 ```latex
 \begin{algorithm}[htbp]
-  \caption{Breadth-First Search (BFS)}
-  \label{alg:bfs}
+  \caption{Breadth-First Search with Predecessor Recording (BFS)}\label{alg:bfs}
   \begin{algorithmic}[1]
     \Require Graph $G = (V, E)$, source vertex $s \in V$
-    \Ensure Distances $d$ and predecessor pointers $\pi$
-    \State Initialize all vertices $u \in V \setminus \{s\}$ with $d[u] \gets \infty, \pi[u] \gets \text{NIL}$
-    \State $d[s] \gets 0, \pi[s] \gets \text{NIL}$
-    \State Initialize empty queue $Q$ and \Call{Enqueue}{$Q, s$}
-    \While{$Q$ is not empty}
+    \Ensure Distance array $d$ and predecessor tree $\pi$
+    \Statex \Comment{\emph{Initialization of distances and predecessors}}
+    \ForAll{$v \in V \setminus \{s\}$}
+      \State $d[v] \gets \infty$, $\pi[v] \gets \text{NIL}$
+    \EndFor
+    \State $d[s] \gets 0$, $\pi[s] \gets \text{NIL}$
+    \State $Q \gets \text{empty queue}$; \Call{Enqueue}{$Q, s$}
+    \While{$Q \neq \emptyset$}
       \State $u \gets$ \Call{Dequeue}{$Q$}
-      \For{\textbf{each} $v \in \text{Adj}[u]$}
+      \ForAll{neighbor $v \in \text{Adj}[u]$}
         \If{$d[v] = \infty$}
           \State $d[v] \gets d[u] + 1$
           \State $\pi[v] \gets u$
@@ -264,61 +444,191 @@ Algorithms should be formatted using `algorithm` and `algpseudocode`:
 \end{algorithm}
 ```
 
+### 10.2 Algorithm Best Practices
+- **Line Numbering (`[1]`)**: Always enable line numbering so you can cite specific statements in prose (e.g., *"as shown in line 7 of Algorithm~\ref{alg:bfs}"*).
+- **Clear Inputs and Outputs**: Always specify `\Require` (Inputs) and `\Ensure` (Outputs).
+- **Standard Mathematical Operators**: Avoid ambiguous characters; use standard symbols that screen readers verbalize correctly.
+
 ---
 
-## 8. Citations, Bibliographies, and JEMS3/SOL Integration
+## 11. Accessible URLs and Hyperlinks
 
-### 8.1 Author-Date vs. Numerical Citations
-- **Author-Date** (`bibstyle=sbc`, default): Recommended for digital reading. In-text mentions use `\textcite{key}` (or `\citeonline{key}`), and parenthetical citations use `\cite{key}`:
-  ```latex
-  As demonstrated by \textcite{Knuth:96}, asymptotic analysis is fundamental.
-  Traditional analyses~\cite{Knuth:96,floats2014} confirm these bounds.
-  ```
-- **Numerical** (`bibstyle=sbc-num`): In-text citations use `[1]`, `[2, 3]`.
+### 11.1 The Golden Rule of Hyperlink Accessibility
+Standard **ABNT NBR 17225** and **WCAG 2.2** Success Criterion 2.4.4 (*Link Purpose in Context*) mandate:
 
-### 8.2 Printing the Bibliography
-Use the unified macro:
+> **FORBIDDEN**: Never write vague, uninformative link texts such as:
+> - ❌ *"click here"*
+> - ❌ *"in this link"*
+> - ❌ *"visit"*
+> - ❌ *"more info"*
+> - ❌ A raw URL in the middle of a sentence like *"see https://sol.sbc.org.br for details"*
+
+> **MANDATORY**: Link text must explicitly describe the **target and content** of the linked destination:
+> - ✔️ *"Browse the \href{https://sol.sbc.org.br}{SBC OpenLib (SOL) Digital Repository} for full access."*
+> - ✔️ *"Source code and replication artifacts are available on the \href{https://zenodo.org}{Zenodo Archive}."*
+
+### 11.2 Why This Matters for Blind Users
+Screen reading software (NVDA, JAWS, VoiceOver) features dedicated shortcut keys to open a **Links List Dialog** (e.g., `Insert + F7` in NVDA). Blind researchers often navigate documents by scanning this list. If your paper contains ten links reading *"click here"*, a screen reader announces *"click here, click here, click here"*, leaving the user with zero indication of where each link leads.
+
+### 11.3 Long URLs in Footnotes
+For bibliography citations or supplementary links, use `\url{...}`:
 ```latex
-\SBCprintbibliography[bibliografia]
-% Or Portuguese alias: \SBCimprimirbibliografia[bibliografia]
+\footnote{Available on the proceedings portal: \url{https://sol.sbc.org.br/index.php/anais}}
+```
+SBCArt's `hyperref` setup automatically breaks long URLs cleanly across lines without overflowing margins.
+
+### 11.4 Permanent Underlining
+In accordance with WCAG 2.2 Criterion 1.4.1 (*Use of Color*), links in SBCArt do not rely solely on color (`#1051C1`), but feature **permanent underlining** (`\uline`), allowing colorblind individuals to recognize interactive elements immediately.
+
+---
+
+## 12. Post-Text Sections: Contributions, Acknowledgements, and Funding
+
+SBCArt introduces structured statements aligning with international Open Science standards (CRediT taxonomy):
+
+```latex
+%% Preamble Declarations:
+\authorcontributions{J.S.E. conceived the model and methodology. M.S.M. and C.E.F. conducted the experiments. A.P.D. performed manuscript review.}
+% Or in Portuguese: \contribuicoes{...}
+
+\acknowledgements{We thank the SBC Accessibility Committee for technical guidance.}
+% Or in Portuguese: \agradecimentos{...}
+
+\funding{This research was funded by CAPES (Finance Code 001) and CNPq (Grant 300000/2026-0).}
+% Or in Portuguese: \financiamento{...}
+
+\dataavailability{Experimental datasets and replication scripts are openly available on Zenodo.}
+% Or in Portuguese: \disponibilidadedados{...}
 ```
 
-This macro automatically inserts the required structural delimiters (`##init_bibliography##` and `##end_bibliography##`) used by JEMS3 for automated reference harvesting.
+### Double-blind Behavior:
+When `doubleblind` mode is enabled, `\acknowledgements` and `\funding` are **automatically hidden**, preventing inadvertent author identification during review.
 
 ---
 
-## 9. Preparing for Double-Blind Review
+## 13. Appendices and Annexes
 
-For anonymous peer review:
-1. Declare `\documentclass[doubleblind]{SBCArt}` (or use `docx/SBCArt_doubleblind.docx`).
-2. Keep your author declarations in the LaTeX preamble—the class will automatically suppress them from the generated PDF and strip the XMP metadata.
-3. Remove self-identifying statements in the body text (e.g., replace "in our previous work [1]" with "as shown in [1]").
-4. For camera-ready submission, simply remove the `doubleblind` option.
+SBCArt provides semantic commands for supplementary materials at the end of the manuscript:
+
+```latex
+%% To include Appendices (supplementary material authored by the RESEARCHERS THEMSELVES):
+\appendix % or \apendice
+\section{Formal Proofs of Convergence}
+We present here the analytic proofs of asymptotic convergence...
+
+\section{Detailed Experimental Configuration}
+Complete hardware configurations and software library versions...
+
+%% To include Annexes (material from THIRD PARTIES or external documents):
+\anexo
+\section{Informed Consent Form}
+Full transcription of the document submitted to the Institutional Ethics Review Board...
+```
+
+- **Conceptual Difference**:
+  - **Appendix (`\appendix` / `\apendice`)**: Created by the paper authors (extended code, mathematical proofs, supplementary figures);
+  - **Annex (`\anexo`)**: Third-party material not authored by the researchers (official forms, legal texts, standardized questionnaires).
 
 ---
 
-## 10. Pre-Submission Checklist
+## 14. References and Citations
 
-Before uploading your PDF to JEMS3, verify that:
+SBCArt relies on BibTeX with two official styles located in `latex/`:
+- `sbc.bst`: Author-date citation system (*Standard recommended by SBC*);
+- `sbc-num.bst`: Numerical citation system.
 
-- [ ] **Document Title**: Configured in `\title{...}` and matches submission form.
-- [ ] **Fictitious Names Removed**: Replaced all placeholder names with actual co-author information.
-- [ ] **ORCID Identifiers**: Formatted as 16 digits (`0000-000X-XXXX-XXXX`) and valid.
-- [ ] **Image Descriptions**: Every graphic has a meaningful `\accessiblefigure` alternative text.
-- [ ] **Color Contrast**: All text and custom diagrams meet WCAG 2.2 AA (4.5:1 ratio).
-- [ ] **Heading Order**: Sections follow a strict sequential hierarchy (`\section` $\to$ `\subsection` $\to$ `\subsubsection`).
-- [ ] **Language Tagging**: Foreign terms wrapped in `\foreignlanguage{...}`.
-- [ ] **Complementary Declarations**: `\contributeinfo`, `\acknowledgements`, `\funding`, and `\datainfo` included.
-- [ ] **Double-Blind**: Verified that author identities and affiliations are masked if submitting to an anonymous review track.
+### 14.1 In-text Citations
+- **Parenthetical Citation**: Use `\cite{key}`:
+  ```latex
+  Digital accessibility frameworks were formalized in previous studies~\cite{Knuth:96,floats2014}.
+  ```
+  *Rendered output*: `(Knuth, 1996; Floats, 2014)`.
+- **In-text Author Citation**: Use `\textcite{key}` (or `\citeonline{key}`):
+  ```latex
+  As demonstrated by \textcite{Knuth:96}, digital typography requires...
+  ```
+  *Rendered output*: `Knuth (1996)`.
+
+### 14.2 Printing the Bibliography and JEMS3 Markers
+Where references should appear (typically before appendices):
+```latex
+\SBCprintbibliography % or \SBCimprimirbibliografia
+```
+This command automatically inserts invisible technical markers (`##init_bibliography##` and `##end_bibliography##`), ensuring accurate automatic reference parsing in JEMS3.
 
 ---
 
-## 11. Institutional Support and Contact
+## 15. Overleaf Optimization Guide
 
-For technical questions, suggestions, or issues regarding the SBCArt template:
+Overleaf imposes hard memory limits and compilation timeouts (typically 1–2 minutes on standard accounts). SBCArt has been specially optimized for Overleaf:
+
+1. **Mandatory Compiler**: Set the project compiler to **pdfLaTeX** (*Menu* $\rightarrow$ *Compiler* $\rightarrow$ *pdfLaTeX*). Do not select LuaLaTeX or XeLaTeX. pdfLaTeX with native Type 1 vector fonts compiles in under 1 second.
+2. **Optimized Vector Badges**: ORCID and contact badges use compact Type 1 vectors (`logos/orcid-icone.pdf`), avoiding slow TikZ-based macros that exhaust Overleaf memory.
+3. **No Cyclic Warnings**: The class was audited to avoid cyclic reference warnings in Overleaf's `latexmk` daemon.
+4. **Submitting to Overleaf**:
+   - Download the `latex/` folder from the repository;
+   - Zip the contents into a single `.zip` file;
+   - On Overleaf, select **New Project** $\rightarrow$ **Upload Project**;
+   - Open `exemplo_SBCArt.tex` and click **Recompile**.
+
+---
+
+## 16. Microsoft Word Instructions
+
+When using Microsoft Word, open `docx/SBCArt.docx`:
+
+1. **Strict Use of Named Styles**:
+   - `SBCArt_Titulo`: Primary title (24pt bold);
+   - `SBCArt_Subtitulo`: Subtitle (14pt gray);
+   - `SBCAfilLinear`: In-line author paragraph with pipe `|` separators;
+   - `SBCLink`: Hyperlink style with `#1051C1` color and underline;
+   - `SBCArt_Resumo`: Abstract text (10pt justified);
+   - `SBCArt_Secao`: Primary section heading (16pt bold);
+   - `SBCArt_Subsecao`: Secondary subsection heading (13pt bold);
+   - `SBCArt_Corpo`: Body paragraph (10.5pt);
+   - `SBCAlgoritmo`: Pseudocode with monospace font and shaded background;
+   - `SBCReferencia`: Bibliography entries.
+2. **Alt Text in Word**:
+   - Right-click image $\rightarrow$ **Edit Alt Text...**;
+   - Write a complete description of visual findings.
+3. **Tables in Word**:
+   - Check **Repeat Header Rows** in table properties;
+   - Avoid complex vertical cell merging;
+   - Apply `SBCArt_Legenda` style to table captions.
+4. **Mandatory XMP Metadata Injection**:
+   - After exporting PDF from Word, run in terminal:
+     ```bash
+     python3 tools/metadados-docx.py docx/my_paper.docx docx/my_paper.pdf
+     ```
+   - This records authors, title, and PDF/UA tags for JEMS3 submission.
+
+---
+
+## 17. Pre-Submission Interactive Checklist
+
+Before submitting your final PDF to JEMS3, verify every item below:
+
+- [ ] **Clean Compilation**: Compiles without errors or undefined reference warnings (`LaTeX Warning: Reference undefined`).
+- [ ] **In-line Authors**: In single-column mode, authors, affiliations, emails, and ORCIDs are arranged in continuous in-line flow.
+- [ ] **Hover-Enabled Figures**: All graphics use `\accessiblefigure` (or `\figuraacessivel`) with descriptive alternative text.
+- [ ] **Subfigures with Individual Alt**: Multi-panel figures include individual alternative text for every panel.
+- [ ] **Multichannel Charts**: Data series do not rely solely on color (they use line styles, geometric markers, or direct labels).
+- [ ] **Accessible Tables**: Tables use `booktabs`, contain no vertical lines `|`, and wide tables use `tabularx`, `adjustbox`, or `table*`.
+- [ ] **Numbered Algorithms**: Pseudocode uses `algorithm` and `algpseudocode` with line numbers (`[1]`).
+- [ ] **Accessible Hyperlinks**: No link uses vague text like "click here" or raw URLs in running text. All links have meaningful anchor text and underlines.
+- [ ] **Double-Blind Review (if required)**: The `doubleblind` option is active, and no first-person self-citations or grant names are disclosed.
+- [ ] **JEMS3 Metadata Filled**: Fields in `\metadata` (`publicationTitle`, `publicationAcronym`, `idjems`, `publicationYear`) are completed.
+- [ ] **Metadata Injected (if Word)**: The `tools/metadados-docx.py` script was run on the Word-generated PDF.
+- [ ] **A11y Test Validated**: Automated test `python3 tools/a11y.py` achieved a score of 9/11 to 11/11.
+
+---
+
+## 18. Institutional Support and Contact
+
+For technical questions, suggestions, or template inquiries:
 
 - **Information Technology Directorate (DTI/SBC)**: [dti@sbc.org.br](mailto:dti@sbc.org.br)
-- **Publications Directorate (SBC)**: [publicacoes@sbc.org.br](mailto:publicacoes@sbc.org.br)
+- **SBC Publications Directorate**: [publicacoes@sbc.org.br](mailto:publicacoes@sbc.org.br)
 - **Official GitHub Repository**: [https://github.com/sociedadebrasileiradecomputacao/SBCArt](https://github.com/sociedadebrasileiradecomputacao/SBCArt)
 
-*The Brazilian Computer Society thanks you for your commitment to open, inclusive, and universally accessible science!*
+*The Brazilian Computer Society thanks you for advancing open, universally accessible, and inclusive computer science!*

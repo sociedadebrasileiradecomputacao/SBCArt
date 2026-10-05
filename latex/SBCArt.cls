@@ -1255,26 +1255,31 @@
 }
 
 \newcommand{\@sbc@declaracoes}{%
-  \ifx\@sbc@decl@contrib\@empty
-    \ClassWarning{SBCArt}{Preencha \string\contributeinfo{...} no preambulo.}%
+  \def\@sbc@tem@decl{}%
+  \ifx\@sbc@decl@contrib\@empty\else\def\@sbc@tem@decl{1}\fi
+  \ifx\@sbc@decl@data\@empty\else\def\@sbc@tem@decl{1}\fi
+  \ifx\@sbc@decl@further\@empty\else\def\@sbc@tem@decl{1}\fi
+  \if@sbcart@doubleblind\else
+    \ifx\@sbc@decl@acks\@empty\else\def\@sbc@tem@decl{1}\fi
+    \ifx\@sbc@decl@funding\@empty\else\def\@sbc@tem@decl{1}\fi
+    \ifx\@sbc@decl@authors\@empty\else\def\@sbc@tem@decl{1}\fi
   \fi
-  \ifx\@sbc@decl@data\@empty
-    \ClassWarning{SBCArt}{Preencha \string\datainfo{...} no preambulo.}%
+  \ifx\@sbc@tem@decl\@empty\else
+    \begingroup
+      \small
+      \section*{\declname}
+      \@sbc@declitem{\contributename}{\@sbc@decl@contrib}%
+      \if@sbcart@doubleblind\else
+        \@sbc@declitem{\ackname}{\@sbc@decl@acks}%
+        \@sbc@declitem{\fundingname}{\@sbc@decl@funding}%
+      \fi
+      \@sbc@declitem{\dataname}{\@sbc@decl@data}%
+      \@sbc@declitem{\furthername}{\@sbc@decl@further}%
+      \if@sbcart@doubleblind\else
+        \@sbc@declitem{\authorinfoname}{\@sbc@decl@authors}%
+      \fi
+    \endgroup
   \fi
-  \begingroup
-    \small
-    \section*{\declname}
-    \@sbc@declitem{\contributename}{\@sbc@decl@contrib}%
-    \if@sbcart@doubleblind\else
-      \@sbc@declitem{\ackname}{\@sbc@decl@acks}%
-      \@sbc@declitem{\fundingname}{\@sbc@decl@funding}%
-    \fi
-    \@sbc@declitem{\dataname}{\@sbc@decl@data}%
-    \@sbc@declitem{\furthername}{\@sbc@decl@further}%
-    \if@sbcart@doubleblind\else
-      \@sbc@declitem{\authorinfoname}{\@sbc@decl@authors}%
-    \fi
-  \endgroup
 }
 
 \newif\if@sbc@declfeitas \@sbc@declfeitasfalse
@@ -1282,6 +1287,19 @@
   \if@sbc@declfeitas\else \global\@sbc@declfeitastrue \@sbc@declaracoes \fi
 }
 \AtEndDocument{\@sbc@declaracoesumavez}
+
+%% --- Aliases e Comandos de Apêndice e Anexo ---
+\newcommand{\anexo}{%
+  \appendix
+  \def\appendixname{Anexo}%
+}
+\newcommand{\anexos}{\anexo}
+\newcommand{\apendice}{%
+  \appendix
+  \def\appendixname{Ap\^endice}%
+}
+\newcommand{\apendices}{\apendice}
+\newcommand{\appendixes}{\appendix}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% REFERÊNCIAS BIBLIOGRÁFICAS (BIBTEX E MARCADORES JEMS3)
