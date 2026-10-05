@@ -83,36 +83,37 @@ def rpr(fonte=None, tam=None, negrito=False, italico=False, cor=None,
 
 
 def ppr(alinhamento=None, antes=None, depois=None, entrelinhas=None,
-        recuo_primeira=None, borda_abaixo=False, nivel=None, respiro_borda=3,
+        recuo_primeira=None, borda_abaixo=False, borda_esquerda=False,
+        cor_borda_esq="1051C1", cor_borda_abaixo="000000",
+        fundo=None, nivel=None, respiro_borda=3,
         espaco_contextual=False, recuo_lateral=None, manter_junto=False,
         sem_hifen=False, recuo_pendurado=None):
     p = []
-    if sem_hifen:
-        # Título, autores e afiliações NÃO se hifenizam — ali a hifenização
-        # produzia "portu-guês" e "Portugue-se", que o LaTeX evita por
-        # composição.
-        #
-        # O bloco de resumo TAMBÉM não hifeniza — o LaTeX não hifeniza ali,
-        # e os dois têm de sair iguais. A palavra que sobrava sozinha no fim
-        # do abstract é resolvida pelo tracking do estilo, não por hífen.
-        p.append('<w:suppressAutoHyphens/>')
-    if espaco_contextual: p.append('<w:contextualSpacing/>')
-    if nivel is not None: p.append(f'<w:outlineLvl w:val="{nivel}"/>')
     if manter_junto:
         # A figura não pode se separar da legenda. No LaTeX isso é de graça,
         # porque os dois estão dentro do mesmo flutuante; no Word são dois
         # parágrafos independentes, e o primeiro deles precisa dizer que fica
         # com o seguinte.
         p.append('<w:keepNext/>')
+    bdrs = []
     if borda_abaixo:
-        # 'respiro_borda' é a distância do texto até a linha, em pontos. No
-        # LaTeX isso é um \vspace explícito antes do \rule; no Word é um
-        # parâmetro da própria borda, e deixá-lo no padrão colava a linha no
-        # texto (medido: 3,8pt contra 11,0pt do LaTeX).
         # sz é em OITAVOS de ponto: 4 = 0,5pt, a mesma espessura do
         # \sbc@ruleWidth da classe LaTeX.
-        p.append(f'<w:pBdr><w:bottom w:val="single" w:sz="4" '
-                 f'w:space="{int(round(respiro_borda))}" w:color="000000"/></w:pBdr>')
+        bdrs.append(f'<w:bottom w:val="single" w:sz="4" '
+                    f'w:space="{int(round(respiro_borda))}" w:color="{cor_borda_abaixo}"/>')
+    if borda_esquerda:
+        # sz="20" = 2.5pt (20/8 pt) em azul institucional ou cor do destaque
+        bdrs.append(f'<w:left w:val="single" w:sz="20" '
+                    f'w:space="8" w:color="{cor_borda_esq}"/>')
+    if bdrs:
+        p.append(f'<w:pBdr>{"".join(bdrs)}</w:pBdr>')
+    if fundo:
+        p.append(f'<w:shd w:val="clear" w:color="auto" w:fill="{fundo}"/>')
+    if sem_hifen:
+        # Título, autores e afiliações NÃO se hifenizam — ali a hifenização
+        # produzia "portu-guês" e "Portugue-se", que o LaTeX evita por
+        # composição.
+        p.append('<w:suppressAutoHyphens/>')
     esp = []
     if antes  is not None: esp.append(f'w:before="{PT(antes)}"')
     if depois is not None: esp.append(f'w:after="{PT(depois)}"')
@@ -128,15 +129,11 @@ def ppr(alinhamento=None, antes=None, depois=None, entrelinhas=None,
     if recuo_lateral:
         p.append(f'<w:ind w:left="{PT(recuo_lateral)}" w:right="{PT(recuo_lateral)}"/>')
     if recuo_pendurado is not None:
-        # Recuo pendurado, dado como (recuo do corpo, pendura do marcador). É o
-        # que o LaTeX faz com o \\hbox to \z@{\hss\@makefnmark\,} mais o
-        # \\parshape do \\@makefntext: o corpo da nota corre recuado e o marcador
-        # fica de fora, à esquerda. Quando a pendura é MAIOR que o recuo, o
-        # marcador sai para fora da mancha — é assim que ele fica em x=48,7 com
-        # a margem em 49,7, como no LaTeX e no template 2024.
         corpo_, pendura = recuo_pendurado
         p.append(f'<w:ind w:left="{PT(corpo_)}" w:hanging="{PT(pendura)}"/>')
+    if espaco_contextual: p.append('<w:contextualSpacing/>')
     if alinhamento: p.append(f'<w:jc w:val="{alinhamento}"/>')
+    if nivel is not None: p.append(f'<w:outlineLvl w:val="{nivel}"/>')
     return f'<w:pPr>{"".join(p)}</w:pPr>' if p else ''
 
 
@@ -148,9 +145,10 @@ def estilo_par(id_, nome, base="Normal", proximo=None, **kw):
                if k in ('fonte','tam','negrito','italico','cor','versalete','tracking')})
     p = ppr(**{k: v for k, v in kw.items()
                if k in ('alinhamento','antes','depois','entrelinhas',
-                        'recuo_primeira','borda_abaixo','nivel','respiro_borda',
-                        'espaco_contextual','recuo_lateral','manter_junto',
-                        'sem_hifen','recuo_pendurado')})
+                        'recuo_primeira','borda_abaixo','borda_esquerda',
+                        'cor_borda_esq','cor_borda_abaixo','fundo','nivel',
+                        'respiro_borda','espaco_contextual','recuo_lateral',
+                        'manter_junto','sem_hifen','recuo_pendurado')})
     prox = f'<w:next w:val="{proximo}"/>' if proximo else ''
     return (f'<w:style w:type="paragraph" w:styleId="{id_}">'
             f'<w:name w:val="{nome}"/><w:basedOn w:val="{base}"/>{prox}'
@@ -184,14 +182,40 @@ ESTILOS_XML = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
               fonte=SANS, tam=SS(9.5), italico=True,
               alinhamento="center", entrelinhas=10, depois=12, sem_hifen=True)}
 
-  <!-- O bloco de resumo é menor que o corpo: \\fontsize{{9}}{{11}} no sbc.cls -->
+  <!-- O bloco de resumo moderno com filete lateral institucional e fundo suave -->
   {estilo_par("SBCResumo", "SBC Resumo", proximo="SBCResumo",
-              tam=HP(9.5), alinhamento="both", entrelinhas=12, depois=6, tracking=-1, sem_hifen=True)}
+              tam=HP(9.5), alinhamento="both", entrelinhas=12, depois=5, tracking=-1,
+              borda_esquerda=True, cor_borda_esq="1051C1", fundo="F8FAFC",
+              recuo_lateral=8, sem_hifen=True)}
   {estilo_par("SBCPalavrasChave", "SBC Palavras-chave", base="SBCResumo",
-              proximo="SBCPalavrasChave", depois=0, espaco_contextual=True, antes=0, sem_hifen=True)}
+              proximo="SBCPalavrasChave", depois=0, espaco_contextual=True, antes=0,
+              borda_esquerda=True, cor_borda_esq="1051C1", fundo="F8FAFC",
+              recuo_lateral=8, sem_hifen=True)}
   {estilo_par("SBCRegua", "SBC Régua do bloco de título", proximo="SBCSecaoInicial",
-              antes=4, depois=13.4, entrelinhas=1, borda_abaixo=True,
-              respiro_borda=8)}
+              antes=5, depois=12, entrelinhas=1, borda_abaixo=True,
+              cor_borda_abaixo="CBD5E1", respiro_borda=6)}
+
+  <!-- Caixas de Destaque Semânticas (WCAG 2.2 AAA / Design Moderno) -->
+  {estilo_par("SBCDestaque", "SBC Caixa de Destaque", proximo="SBCTexto",
+              tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
+              borda_esquerda=True, cor_borda_esq="1051C1", fundo="F8FAFC",
+              recuo_lateral=8)}
+  {estilo_par("SBCDefinicao", "SBC Definição", proximo="SBCTexto",
+              tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
+              borda_esquerda=True, cor_borda_esq="1051C1", fundo="F8FAFC",
+              recuo_lateral=8)}
+  {estilo_par("SBCObservacao", "SBC Observação", proximo="SBCTexto",
+              tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
+              borda_esquerda=True, cor_borda_esq="475569", fundo="F8FAFC",
+              recuo_lateral=8)}
+  {estilo_par("SBCExemplo", "SBC Exemplo", proximo="SBCTexto",
+              tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
+              borda_esquerda=True, cor_borda_esq="0D9488", fundo="F8FAFC",
+              recuo_lateral=8)}
+  {estilo_char("SBCRotuloDestaque", "SBC Rótulo de Destaque", negrito=True, cor="1051C1")}
+  {estilo_char("SBCRotuloDefinicao", "SBC Rótulo de Definição", negrito=True, cor="1051C1")}
+  {estilo_char("SBCRotuloObs", "SBC Rótulo de Observação", negrito=True, cor="475569")}
+  {estilo_char("SBCRotuloExemplo", "SBC Rótulo de Exemplo", negrito=True, cor="0D9488")}
 
   <!-- Corpo. Dois estilos porque o primeiro parágrafo depois de um título
        não leva recuo, que é a convenção tipográfica em português. -->
@@ -287,9 +311,10 @@ ESTILOS_XML = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
   <!-- Cabeçalhos -->
   {estilo_par("SBCPublicacao", "SBC Identificação da publicação",
               proximo="SBCLicenca", tam=HP(8), alinhamento="left",
-              entrelinhas=10, depois=0)}
+              entrelinhas=10, depois=1)}
   {estilo_par("SBCLicenca", "SBC Licença", base="SBCPublicacao",
-              antes=2, depois=0, borda_abaixo=True, respiro_borda=8)}
+              cor="6E6E6E", tam=HP(7.5), antes=1, depois=0,
+              borda_abaixo=True, cor_borda_abaixo="1051C1", respiro_borda=4)}
   <!-- O deslocamento do cabeçalho (w:header) vale para TODAS as páginas, e
        foi fixado em 40pt para acomodar as três linhas da primeira. O
        cabeçalho corrente tem uma linha só e no LaTeX fica mais baixo, a
@@ -506,6 +531,16 @@ def corpo(colunas=1, blind=False):
             texto(TEXTO_ANTES_NUMERADA, primeiro=True)
             for txt in ITENS_NUMERO:
                 p.append(item(txt, "SBCListaNum", 2))
+            callout_title = ("Key Takeaway: Editorial Design and Accessibility. " if LANG == "en"
+                             else "Destacado: Diseño Editorial y Accesibilidad. " if LANG == "es"
+                             else "Destaque: Inovação Editorial e Acessibilidade. ")
+            callout_text = ("The SBCArt template combines modern editorial design with strict WCAG 2.2 AAA and PDF/UA-1 compliance. Semantic callout boxes and the institutional abstract frame enhance the reading experience without affecting compilation speed." if LANG == "en"
+                            else "El modelo SBCArt combina elegancia visual con estricto cumplimiento de WCAG 2.2 AAA y PDF/UA-1. Cajas de destacado semánticas y el resumen institucional enriquecen la lectura sin afectar la compilación." if LANG == "es"
+                            else "O modelo SBCArt combina modernidade editorial com conformidade rigorosa aos padrões WCAG 2.2 AAA e PDF/UA-1. Elementos como caixas de destaque semânticas e resumo com filete lateral institucional enriquecem a experiência de leitura em telas e impressões sem onerar a compilação.")
+            p.append(par("SBCDestaque", [
+                run(callout_title, "SBCRotuloDestaque"),
+                run(callout_text)
+            ]))
             texto("Algoritmos e pseudocódigo utilizam numeração de linhas explícita e palavras-chave estruturadas para navegação assistiva e leitura sequencial por leitores de tela:")
             for l_alg in ALGORITMO_BFS:
                 is_bold = "Algoritmo" in l_alg or "Entrada:" in l_alg or "Saída:" in l_alg
@@ -738,7 +773,9 @@ def tabela():
               f'w:line="{PT(12.5)}" w:lineRule="exact"/></w:pPr></w:p>')
     return (espaco + f'<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>'
             f'<w:tblLayout w:type="autofit"/>'
-            f'<w:tblCellMar><w:left w:w="{PT(7)}" w:type="dxa"/>'
+            f'<w:tblCellMar><w:top w:w="{PT(3)}" w:type="dxa"/>'
+            f'<w:bottom w:w="{PT(3)}" w:type="dxa"/>'
+            f'<w:left w:w="{PT(7)}" w:type="dxa"/>'
             f'<w:right w:w="{PT(7)}" w:type="dxa"/></w:tblCellMar>'
             f'<w:jc w:val="center"/></w:tblPr>{corpo}</w:tbl>'
             + par("SBCLegenda",
@@ -803,9 +840,15 @@ def formula():
 
 
 def cabecalho_primeira():
-    # Sem DOI: retirado por decisão editorial (2026-08-11), no LaTeX e aqui.
-    return (par("SBCPublicacao",
-                [run("Simpósio Brasileiro de Alguma Área de Pesquisa (SBAAP).")])
+    sol_badge = ("SBC OpenLib • Open Access" if LANG == "en"
+                 else "SBC OpenLib • Acceso Abierto" if LANG == "es"
+                 else "SBC OpenLib • Acesso Aberto")
+    largura = int(MM(210)) - int(MARGEM_ESQ) - int(MARGEM_DIR)
+    tab = f'<w:tabs><w:tab w:val="right" w:pos="{largura}"/></w:tabs>'
+    pub_runs = [run("Simpósio Brasileiro de Computação (SBC 2026).", "SBCNegrito"),
+                '<w:r><w:tab/></w:r>',
+                run(sol_badge)]
+    return (par("SBCPublicacao", pub_runs, extra=tab)
             + par("SBCLicenca", [run(L("licenca"))]))
 
 

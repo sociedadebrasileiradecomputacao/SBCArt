@@ -134,6 +134,9 @@ Declare in the preamble:
 \palavraschave{SBCArt \sep Acessibilidade Digital \sep PDF/UA \sep JEMS3}
 ```
 
+**Modern Editorial Design:**
+The Abstract block is rendered automatically inside an institutional frame featuring a 2.5pt left accent bar in SBC blue (`#1051C1`) and a soft ice-gray background tint (`#F8FAFC`, black text contrast ratio 20.4:1, exceeding WCAG 2.2 AAA), followed by a subtle transition rule.
+
 ---
 
 ## 6. Accessible Figures
@@ -246,7 +249,37 @@ In two-column mode, use `figure*` to span across both columns:
 
 ---
 
-## 8. Pseudocode and Algorithms
+---
+
+## 8. Semantic Callout Boxes
+
+SBCArt provides four lightweight native environments for highlighting key findings, definitions, notes, and examples without the performance overhead of packages like `tcolorbox`. All callouts feature a soft background tint (`#F8FAFC`, contrast ratio 20.4:1) and a 2.5pt vertical accent rule:
+
+| Portuguese Environment | English Alias | Border Color | Typical Use |
+| :--- | :--- | :--- | :--- |
+| `\begin{destaque}[Title]` | `\begin{takeaway}[Title]` | Blue `#1051C1` | Core findings, key takeaways, and conclusions. |
+| `\begin{definicao}[Title]` | `\begin{definition}[Title]` | Blue `#1051C1` | Formal definitions, theorems, and concepts. |
+| `\begin{observacao}[Title]` | `\begin{note}[Title]` | Slate `#475569` | Technical notes, warnings, and caveats. |
+| `\begin{exemplo}[Title]` | `\begin{example}[Title]` | Teal `#0D9488` | Practical examples, test cases, and illustrations. |
+
+### Usage Example:
+```latex
+\begin{destaque}[Central Research Takeaway]
+Adhering to digital accessibility standards broadens scientific reach and ensures legal compliance with universal design mandates.
+\end{destaque}
+
+\begin{definicao}[Accessible Scientific Publishing]
+Practices of layout, structure, and contrast that ensure unrestricted access to technical knowledge for people with disabilities.
+\end{definicao}
+
+\begin{observacao}
+The bracketed title is optional; if omitted, the template prints the default localized label.
+\end{observacao}
+```
+
+---
+
+## 9. Pseudocode and Algorithms
 
 ```latex
 \begin{algorithm}[htbp]
@@ -277,7 +310,7 @@ In two-column mode, use `figure*` to span across both columns:
 
 ---
 
-## 9. Accessible Hyperlinks and URLs
+## 10. Accessible Hyperlinks and URLs
 
 - ❌ **Forbidden:** Vague texts such as *"click here"*, *"link"*, or raw URLs in sentences.
 - ✔️ **Required:** Explicit descriptive anchor text:
@@ -291,9 +324,9 @@ In two-column mode, use `figure*` to span across both columns:
 
 ---
 
-## 10. End-Matter, Appendices, and References
+## 11. End-Matter, Appendices, and References
 
-### 10.1 CRediT Statements and Funding
+### 11.1 CRediT Statements and Funding
 ```latex
 \authorcontributions{J.S.E. conceived the methodology. M.S.M. conducted experiments.}
 \acknowledgements{We thank the reviewers for valuable feedback.}
@@ -302,7 +335,7 @@ In two-column mode, use `figure*` to span across both columns:
 ```
 > Under `doubleblind` mode, `\acknowledgements` and `\funding` are **automatically hidden**.
 
-### 10.2 Appendices and Annexes
+### 11.2 Appendices and Annexes
 ```latex
 % Appendices (authored by the researchers):
 \appendix % or \apendice
@@ -315,7 +348,7 @@ In two-column mode, use `figure*` to span across both columns:
 ...
 ```
 
-### 10.3 Bibliography
+### 11.3 Bibliography
 - **In-text Author Citation:** `\textcite{key}` $\rightarrow$ `Silva et al. (2026)`
 - **Parenthetical Citation:** `\cite{key}` $\rightarrow$ `(Silva et al., 2026)`
 - **Print References:**
@@ -325,7 +358,7 @@ In two-column mode, use `figure*` to span across both columns:
 
 ---
 
-## 11. Overleaf Quickstart
+## 12. Overleaf Quickstart
 
 1. Compress the `latex/` folder into a `.zip` archive.
 2. In Overleaf, click **New Project** $\rightarrow$ **Upload Project**.

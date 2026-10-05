@@ -40,18 +40,21 @@ Ao redigir seu texto, aplique **exclusivamente** os estilos da folha de estilos 
 
 | Elemento do Artigo | Estilo no Word | Descrição Visual e Semântica |
 | :--- | :--- | :--- |
-| **Título do Artigo** | `SBCArt_Titulo` | 24pt negrito, alinhado à esquerda. |
-| **Subtítulo** | `SBCArt_Subtitulo` | 14pt, cor cinza institucional `#6E6E6E`. |
-| **Autores em Linha** | `SBCAfilLinear` | 9,5pt, com separador `\|` e hiperlink no estilo `SBCLink`. |
-| **Resumo / Abstract** | `SBCArt_Resumo` | 10pt, recuo lateral de 0,8 cm, justificado. |
-| **Título de Seção (Nível 1)** | `SBCArt_Secao` | 16pt negrito, numerado (1, 2, 3...). |
-| **Título de Subseção (Nível 2)**| `SBCArt_Subsecao` | 13pt negrito, numerado (1.1, 1.2...). |
-| **Subsubseção (Nível 3)** | `SBCArt_Subsubsecao` | 11pt negrito, numerado (1.1.1...). |
-| **Corpo do Texto** | `SBCArt_Corpo` | 10,5pt, entrelinha simples, justificado. |
-| **Legenda de Figura / Tabela** | `SBCArt_Legenda` | 9,5pt centralizado, acima de tabelas e abaixo de figuras. |
-| **Pseudocódigo / Algoritmo** | `SBCAlgoritmo` | Fonte monoespaçada 9pt, fundo sombreado e linhas numeradas. |
+| **Título do Artigo** | `SBCTitulo` | 16,5pt negrito, alinhado à esquerda. |
+| **Subtítulo** | `SBCTituloTraduzido` | 12,5pt negrito, cor cinza institucional `#6E6E6E`. |
+| **Autores em Linha** | `SBCAutores` / `SBCAfilLinear` | 11,5pt negrito / 9,5pt linear, hiperlink no estilo `SBCLink`. |
+| **Resumo / Abstract** | `SBCResumo` | 9,5pt, filete lateral azul `#1051C1` e fundo suave `#F8FAFC`. |
+| **Palavras-Chave** | `SBCPalavrasChave` | 9,5pt, continuidade da moldura institucional `#1051C1`. |
+| **Caixas de Destaque** | `SBCDestaque` / `SBCDefinicao` | 9,5pt, barra azul `#1051C1` e fundo `#F8FAFC`. |
+| **Caixas de Obs. / Exemplo**| `SBCObservacao` / `SBCExemplo` | 9,5pt, barra ardósia `#475569` ou verde `#0D9488`. |
+| **Título de Seção (Nível 1)** | `Heading1` | 11,5pt negrito, numerado (1, 2, 3...). |
+| **Título de Subseção (Nível 2)**| `Heading2` | 10,5pt negrito, numerado (1.1, 1.2...). |
+| **Subsubseção (Nível 3)** | `Heading3` | 10,5pt itálico, numerado (1.1.1...). |
+| **Corpo do Texto** | `SBCTexto` / `SBCTextoInicial` | 10,5pt, entrelinha de 13,5pt, justificado. |
+| **Legenda de Figura / Tabela** | `SBCLegenda` | 9,45pt serifado, acima de tabelas e abaixo de figuras. |
+| **Pseudocódigo / Algoritmo** | `SBCAlgoritmo` | Courier New 8,5pt, linhas numeradas. |
 | **Hiperlinks** | `SBCLink` | Azul institucional `#1051C1` com sublinhado permanente. |
-| **Referências** | `SBCReferencia` | 9pt, alinhado à esquerda, espaçamento pós-parágrafo de 3pt. |
+| **Referências** | `SBCReferencia` | 8,5pt, recuo pendurado de 19,2pt. |
 
 ---
 
@@ -121,7 +124,25 @@ Em conformidade com o padrão visual da SBC e a norma ABNT NBR 17225:
 
 ---
 
-## 8. Fórmulas Matemáticas
+## 8. Caixas de Destaque Semânticas no Word
+
+O modelo Word traz estilos de parágrafo prontos que reproduzem com exatidão as caixas de destaque do LaTeX:
+
+| Elemento | Estilo de Parágrafo | Estilo do Rótulo | Aparência Visual |
+| :--- | :--- | :--- | :--- |
+| **Destaque / Takeaway** | `SBCDestaque` | `SBCRotuloDestaque` | Filete vertical azul `#1051C1`, fundo `#F8FAFC`. |
+| **Definição** | `SBCDefinicao` | `SBCRotuloDefinicao` | Filete vertical azul `#1051C1`, fundo `#F8FAFC`. |
+| **Observação / Nota** | `SBCObservacao` | `SBCRotuloObs` | Filete vertical ardósia `#475569`, fundo `#F8FAFC`. |
+| **Exemplo** | `SBCExemplo` | `SBCRotuloExemplo` | Filete vertical verde `#0D9488`, fundo `#F8FAFC`. |
+
+**Como aplicar no Word:**
+1. Selecione o parágrafo da mensagem ou definição;
+2. Na galeria de estilos, selecione `SBCDestaque` (ou `SBCDefinicao`, `SBCObservacao`, `SBCExemplo`);
+3. No início do parágrafo, digite o título (ex.: `Destaque: `) e aplique o estilo de caractere correspondente (`SBCRotuloDestaque`).
+
+---
+
+## 9. Fórmulas Matemáticas
 
 1. Utilize **exclusivamente** o editor de equações nativo do Word (*Inserir* $\rightarrow$ *Equação* ou o atalho `Alt + =`).
 2. O editor nativo do Word gera representação interna MathML/OMML, que é lida nativamente por softwares de leitura de tela com suporte fonético.
@@ -129,9 +150,9 @@ Em conformidade com o padrão visual da SBC e a norma ABNT NBR 17225:
 
 ---
 
-## 9. Hiperlinks e URLs Acessíveis
+## 10. Hiperlinks e URLs Acessíveis
 
-### 9.1 Regra de Ouro dos Links
+### 10.1 Regra de Ouro dos Links
 - ❌ **Proibido:** Links genéricos como *"clique aqui"*, *"neste link"* ou URLs soltas no texto.
 - ✔️ **Obrigatório:** Texto âncora significativo que descreva o destino:
   > *"Consulte os anais disponíveis na [SBC OpenLib (SOL)](https://sol.sbc.org.br)."*
@@ -139,7 +160,7 @@ Em conformidade com o padrão visual da SBC e a norma ABNT NBR 17225:
 
 ---
 
-## 10. Geração do PDF e Injeção Obrigatória de Metadados XMP
+## 11. Geração do PDF e Injeção Obrigatória de Metadados XMP
 
 O motor de exportação PDF de algumas versões do Word (especialmente no macOS e versões mais antigas do Windows) descarta metadados estruturados XMP e etiquetas PDF/UA.
 
@@ -156,9 +177,11 @@ Por essa razão, para artigos escritos no Word, **é obrigatório executar o uti
 
 ---
 
-## 11. Checklist Pré-Submissão para Autores Word
+## 12. Checklist Pré-Submissão para Autores Word
 
-- [ ] Todos os parágrafos utilizam os estilos oficiais da folha de estilos (`SBCArt_Titulo`, `SBCArt_Secao`, `SBCArt_Corpo`, etc.).
+- [ ] Todos os parágrafos utilizam os estilos oficiais da folha de estilos (`SBCTitulo`, `Heading1`, `SBCTexto`, etc.).
+- [ ] O bloco de resumo utiliza os estilos `SBCResumo` e `SBCPalavrasChave` com moldura institucional.
+- [ ] Caixas de destaque aplicadas com os estilos `SBCDestaque`, `SBCDefinicao`, etc.
 - [ ] Nenhuma imagem está flutuante (todas configuradas como "Alinhar com o Texto").
 - [ ] Todas as imagens possuem texto alternativo descritivo no painel "Editar Texto Alt...".
 - [ ] Todas as tabelas têm a propriedade "Repetir Linhas de Cabeçalho" habilitada e não contêm bordas verticais.

@@ -173,6 +173,9 @@ SECOES = [
     "nos dois casos.",
     "Listas com marca e listas numeradas estão disponíveis, também em até "
     "três níveis, e podem ser usadas quando ajudarem a organizar o texto:",
+    "Caixas de destaque semânticas com filete lateral institucional e fundo suave estão "
+    "disponíveis para enfatizar definições, exemplos, observações e conclusões-chave sem "
+    "interromper a ordem linear de leitura assistiva.",
   ]),
 
   ("6  Figuras e tabelas acessíveis", 1, [

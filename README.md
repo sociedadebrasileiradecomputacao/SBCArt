@@ -239,6 +239,13 @@ $$E = m c^2 + \int_{0}^{\infty} \psi(x) \, dx$$
 ### 5.8 Marcação de Idioma Estrangeiro
 Trechos ou termos em línguas estrangeiras (ex.: citações em inglês dentro de artigo em português) devem ser encapsulados com `\foreignlanguage{english}{...}` para alternar dinamicamente a pronúncia dos sintetizadores de voz.
 
+### 5.9 Design Editorial Moderno e Caixas de Destaque Semânticas
+O modelo incorpora inovações de diagramação editorial de alto padrão, combinando apuro visual com rigorosa utilidade e acessibilidade:
+- **Banner Editorial no Topo da Página 1**: Apresenta a identificação da publicação à esquerda, o selo `SBC OpenLib • Acesso Aberto` à direita, a licença CC-BY 4.0 hiperlinkada e um elegante filete de ancoragem em azul institucional SBC (`#1051C1`) e ardósia (`#CBD5E1`);
+- **Bloco de Resumo Institucional**: Moldura estilizada com filete vertical em azul SBC de 2.5pt e fundo suave em cinza-gelo (`#F8FAFC`, contraste com o texto preto de 20.4:1, atendendo ao nível AAA da WCAG 2.2);
+- **Caixas de Destaque Semânticas**: Ambientes nativos de alta performance (`destaque`, `definicao`, `observacao`, `exemplo`, com aliases `takeaway`, `definition`, `note`, `example`) para realçar mensagens centrais, definições, advertências e casos de uso sem a sobrecarga de pacotes pesados como `tcolorbox`;
+- **Paridade Total no Word**: Estilos equivalentes (`SBCResumo`, `SBCDestaque`, `SBCDefinicao`, `SBCObservacao`, `SBCExemplo`) integrados nativamente aos arquivos `.docx` através de bordas e sombreamento OpenXML.
+
 ---
 
 ## 6. Interoperabilidade com JEMS3 e SBC OpenLib (SOL)

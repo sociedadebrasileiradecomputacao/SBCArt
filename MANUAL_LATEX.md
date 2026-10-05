@@ -142,6 +142,9 @@ Declare no preâmbulo:
 - Artigo em Inglês: Abstract primeiro $\to$ Resumo em seguida com o `\titulotraduzido` em português.
 - Artigo em Espanhol: Resumen primeiro $\to$ Abstract em seguida com o `\titulotraduzido` em inglês.
 
+**Design Editorial Moderno:**
+O bloco de Resumo e Abstract é composto automaticamente em uma moldura institucional estilizada com filete vertical à esquerda em azul institucional SBC (`#1051C1`) e fundo suave em cinza-gelo (`#F8FAFC`, contraste com o texto preto de 20.4:1, atendendo ao nível AAA da WCAG 2.2), seguido por um filete sutil de transição para a primeira seção.
+
 ---
 
 ## 6. Inserção de Figuras Acessíveis
@@ -263,7 +266,37 @@ Quando uma tabela técnica possui muitas colunas numéricas:
 
 ---
 
-## 8. Pseudocódigo e Algoritmos
+---
+
+## 8. Caixas de Destaque Semânticas (Callout Boxes)
+
+O SBCArt oferece quatro ambientes nativos de alta performance para realçar mensagens, definições e exemplos sem a sobrecarga de pacotes pesados como `tcolorbox`. Todas as caixas possuem fundo suave (`#F8FAFC`, contraste com texto preto de 20.4:1) e barra lateral colorida de 2.5pt:
+
+| Ambiente em Português | Alias em Inglês | Cor da Borda | Finalidade Típica |
+| :--- | :--- | :--- | :--- |
+| `\begin{destaque}[Título]` | `\begin{takeaway}[Title]` | Azul `#1051C1` | Conclusões fundamentais, principais achados e mensagens centrais. |
+| `\begin{definicao}[Título]` | `\begin{definition}[Title]` | Azul `#1051C1` | Definições formais, teoremas e conceitos teóricos. |
+| `\begin{observacao}[Título]` | `\begin{note}[Title]` | Ardósia `#475569` | Notas técnicas, advertências e considerações metodológicas. |
+| `\begin{exemplo}[Título]` | `\begin{example}[Title]` | Verde `#0D9488` | Casos de uso práticos, instâncias de teste e ilustrações. |
+
+### Exemplo de Uso:
+```latex
+\begin{destaque}[Mensagem Central do Artigo]
+A conformidade rigorosa com normas de acessibilidade digital amplia o alcance da publicação científica e assegura o direito de acesso ao conhecimento.
+\end{destaque}
+
+\begin{definicao}[Acessibilidade Digital em Artigos Científicos]
+Práticas de diagramação, estruturação semântica e contraste que asseguram o acesso irrestrito ao conhecimento técnico por pessoas com deficiência.
+\end{definicao}
+
+\begin{observacao}
+O título entre colchetes é opcional; quando omitido, a classe imprime o rótulo padrão correspondente ao idioma ativo.
+\end{observacao}
+```
+
+---
+
+## 9. Pseudocódigo e Algoritmos
 
 A classe carrega nativamente os pacotes `algorithm` e `algpseudocode`:
 
@@ -296,9 +329,9 @@ A classe carrega nativamente os pacotes `algorithm` e `algpseudocode`:
 
 ---
 
-## 9. Hiperlinks e URLs Acessíveis
+## 10. Hiperlinks e URLs Acessíveis
 
-### 9.1 Regra de Ouro da Acessibilidade
+### 10.1 Regra de Ouro da Acessibilidade
 - ❌ **Proibido:** Textos genéricos como *"clique aqui"*, *"neste link"* ou URLs soltas no texto. Leitores de tela listam links fora de contexto (ex.: `Insert + F7` no NVDA); links genéricos impedem a navegação de usuários cegos.
 - ✔️ **Obrigatório:** Texto âncora descritivo com destino claro:
   ```latex
@@ -311,9 +344,9 @@ A classe carrega nativamente os pacotes `algorithm` e `algpseudocode`:
 
 ---
 
-## 10. Seções Pós-Texto, Apêndices e Referências
+## 11. Seções Pós-Texto, Apêndices e Referências
 
-### 10.1 Declarações CRediT, Agradecimentos e Financiamento
+### 11.1 Declarações CRediT, Agradecimentos e Financiamento
 Declare no preâmbulo:
 ```latex
 \contribuicoes{J.S.E. concebeu a metodologia. M.S.M. realizou os experimentos.}
@@ -323,7 +356,7 @@ Declare no preâmbulo:
 ```
 > No modo `doubleblind`, `\agradecimentos` e `\financiamento` são **ocultados automaticamente**.
 
-### 10.2 Apêndices e Anexos
+### 11.2 Apêndices e Anexos
 Inseridos após a bibliografia:
 ```latex
 % Apêndices (produção dos próprios autores):
@@ -337,7 +370,7 @@ Inseridos após a bibliografia:
 ...
 ```
 
-### 10.3 Citações e Impressão da Bibliografia
+### 11.3 Citações e Impressão da Bibliografia
 - **Citação Indireta:** `\cite{chave}` $\rightarrow$ `(Silva et al., 2026)`
 - **Citação Direta no Texto:** `\citeonline{chave}` (ou `\textcite{chave}`) $\rightarrow$ `Silva et al. (2026)`
 - **Impressão da Bibliografia:**
@@ -347,7 +380,7 @@ Inseridos após a bibliografia:
 
 ---
 
-## 11. Guia de Uso no Overleaf
+## 12. Guia de Uso no Overleaf
 
 1. Compacte a pasta `latex/` do repositório em um arquivo `.zip`.
 2. No Overleaf, clique em **New Project** $\rightarrow$ **Upload Project** e selecione o `.zip`.
@@ -356,7 +389,7 @@ Inseridos após a bibliografia:
 
 ---
 
-## 12. Checklist Pré-Submissão para Autores LaTeX
+## 13. Checklist Pré-Submissão para Autores LaTeX
 
 - [ ] Compilação com **pdfLaTeX** sem erros ou avisos de referências indefinidas.
 - [ ] No modo coluna simples, autores e afiliações cadastrados em linha via `\autor{...}`.
@@ -364,6 +397,7 @@ Inseridos após a bibliografia:
 - [ ] Subfiguras construídas com `minipage` ou `subcaption` com texto alt individual para cada painel.
 - [ ] Gráficos com redundância de canal (linhas tracejadas, marcadores ou rótulos, além de cor).
 - [ ] Tabelas construídas com `booktabs`, sem nenhuma barra vertical `|`.
+- [ ] Caixas de destaque semânticas empregadas com os ambientes oficiais (`destaque`, `definicao`, etc.).
 - [ ] Pseudocódigos estruturados com `algorithm` e numeração de linhas `[1]`.
 - [ ] Nenhum link contém texto genérico como "clique aqui" ou "neste link".
 - [ ] Se a submissão for anônima, a opção `doubleblind` está ativa e não há dados revelados.

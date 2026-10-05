@@ -204,8 +204,13 @@
 %% CORES, ACESSIBILIDADE E LINKS (WCAG 2.2 / ABNT 17225)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage{xcolor}
-\definecolor{sbc@url}{HTML}{1051C1}  % 6.4:1 sobre branco (Alto Contraste WCAG AAA)
-\definecolor{sbc@cinza}{HTML}{6E6E6E} % 5.9:1 sobre branco (Alto Contraste WCAG AA)
+\definecolor{sbc@url}{HTML}{1051C1}        % 6.4:1 sobre branco (Alto Contraste WCAG AAA)
+\definecolor{sbc@azul}{HTML}{1051C1}       % Azul institucional SBC (6.4:1 WCAG AAA)
+\definecolor{sbc@cinza}{HTML}{6E6E6E}      % 5.9:1 sobre branco (Alto Contraste WCAG AA)
+\definecolor{sbc@boxbg}{HTML}{F8FAFC}      % Fundo suave de destaque (Slate 50, contraste >20:1)
+\definecolor{sbc@cinzaborda}{HTML}{CBD5E1} % Filete divisório refinado (Slate 300)
+\definecolor{sbc@cinzaescuro}{HTML}{475569}% Cinza ardósia para observações (Slate 600)
+\definecolor{sbc@verde}{HTML}{0D9488}      % Verde-petróleo para exemplos (Teal 600)
 
 \RequirePackage{hyperref}
 \hypersetup{
@@ -245,6 +250,10 @@
 \RequirePackage{graphicx}
 \RequirePackage{pdfcomment}
 \RequirePackage{booktabs}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\heavyrulewidth}{0.8pt}
+\setlength{\lightrulewidth}{0.4pt}
+\setlength{\cmidrulewidth}{0.3pt}
 \RequirePackage{float}
 
 \RequirePackage{algorithm}
@@ -295,20 +304,115 @@
   \figuraacessivel{#1}{#2}{#3}%
 }
 
-%% Configuração acessível para listagens de código (listings)
+%% Configuração acessível e moderna para listagens de código (listings)
 \AtBeginDocument{%
   \@ifpackageloaded{listings}{%
     \lstset{%
       basicstyle=\ttfamily\small,
       breaklines=true,
+      backgroundcolor=\color{sbc@boxbg},
       frame=single,
-      rulecolor=\color{sbc@cinza},
+      rulecolor=\color{sbc@cinzaborda},
       numbers=left,
       numberstyle=\tiny\color{sbc@cinza},
       keywordstyle=\bfseries\color{sbc@url},
       captionpos=b%
     }%
   }{}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% CAIXAS DE DESTAQUE SEMÂNTICAS (WCAG 2.2 AAA / DESIGN EDITORIAL MODERNO)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newsavebox{\@sbc@boxcallout}
+\NewDocumentEnvironment{sbccaixa}{ m m m o }{%
+  %% #1 = cor_borda, #2 = cor_fundo, #3 = rotulo_padrao, #4 = titulo_opcional
+  \par\vspace{6pt}%
+  \noindent
+  \begin{lrbox}{\@sbc@boxcallout}%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2.5pt-9pt\relax}%
+      {\sffamily\bfseries\color{#1}%
+        \IfValueTF{#4}{#4}{#3}%
+      }\par\vspace{3pt}%
+      \fontsize{9.6}{12.5}\selectfont
+      \ignorespaces
+}{%
+      \unskip
+    \end{minipage}%
+  \end{lrbox}%
+  \begingroup
+    \setlength{\fboxsep}{7pt}%
+    \colorbox{#2}{%
+      \makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{%
+        \textcolor{#1}{\rule[-\dp\@sbc@boxcallout]{2.5pt}{\dimexpr\ht\@sbc@boxcallout+\dp\@sbc@boxcallout\relax}}%
+        \hspace{9pt}%
+        \usebox{\@sbc@boxcallout}%
+      }%
+    }%
+  \endgroup
+  \par\vspace{6pt}%
+}
+
+%% Rótulos padrão de caixas por idioma
+\if@sbcart@english
+  \newcommand*{\@sbc@lbl@destaque}{Key Takeaway}
+  \newcommand*{\@sbc@lbl@definicao}{Definition}
+  \newcommand*{\@sbc@lbl@observacao}{Note}
+  \newcommand*{\@sbc@lbl@exemplo}{Example}
+\else\if@sbcart@spanish
+  \newcommand*{\@sbc@lbl@destaque}{Destacado}
+  \newcommand*{\@sbc@lbl@definicao}{Definici\string\'on}
+  \newcommand*{\@sbc@lbl@observacao}{Observaci\string\'on}
+  \newcommand*{\@sbc@lbl@exemplo}{Ejemplo}
+\else
+  \newcommand*{\@sbc@lbl@destaque}{Destaque}
+  \newcommand*{\@sbc@lbl@definicao}{Defini\c{c}\~ao}
+  \newcommand*{\@sbc@lbl@observacao}{Observa\c{c}\~ao}
+  \newcommand*{\@sbc@lbl@exemplo}{Exemplo}
+\fi\fi
+
+\NewDocumentEnvironment{destaque}{ o }{%
+  \begin{sbccaixa}{sbc@azul}{sbc@boxbg}{\@sbc@lbl@destaque}[#1]%
+}{%
+  \end{sbccaixa}%
+}
+\NewDocumentEnvironment{takeaway}{ o }{%
+  \begin{sbccaixa}{sbc@azul}{sbc@boxbg}{\@sbc@lbl@destaque}[#1]%
+}{%
+  \end{sbccaixa}%
+}
+
+\NewDocumentEnvironment{definicao}{ o }{%
+  \begin{sbccaixa}{sbc@azul}{sbc@boxbg}{\@sbc@lbl@definicao}[#1]%
+}{%
+  \end{sbccaixa}%
+}
+\NewDocumentEnvironment{definition}{ o }{%
+  \begin{sbccaixa}{sbc@azul}{sbc@boxbg}{\@sbc@lbl@definicao}[#1]%
+}{%
+  \end{sbccaixa}%
+}
+
+\NewDocumentEnvironment{observacao}{ o }{%
+  \begin{sbccaixa}{sbc@cinzaescuro}{sbc@boxbg}{\@sbc@lbl@observacao}[#1]%
+}{%
+  \end{sbccaixa}%
+}
+\NewDocumentEnvironment{note}{ o }{%
+  \begin{sbccaixa}{sbc@cinzaescuro}{sbc@boxbg}{\@sbc@lbl@observacao}[#1]%
+}{%
+  \end{sbccaixa}%
+}
+
+\NewDocumentEnvironment{exemplo}{ o }{%
+  \begin{sbccaixa}{sbc@verde}{sbc@boxbg}{\@sbc@lbl@exemplo}[#1]%
+}{%
+  \end{sbccaixa}%
+}
+\NewDocumentEnvironment{example}{ o }{%
+  \begin{sbccaixa}{sbc@verde}{sbc@boxbg}{\@sbc@lbl@exemplo}[#1]%
+}{%
+  \end{sbccaixa}%
 }
 
 \newcommand{\@sbc@orcidicon}[1]{%
@@ -401,84 +505,93 @@
   \newcommand*{\@sbc@anontitle}{[Autores omitidos para avalia\c{c}\~ao duplo-cega]}
 \fi\fi
 
-\newlength{\sbc@ruleAbove}   \setlength{\sbc@ruleAbove}{4.5pt}
-\newlength{\sbc@ruleBelow}   \setlength{\sbc@ruleBelow}{14.9pt}
-\newlength{\sbc@ruleWidth}   \setlength{\sbc@ruleWidth}{0.5pt}
+\newsavebox{\@sbc@boxabstract}
 
 \newcommand{\@sbc@titlerule}{%
   \par
-  \vspace{\sbc@ruleAbove}%
-  \noindent\rule{\textwidth}{\sbc@ruleWidth}%
+  \vspace{7pt}%
+  \noindent\textcolor{sbc@cinzaborda}{\rule{\linewidth}{0.6pt}}%
   \par
-  \vspace{\sbc@ruleBelow}%
+  \vspace{12pt}%
 }
 
 \newcommand{\@sbc@abstractblock}{%
+  \begin{lrbox}{\@sbc@boxabstract}%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2.5pt-9pt\relax}%
+      \fontsize{9.63}{12}\selectfont
+      \setlength{\parindent}{0pt}%
+      \if@sbcart@english
+        \ifx\@sbc@abstract\@empty\else
+          \@sbc@labelledblock{\abstractlabel}{\@sbc@abstract}\vspace{5pt}
+        \fi
+        \ifx\@sbc@resumo\@empty\else
+          \@sbc@labelledblock{\resumolabel}{\@sbc@resumo}\vspace{5pt}
+        \fi
+        \ifx\@sbc@resumen\@empty\else
+          \@sbc@labelledblock{\resumenlabel}{\@sbc@resumen}\vspace{5pt}
+        \fi
+        \ifx\@sbc@keywords\@empty\else
+          \@sbc@labelledblock{\keywordslabel}{\@sbc@keywords}\vspace{2pt}
+        \fi
+        \ifx\@sbc@palavraschave\@empty\else
+          \@sbc@labelledblock{\palavraschavelabel}{\@sbc@palavraschave}\vspace{2pt}
+        \fi
+        \ifx\@sbc@palabrasclave\@empty\else
+          \@sbc@labelledblock{\palabrasclavelabel}{\@sbc@palabrasclave}
+        \fi
+      \else\if@sbcart@spanish
+        \ifx\@sbc@resumen\@empty\else
+          \@sbc@labelledblock{\resumenlabel}{\@sbc@resumen}\vspace{5pt}
+        \fi
+        \ifx\@sbc@abstract\@empty\else
+          \@sbc@labelledblock{\abstractlabel}{\@sbc@abstract}\vspace{5pt}
+        \fi
+        \ifx\@sbc@resumo\@empty\else
+          \@sbc@labelledblock{\resumolabel}{\@sbc@resumo}\vspace{5pt}
+        \fi
+        \ifx\@sbc@palabrasclave\@empty\else
+          \@sbc@labelledblock{\palabrasclavelabel}{\@sbc@palabrasclave}\vspace{2pt}
+        \fi
+        \ifx\@sbc@keywords\@empty\else
+          \@sbc@labelledblock{\keywordslabel}{\@sbc@keywords}\vspace{2pt}
+        \fi
+        \ifx\@sbc@palavraschave\@empty\else
+          \@sbc@labelledblock{\palavraschavelabel}{\@sbc@palavraschave}
+        \fi
+      \else
+        \ifx\@sbc@resumo\@empty\else
+          \@sbc@labelledblock{\resumolabel}{\@sbc@resumo}\vspace{5pt}
+        \fi
+        \ifx\@sbc@abstract\@empty\else
+          \@sbc@labelledblock{\abstractlabel}{\@sbc@abstract}\vspace{5pt}
+        \fi
+        \ifx\@sbc@resumen\@empty\else
+          \@sbc@labelledblock{\resumenlabel}{\@sbc@resumen}\vspace{5pt}
+        \fi
+        \ifx\@sbc@palavraschave\@empty\else
+          \@sbc@labelledblock{\palavraschavelabel}{\@sbc@palavraschave}\vspace{2pt}
+        \fi
+        \ifx\@sbc@keywords\@empty\else
+          \@sbc@labelledblock{\keywordslabel}{\@sbc@keywords}\vspace{2pt}
+        \fi
+        \ifx\@sbc@palabrasclave\@empty\else
+          \@sbc@labelledblock{\palabrasclavelabel}{\@sbc@palabrasclave}
+        \fi
+      \fi\fi
+    \end{minipage}%
+  \end{lrbox}%
+  \par\noindent
   \begingroup
-    \setlength{\rightskip}{0pt}%
-    \setlength{\leftskip}{0pt}%
-    \parfillskip=0pt plus 1fil\relax
-    \fontsize{9.63}{12}\selectfont
-    \setlength{\parindent}{0pt}%
-    \if@sbcart@english
-      \ifx\@sbc@abstract\@empty\else
-        \@sbc@labelledblock{\abstractlabel}{\@sbc@abstract}\vspace{6pt}
-      \fi
-      \ifx\@sbc@resumo\@empty\else
-        \@sbc@labelledblock{\resumolabel}{\@sbc@resumo}\vspace{6pt}
-      \fi
-      \ifx\@sbc@resumen\@empty\else
-        \@sbc@labelledblock{\resumenlabel}{\@sbc@resumen}\vspace{6pt}
-      \fi
-      \ifx\@sbc@keywords\@empty\else
-        \@sbc@labelledblock{\keywordslabel}{\@sbc@keywords}
-      \fi
-      \ifx\@sbc@palavraschave\@empty\else
-        \@sbc@labelledblock{\palavraschavelabel}{\@sbc@palavraschave}
-      \fi
-      \ifx\@sbc@palabrasclave\@empty\else
-        \@sbc@labelledblock{\palabrasclavelabel}{\@sbc@palabrasclave}
-      \fi
-    \else\if@sbcart@spanish
-      \ifx\@sbc@resumen\@empty\else
-        \@sbc@labelledblock{\resumenlabel}{\@sbc@resumen}\vspace{6pt}
-      \fi
-      \ifx\@sbc@abstract\@empty\else
-        \@sbc@labelledblock{\abstractlabel}{\@sbc@abstract}\vspace{6pt}
-      \fi
-      \ifx\@sbc@resumo\@empty\else
-        \@sbc@labelledblock{\resumolabel}{\@sbc@resumo}\vspace{6pt}
-      \fi
-      \ifx\@sbc@palabrasclave\@empty\else
-        \@sbc@labelledblock{\palabrasclavelabel}{\@sbc@palabrasclave}
-      \fi
-      \ifx\@sbc@keywords\@empty\else
-        \@sbc@labelledblock{\keywordslabel}{\@sbc@keywords}
-      \fi
-      \ifx\@sbc@palavraschave\@empty\else
-        \@sbc@labelledblock{\palavraschavelabel}{\@sbc@palavraschave}
-      \fi
-    \else
-      \ifx\@sbc@resumo\@empty\else
-        \@sbc@labelledblock{\resumolabel}{\@sbc@resumo}\vspace{6pt}
-      \fi
-      \ifx\@sbc@abstract\@empty\else
-        \@sbc@labelledblock{\abstractlabel}{\@sbc@abstract}\vspace{6pt}
-      \fi
-      \ifx\@sbc@resumen\@empty\else
-        \@sbc@labelledblock{\resumenlabel}{\@sbc@resumen}\vspace{6pt}
-      \fi
-      \ifx\@sbc@palavraschave\@empty\else
-        \@sbc@labelledblock{\palavraschavelabel}{\@sbc@palavraschave}
-      \fi
-      \ifx\@sbc@keywords\@empty\else
-        \@sbc@labelledblock{\keywordslabel}{\@sbc@keywords}
-      \fi
-      \ifx\@sbc@palabrasclave\@empty\else
-        \@sbc@labelledblock{\palabrasclavelabel}{\@sbc@palabrasclave}
-      \fi
-    \fi\fi
+    \setlength{\fboxsep}{7pt}%
+    \colorbox{sbc@boxbg}{%
+      \makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{%
+        \textcolor{sbc@azul}{\rule[-\dp\@sbc@boxabstract]{2.5pt}{\dimexpr\ht\@sbc@boxabstract+\dp\@sbc@boxabstract\relax}}%
+        \hspace{9pt}%
+        \usebox{\@sbc@boxabstract}%
+      }%
+    }%
   \endgroup
+  \par
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -519,8 +632,8 @@
 \newlength{\sbc@ruleAboveHead}
 \setlength{\sbc@ruleAboveHead}{0pt}
 \newcommand*{\@sbc@reguadocabecalho}{%
-  \par\vspace{\sbc@ruleAboveHead}%
-  \noindent\rule{\textwidth}{\sbc@ruleWidth}%
+  \par\vspace{3.5pt}%
+  \noindent\textcolor{sbc@azul}{\rule{48pt}{1.0pt}}\textcolor{sbc@cinzaborda}{\rule{\dimexpr\textwidth-48pt\relax}{0.6pt}}%
 }
 
 \def\ps@sbc{%
@@ -939,19 +1052,22 @@
 %% CABEÇALHO DA PRIMEIRA PÁGINA
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \if@sbcart@english
+  \newcommand*{\@sbc@soltexto}{\textsf{\textbf{SBC OpenLib}} \raisebox{0.08em}{\scalebox{0.6}{\textbullet}} \textsf{Open Access}}
   \newcommand*{\@sbc@licencatexto}{Licensed under the Creative Commons
     Attribution 4.0 International (CC BY 4.0)}
 \else\if@sbcart@spanish
+  \newcommand*{\@sbc@soltexto}{\textsf{\textbf{SBC OpenLib}} \raisebox{0.08em}{\scalebox{0.6}{\textbullet}} \textsf{Acceso Abierto}}
   \newcommand*{\@sbc@licencatexto}{Licenciado bajo la Licencia Creative Commons
     Atribuci\string\'on 4.0 Internacional (CC BY 4.0)}
 \else
+  \newcommand*{\@sbc@soltexto}{\textsf{\textbf{SBC OpenLib}} \raisebox{0.08em}{\scalebox{0.6}{\textbullet}} \textsf{Acesso Aberto}}
   \newcommand*{\@sbc@licencatexto}{Licenciado sob a Creative Commons
     Atribui\c{c}\~ao 4.0 Internacional (CC BY 4.0)}
 \fi\fi
 
 \newcommand*{\@sbc@linhalicenca}{%
   \begingroup
-    \hypersetup{urlcolor=black}%
+    \hypersetup{urlcolor=sbc@cinza}%
     \href{https://creativecommons.org/licenses/by/4.0/}{\@sbc@licencatexto}%
   \endgroup
 }
@@ -960,8 +1076,8 @@
   \footnotesize
   \begin{minipage}[b]{\textwidth}%
     \raggedright
-    \@sbc@linhapublicacao\\[.2em]
-    \@sbc@linhalicenca
+    \noindent{\bfseries\@sbc@linhapublicacao}\hfill{\normalfont\fontsize{8}{10}\selectfont\@sbc@soltexto}\par\vspace{1.5pt}%
+    \noindent{\fontsize{7.5}{9.5}\selectfont\color{sbc@cinza}\@sbc@linhalicenca}\par
     \@sbc@reguadocabecalho
   \end{minipage}%
 }

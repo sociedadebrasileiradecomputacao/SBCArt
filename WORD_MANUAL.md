@@ -40,18 +40,21 @@ Format every document element **exclusively** with its corresponding style:
 
 | Document Element | Word Style | Visual & Semantic Details |
 | :--- | :--- | :--- |
-| **Article Title** | `SBCArt_Titulo` | 24pt bold, left-aligned. |
-| **Subtitle** | `SBCArt_Subtitulo` | 14pt, institutional gray `#6E6E6E`. |
-| **In-line Authors** | `SBCAfilLinear` | 9.5pt, pipe `\|` separators with `SBCLink` hyperlinked ORCID. |
-| **Abstract / Resumo** | `SBCArt_Resumo` | 10pt, 0.8 cm margin indent, justified. |
-| **Section Heading (Level 1)** | `SBCArt_Secao` | 16pt bold, numbered (1, 2, 3...). |
-| **Subsection (Level 2)** | `SBCArt_Subsecao` | 13pt bold, numbered (1.1, 1.2...). |
-| **Sub-subsection (Level 3)** | `SBCArt_Subsubsecao` | 11pt bold, numbered (1.1.1...). |
-| **Body Paragraph** | `SBCArt_Corpo` | 10.5pt, single line spacing, justified. |
-| **Figure / Table Caption** | `SBCArt_Legenda` | 9.5pt centered, above tables and below figures. |
-| **Algorithm / Pseudocode**| `SBCAlgoritmo` | 9pt monospace, shaded background, numbered lines. |
+| **Article Title** | `SBCTitulo` | 16.5pt bold, left-aligned. |
+| **Subtitle** | `SBCTituloTraduzido` | 12.5pt bold, institutional gray `#6E6E6E`. |
+| **In-line Authors** | `SBCAutores` / `SBCAfilLinear` | 11.5pt bold / 9.5pt in-line, `SBCLink` hyperlinked ORCID. |
+| **Abstract / Resumo** | `SBCResumo` | 9.5pt, blue left accent border `#1051C1` and soft `#F8FAFC` background. |
+| **Keywords** | `SBCPalavrasChave` | 9.5pt, continuous with institutional abstract box. |
+| **Callout Boxes** | `SBCDestaque` / `SBCDefinicao` | 9.5pt, blue border `#1051C1` and soft `#F8FAFC` background. |
+| **Notes / Examples** | `SBCObservacao` / `SBCExemplo` | 9.5pt, slate `#475569` or teal `#0D9488` border, `#F8FAFC` background. |
+| **Section Heading (Level 1)** | `Heading1` | 11.5pt bold, numbered (1, 2, 3...). |
+| **Subsection (Level 2)** | `Heading2` | 10.5pt bold, numbered (1.1, 1.2...). |
+| **Sub-subsection (Level 3)** | `Heading3` | 10.5pt italic, numbered (1.1.1...). |
+| **Body Paragraph** | `SBCTexto` / `SBCTextoInicial` | 10.5pt, 13.5pt line spacing, justified. |
+| **Figure / Table Caption** | `SBCLegenda` | 9.45pt serif, above tables and below figures. |
+| **Algorithm / Pseudocode**| `SBCAlgoritmo` | Courier New 8.5pt, numbered lines. |
 | **Hyperlinks** | `SBCLink` | Institutional blue `#1051C1` with permanent underlining. |
-| **Bibliography Entry** | `SBCReferencia` | 9pt, left-aligned, 3pt space-after. |
+| **Bibliography Entry** | `SBCReferencia` | 8.5pt, hanging indent of 19.2pt. |
 
 ---
 
@@ -111,7 +114,25 @@ In accordance with SBC standards:
 
 ---
 
-## 7. Mathematical Equations in Word
+## 7. Semantic Callout Boxes in Word
+
+The Word template provides ready-made paragraph styles that mirror LaTeX callout boxes:
+
+| Element | Paragraph Style | Label Style | Visual Appearance |
+| :--- | :--- | :--- | :--- |
+| **Takeaway / Highlight** | `SBCDestaque` | `SBCRotuloDestaque` | Blue left border `#1051C1`, `#F8FAFC` background. |
+| **Definition** | `SBCDefinicao` | `SBCRotuloDefinicao` | Blue left border `#1051C1`, `#F8FAFC` background. |
+| **Technical Note** | `SBCObservacao` | `SBCRotuloObs` | Slate left border `#475569`, `#F8FAFC` background. |
+| **Example** | `SBCExemplo` | `SBCRotuloExemplo` | Teal left border `#0D9488`, `#F8FAFC` background. |
+
+**How to apply in Word:**
+1. Select the paragraph containing your highlight or definition;
+2. In the Styles gallery, click `SBCDestaque` (or `SBCDefinicao`, `SBCObservacao`, `SBCExemplo`);
+3. Type the label at the beginning (e.g. `Key Takeaway: `) and apply the corresponding character style (`SBCRotuloDestaque`).
+
+---
+
+## 8. Mathematical Equations in Word
 
 1. Use **only** Word's native equation editor (*Insert* $\rightarrow$ *Equation* or `Alt + =`).
 2. The native editor saves math in OMML/MathML, which screen readers convert to phonetic speech.
@@ -119,7 +140,7 @@ In accordance with SBC standards:
 
 ---
 
-## 8. Accessible Hyperlinks in Word
+## 9. Accessible Hyperlinks in Word
 
 - ❌ **Forbidden:** Vague texts such as *"click here"*, *"link"*, or raw URLs in running text.
 - ✔️ **Required:** Meaningful anchor text describing destination content:
@@ -128,7 +149,7 @@ In accordance with SBC standards:
 
 ---
 
-## 9. Exporting PDF and Mandatory XMP Metadata Injection
+## 10. Exporting PDF and Mandatory XMP Metadata Injection
 
 Word's built-in PDF export (especially on macOS) often drops structured XMP metadata and PDF/UA-1 tags.
 
@@ -145,9 +166,11 @@ Therefore, for Word manuscripts, **running the post-processing script is mandato
 
 ---
 
-## 10. Pre-Submission Checklist for Word Authors
+## 11. Pre-Submission Checklist for Word Authors
 
-- [ ] All paragraphs use official styles (`SBCArt_Titulo`, `SBCArt_Secao`, `SBCArt_Corpo`, etc.).
+- [ ] All paragraphs use official styles (`SBCTitulo`, `Heading1`, `SBCTexto`, etc.).
+- [ ] Abstract block styled with `SBCResumo` and `SBCPalavrasChave`.
+- [ ] Key takeaways, definitions, and examples use `SBCDestaque`, `SBCDefinicao`, etc.
 - [ ] No image is floating (all configured as "In Line with Text").
 - [ ] All images have descriptive alternative text set in the "Edit Alt Text..." panel.
 - [ ] All tables have "Repeat as header row" enabled and contain no vertical lines.
