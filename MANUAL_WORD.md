@@ -42,7 +42,9 @@ Ao redigir seu texto, aplique **exclusivamente** os estilos da folha de estilos 
 | :--- | :--- | :--- |
 | **Título do Artigo** | `SBCTitulo` | 16,5pt negrito, alinhado à esquerda. |
 | **Subtítulo** | `SBCTituloTraduzido` | 12,5pt negrito, cor cinza institucional `#6E6E6E`. |
-| **Autores em Linha** | `SBCAutores` / `SBCAfilLinear` | 11,5pt negrito / 9,5pt linear, hiperlink no estilo `SBCLink`. |
+| **Autores** | `SBCAutores` | 11,5pt negrito centralizado, com sobrescritos e link ORCID no estilo `SBCLink`. |
+| **Instituições** | `SBCInstituicoes` | 9,5pt itálico centralizado, com números sobrescritos. |
+| **E-mails** | `SBCEmail` | 8,5pt monoespaçado (`Courier New`) centralizado com links diretos. |
 | **Resumo / Abstract** | `SBCResumo` | 9,5pt, filete lateral azul `#1051C1` e fundo suave `#F8FAFC`. |
 | **Palavras-Chave** | `SBCPalavrasChave` | 9,5pt, continuidade da moldura institucional `#1051C1`. |
 | **Caixas de Destaque** | `SBCDestaque` / `SBCDefinicao` | 9,5pt, barra azul `#1051C1` e fundo `#F8FAFC`. |
@@ -60,11 +62,17 @@ Ao redigir seu texto, aplique **exclusivamente** os estilos da folha de estilos 
 
 ## 4. Cadastramento de Autores no Word
 
-### 4.1 Modelo de Coluna Simples (`SBCArt.docx`)
-Os autores fluem em linha contínua logo abaixo do subtítulo, utilizando o estilo `SBCAfilLinear`:
+### 4.1 Disposição Horizontal de Autores, Instituições e E-mails
+Os nomes dos autores são dispostos **horizontalmente** em linha contínua sob o subtítulo, seguidos de suas respectivas instituições e e-mails:
 
-> **João da Silva Exemplo** [iD: 0000-0002-1825-0097] [Universidade de Exemplo | joao@uniexemplo.edu.br | ORCID: 0000-0002-1825-0097]  
-> **Maria dos Santos Modelo** [iD: 0000-0001-5109-3700] [Instituto Modelo de Tecnologia | maria@instmodelo.org.br | ORCID: 0000-0001-5109-3700]
+> **João da Silva Exemplo**¹˒² [iD: 0000-0002-1825-0097], **Maria dos Santos Modelo**² [iD: 0000-0001-5109-3700], **Carlos Eduardo Fictício**³ [iD: 0000-0002-1694-233X] e **Ana Paula Demonstrativa**⁴˒² [iD: 0000-0003-4567-8901]  
+> *¹ Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brasil, ² Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brasil, ³ Faculdade Fictícia de Computação, Cidade Exemplo, Brasil, ⁴ Centro de Pesquisa Demonstrativo, Cidade Modelo, Brasil*  
+> `joao@uniexemplo.edu.br, maria@instmodelo.org.br, carlos@facficticia.edu.br, ana@pesquisamodelo.org.br`
+
+- **Estilos utilizados**:
+  - `SBCAutores`: Nomes dos autores em negrito, números de afiliação em expoente (`SBCExpoente`) e links de perfil ORCID textual (`SBCLink`).
+  - `SBCInstituicoes`: Instituições em itálico com seus respectivos números identificadores sobrescritos.
+  - `SBCEmail`: Lista de e-mails em fonte monoespaçada com hiperlinks navegáveis.
 
 ### 4.2 Modelo Duplo-Cego (`SBCArt_doubleblind.docx`)
 No modo de avaliação duplo-cega, o bloco de autores é substituído pela tarja oficial de anonimização:

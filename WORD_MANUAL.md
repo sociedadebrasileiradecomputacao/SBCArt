@@ -42,7 +42,9 @@ Format every document element **exclusively** with its corresponding style:
 | :--- | :--- | :--- |
 | **Article Title** | `SBCTitulo` | 16.5pt bold, left-aligned. |
 | **Subtitle** | `SBCTituloTraduzido` | 12.5pt bold, institutional gray `#6E6E6E`. |
-| **In-line Authors** | `SBCAutores` / `SBCAfilLinear` | 11.5pt bold / 9.5pt in-line, `SBCLink` hyperlinked ORCID. |
+| **Authors** | `SBCAutores` | 11.5pt bold centered, with affiliation superscripts and textual `SBCLink` ORCID. |
+| **Institutions** | `SBCInstituicoes` | 9.5pt italic centered, with superscript identifiers. |
+| **Emails** | `SBCEmail` | 8.5pt monospace (`Courier New`) centered with clickable links. |
 | **Abstract / Resumo** | `SBCResumo` | 9.5pt, blue left accent border `#1051C1` and soft `#F8FAFC` background. |
 | **Keywords** | `SBCPalavrasChave` | 9.5pt, continuous with institutional abstract box. |
 | **Callout Boxes** | `SBCDestaque` / `SBCDefinicao` | 9.5pt, blue border `#1051C1` and soft `#F8FAFC` background. |
@@ -60,11 +62,17 @@ Format every document element **exclusively** with its corresponding style:
 
 ## 4. Registering Authors in Word
 
-### 4.1 Single-Column Template (`SBCArt.docx` / `SBCArt_en.docx`)
-Authors flow in a continuous in-line paragraph under the subtitle, formatted with style `SBCAfilLinear`:
+### 4.1 Horizontal Author Layout, Affiliations, and Emails
+Author names are arranged **horizontally** in a clean, unified line, followed directly by their respective institutions and emails:
 
-> **João da Silva Exemplo** [iD: 0000-0002-1825-0097] [Universidade de Exemplo | joao@uniexemplo.edu.br | ORCID: 0000-0002-1825-0097]  
-> **Maria dos Santos Modelo** [iD: 0000-0001-5109-3700] [Instituto Modelo de Tecnologia | maria@instmodelo.org.br | ORCID: 0000-0001-5109-3700]
+> **João da Silva Exemplo**¹˒² [iD: 0000-0002-1825-0097], **Maria dos Santos Modelo**² [iD: 0000-0001-5109-3700], **Carlos Eduardo Fictício**³ [iD: 0000-0002-1694-233X] and **Ana Paula Demonstrativa**⁴˒² [iD: 0000-0003-4567-8901]  
+> *¹ Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brasil, ² Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brasil, ³ Faculdade Fictícia de Computação, Cidade Exemplo, Brasil, ⁴ Centro de Pesquisa Demonstrativo, Cidade Modelo, Brasil*  
+> `joao@uniexemplo.edu.br, maria@instmodelo.org.br, carlos@facficticia.edu.br, ana@pesquisamodelo.org.br`
+
+- **Styles utilized**:
+  - `SBCAutores`: Author names in bold, affiliation markers in superscript (`SBCExpoente`), and textual ORCID link (`SBCLink`).
+  - `SBCInstituicoes`: Affiliations in italic with numbered superscripts.
+  - `SBCEmail`: Monospace list of hyperlinked emails.
 
 ### 4.2 Double-Blind Review Template (`SBCArt_doubleblind.docx`)
 Author details are replaced by the official anonymization notice:

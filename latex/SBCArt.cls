@@ -114,11 +114,7 @@
 
 %% Ajusta o padrão de layout de autores se não especificado explicitamente
 \if@sbcart@authorsruninset\else
-  \if@sbcart@twocolumn
-    \@sbcart@authorsruninfalse
-  \else
-    \@sbcart@authorsrunintrue
-  \fi
+  \@sbcart@authorsruninfalse
 \fi
 
 %% Carrega a classe base com layout parametrizado
@@ -878,6 +874,10 @@
           }
         \__sbc_author_read:n {##1}
         \__sbc_author_name:
+        \clist_set:Nx \l_tmpa_clist
+          { \clist_map_function:NN \l__sbc_instid_clist \__sbc_instnum:n }
+        \clist_if_empty:NF \l_tmpa_clist
+          { \textsuperscript { \clist_use:Nn \l_tmpa_clist { , } } }
         \tl_if_empty:NF \l__sbc_orcid_tl
           {%
             ~%
@@ -885,10 +885,6 @@
               \href{https://orcid.org/\l__sbc_orcid_tl}{[iD:~\l__sbc_orcid_tl]}%
             }%
           }%
-        \clist_set:Nx \l_tmpa_clist
-          { \clist_map_function:NN \l__sbc_instid_clist \__sbc_instnum:n }
-        \clist_if_empty:NF \l_tmpa_clist
-          { \textsuperscript { \clist_use:Nn \l_tmpa_clist { , } } }
       }
   }
 \cs_new:Npn \__sbc_instnum:n #1 { \prop_item:Nn \g__sbc_instnum_prop {#1} , }
@@ -900,8 +896,45 @@
       {
         \int_incr:N \l_tmpa_int
         \int_compare:nNnT \l_tmpa_int > 1 { ,~ }
-        \textsuperscript { \prop_item:Nn \g__sbc_instnum_prop {##1} }
+        \textsuperscript { \prop_item:Nn \g__sbc_instnum_prop {##1} }\,%
         \prop_item:Nn \g__sbc_inst_prop {##1}
+      }
+  }
+
+\tl_new:N \g__sbc_emails_montados_tl
+\cs_new_protected:Npn \__sbc_montar_emails:
+  {
+    \tl_gclear:N \g__sbc_emails_montados_tl
+    \int_zero:N \l_tmpa_int
+    \seq_map_inline:Nn \g__sbc_authors_seq
+      {
+        \__sbc_author_read:n {##1}
+        \tl_if_empty:NF \l__sbc_email_tl
+          {
+            \int_incr:N \l_tmpa_int
+            \int_compare:nNnT \l_tmpa_int > 1
+              { \tl_gput_right:Nn \g__sbc_emails_montados_tl { ,~ } }
+            \tl_gput_right:Nx \g__sbc_emails_montados_tl
+              {
+                \exp_not:N\href{mailto:\l__sbc_email_tl}
+                  { \exp_not:N\nolinkurl{\l__sbc_email_tl} }
+              }
+          }
+      }
+  }
+
+\cs_new_protected:Npn \__sbc_bloco_autores_completo:
+  {
+    {\bfseries\fontsize{11.55}{14}\selectfont \centering\@sbc@autorestradicional \par}
+    \seq_if_empty:NF \g__sbc_instorder_seq
+      {
+        \vspace{\sbc@afterAuthors}
+        {\itshape\fontsize{9.59}{12}\selectfont \centering\@sbc@instituicoesbloco \par}
+      }
+    \tl_if_empty:NF \g__sbc_emails_montados_tl
+      {
+        \vspace{3.5pt}
+        {\ttfamily\fontsize{9}{11}\selectfont \centering \tl_use:N \g__sbc_emails_montados_tl \par}
       }
   }
 
@@ -943,6 +976,8 @@
 \cs_new_eq:NN \@sbc@autorescurtos       \__sbc_autores_curtos:
 \cs_new_eq:NN \@sbc@numerarinst         \__sbc_numerar_instituicoes:
 \cs_new_eq:NN \@sbc@linhapublicacao     \__sbc_linha_publicacao:
+\cs_new_eq:NN \@sbc@montaremails        \__sbc_montar_emails:
+\cs_new_eq:NN \@sbc@autorescompleto     \__sbc_bloco_autores_completo:
 
 \ExplSyntaxOff
 
@@ -1030,13 +1065,11 @@
       \if@sbcart@authorsrunin
         {\bfseries\fontsize{11.55}{14}\selectfont \@sbc@autoreslinear \par}
       \else
-        {\bfseries\fontsize{11.55}{14}\selectfont \@sbc@autorestradicional \par}
-        \vspace{\sbc@afterAuthors}
-        {\itshape\fontsize{9.59}{12}\selectfont \centering\@sbc@instituicoesbloco \par}
+        \@sbc@autorescompleto
       \fi
       \ifx\@sbc@extraaffil\@empty\else
         \vspace{4pt}
-        {\itshape\fontsize{8.5}{11}\selectfont \@sbc@extraaffil \par}
+        {\itshape\fontsize{8.5}{11}\selectfont \centering\@sbc@extraaffil \par}
       \fi
     \fi
     \vspace{\sbc@afterBlock}
@@ -1282,7 +1315,7 @@
 \cs_new_eq:NN \@sbc@montarmetadados \__sbc_metadados:
 \ExplSyntaxOff
 
-\AtBeginDocument{\@sbc@numerarinst\@sbc@montarmetadados}
+\AtBeginDocument{\@sbc@numerarinst\@sbc@montarmetadados\@sbc@montaremails}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% DECLARAÇÕES COMPLEMENTARES

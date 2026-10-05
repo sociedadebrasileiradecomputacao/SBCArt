@@ -105,11 +105,12 @@ Declare the title in the preamble. Non-English articles must supply an English t
 \shortauthor{Example et al. (2026)} % or \autorcurto{...}
 ```
 
-### 4.2 Golden Rule: "In-line Authors" (*Autoria em Linha*)
-Traditional academic articles relied on numerical superscripts next to author names referring to footnotes at the bottom of the page. This approach has been retired in SBCArt because it breaks sequential screen reader navigation and forces visually impaired readers to memorize arbitrary numbers.
+### 4.2 Horizontal Author Layout, Affiliations, and Emails
+In SBCArt, author names are arranged **horizontally** in a clean, unified line, accompanied by their textual ORCID links and affiliation superscripts. Immediately below, the respective institutions (in italic) and email addresses (in monospace font with clickable links) are presented:
 
-In **single-column mode (default)**, all author attributes are presented in a unified in-line stream:
-$$\text{Author Name } [\text{iD: ORCID}] \ [ \text{Institution} \mid \text{email} \mid \text{ORCID: number} ]$$
+$$\text{\textbf{Author Name}}^{\text{marker}} \ [\text{iD: ORCID}]$$
+$$\text{}^{\text{marker}}\text{Institution and Physical Address}$$
+$$\text{\texttt{email@domain.edu}}$$
 
 ### 4.3 Registering Authors in LaTeX
 Register each author individually using `\author{...}` or `\autor{...}`:
@@ -577,9 +578,9 @@ Overleaf imposes hard memory limits and compilation timeouts (typically 1–2 mi
 When using Microsoft Word, open `docx/SBCArt.docx`:
 
 1. **Strict Use of Named Styles**:
-   - `SBCArt_Titulo`: Primary title (24pt bold);
-   - `SBCArt_Subtitulo`: Subtitle (14pt gray);
-   - `SBCAfilLinear`: In-line author paragraph with pipe `|` separators;
+   - `SBCAutores`: Horizontal author names with textual ORCID links;
+   - `SBCInstituicoes`: Affiliations in italic with numbered superscripts;
+   - `SBCEmail`: Monospace list of hyperlinked emails;
    - `SBCLink`: Hyperlink style with `#1051C1` color and underline;
    - `SBCArt_Resumo`: Abstract text (10pt justified);
    - `SBCArt_Secao`: Primary section heading (16pt bold);
@@ -608,7 +609,7 @@ When using Microsoft Word, open `docx/SBCArt.docx`:
 Before submitting your final PDF to JEMS3, verify every item below:
 
 - [ ] **Clean Compilation**: Compiles without errors or undefined reference warnings (`LaTeX Warning: Reference undefined`).
-- [ ] **In-line Authors**: In single-column mode, authors, affiliations, emails, and ORCIDs are arranged in continuous in-line flow.
+- [ ] **Horizontal Authors & Affiliations**: Author names are arranged horizontally, followed by respective institutions and emails.
 - [ ] **Hover-Enabled Figures**: All graphics use `\accessiblefigure` (or `\figuraacessivel`) with descriptive alternative text.
 - [ ] **Subfigures with Individual Alt**: Multi-panel figures include individual alternative text for every panel.
 - [ ] **Multichannel Charts**: Data series do not rely solely on color (they use line styles, geometric markers, or direct labels).

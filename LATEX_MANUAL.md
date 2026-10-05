@@ -57,9 +57,8 @@ The class supports equivalent options in **English** and **Portuguese**:
 | | `portuguese`, `brazilian` | `portugues` | **Yes** | Portuguese labels and hyphenation ("Resumo", "Tabela", etc.). |
 | | `spanish` | `espanhol` | No | Spanish labels and hyphenation ("Resumen", "Tabla", etc.). |
 | **Typography**| `sans` | `semserifa` | **Yes** | Sans-serif family (Nimbus Sans / Arial). Optimal for screen legibility. |
-| | `serif` | `comserifa` | No | Serif family (Nimbus Roman / Times New Roman). |
-| **Authorship**| `authorsRunIn` | `autoresEmLinha` | **Yes** (1 col)| Continuous in-line authors, affiliations, and ORCID badges. |
-| | `authorsTraditional` | `autoresTradicional` | **Yes** (2 cols)| Grouped author names with stacked superscript-indexed affiliations. |
+| **Authorship**| `authorsTraditional` | `autoresTradicional` | **Yes** | Horizontal author names with ORCID links, followed by institutions and emails. |
+| | `authorsRunIn` | `autoresEmLinha` | No | Alternative list format for authors. |
 | **Page Numbers**| `pagenumbers` | `numeropaginas` | No | Enables page numbers in footers for draft reviews. |
 | **Links** | `colorlinks` | `linkscomcor` | **Yes** | Links in institutional blue `#1051C1` with permanent underlining. |
 
@@ -77,8 +76,8 @@ The class supports equivalent options in **English** and **Portuguese**:
 \shortauthor{Example et al. (2026)} % or \autorcurto{...}
 ```
 
-### 4.2 In-line Author Registration
-In single-column mode, register each author individually:
+### 4.2 Horizontal Author Arrangement, Affiliations, and Emails
+Author names are arranged **horizontally** in a clean, unified line, accompanied by textual ORCID links and affiliation superscripts. Immediately below, the respective institutions (in italic) and emails (in monospace font with clickable links) are presented:
 
 ```latex
 \author

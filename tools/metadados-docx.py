@@ -141,6 +141,9 @@ def extrai(caminho_docx):
             insts[num] = nome.strip()
         afiliacoes = [", ".join(insts.get(i, "") for i in a.split(",") if i) for _, a in autores_raw]
         orcids = re.findall(r"([0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X])", (p_autores or [""])[0])
+        emails_txt = (texto_dos_paragrafos(doc, "SBCEmail") or [""])[0]
+        if emails_txt:
+            emails = [em.strip() for em in emails_txt.split(",") if em.strip()]
 
     def por_rotulo(blocos, rotulos_pt, rotulos_en, rotulos_es):
         pt = en = es = ""

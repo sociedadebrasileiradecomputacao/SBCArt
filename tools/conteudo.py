@@ -26,7 +26,7 @@ SHORTTITLE_EN = "How to use the SBC template"
 SHORTAUTHOR = "Exemplo et al. 2026"
 
 AUTORES = [("João da Silva Exemplo", "1,2"), ("Maria dos Santos Modelo", "2"),
-           ("Carlos Eduardo Fictício", "3"), ("Ana Paula Demonstrativa", "4")]
+           ("Carlos Eduardo Fictício", "3"), ("Ana Paula Demonstrativa", "4,2")]
 AUTORES_DETALHADOS = [
     {
         "nome": "João da Silva Exemplo",
@@ -51,16 +51,18 @@ AUTORES_DETALHADOS = [
     },
     {
         "nome": "Ana Paula Demonstrativa",
-        "marca": "4",
-        "inst": "Centro de Pesquisa Demonstrativo",
+        "marca": "4,2",
+        "inst": "Centro de Pesquisa Demonstrativo, Instituto Modelo de Tecnologia",
         "email": "ana@pesquisamodelo.org.br",
         "orcid": "0000-0003-4567-8901",
     },
 ]
-INSTITUICOES = ["Universidade de Exemplo",
-                "Instituto Modelo de Tecnologia",
-                "Faculdade Fictícia de Computação",
-                "Centro de Pesquisa Demonstrativo"]
+INSTITUICOES = [
+    "Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brasil",
+    "Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brasil",
+    "Faculdade Fictícia de Computação, Cidade Exemplo, Brasil",
+    "Centro de Pesquisa Demonstrativo, Cidade Modelo, Brasil",
+]
 
 RESUMO = ("Este artigo é o manual do modelo da SBC para trabalhos publicados "
     "na SBC OpenLib e, ao mesmo tempo, o exemplo dele: cada seção explica uma "
@@ -173,9 +175,6 @@ SECOES = [
     "nos dois casos.",
     "Listas com marca e listas numeradas estão disponíveis, também em até "
     "três níveis, e podem ser usadas quando ajudarem a organizar o texto:",
-    "Caixas de destaque semânticas com filete lateral institucional e fundo suave estão "
-    "disponíveis para enfatizar definições, exemplos, observações e conclusões-chave sem "
-    "interromper a ordem linear de leitura assistiva.",
   ]),
 
   ("6  Figuras e tabelas acessíveis", 1, [

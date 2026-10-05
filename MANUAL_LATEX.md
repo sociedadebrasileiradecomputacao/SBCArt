@@ -59,9 +59,8 @@ O modelo aceita parâmetros equivalentes em **Português** e **Inglês**:
 | | `ingles` | `english` | Não | Rótulos e hifenização em inglês ("Abstract", "Table", etc.). |
 | | `espanhol` | `spanish` | Não | Rótulos e hifenização em espanhol ("Resumen", "Tabla", etc.). |
 | **Tipografia** | `semserifa` | `sans` | **Sim** | Família sem serifa (Nimbus Sans / Arial). Recomendada para telas. |
-| | `comserifa` | `serif` | Não | Família serifada clássica (Nimbus Roman / Times New Roman). |
-| **Autoria** | `autoresEmLinha` | `authorsRunIn` | **Sim** (1 col) | Autores, instituições e ORCIDs em linha contínua acessível. |
-| | `autoresTradicional` | `authorsTraditional` | **Sim** (2 cols)| Nomes agrupados com instituições em bloco e números sobrescritos. |
+| **Autoria** | `autoresTradicional` | `authorsTraditional` | **Sim** | Nomes dos autores dispostos horizontalmente com ORCID, seguidos das instituições e e-mails. |
+| | `autoresEmLinha` | `authorsRunIn` | Não | Modo alternativo de autores em lista direta. |
 | **Paginação** | `numeropaginas` | `pagenumbers` | Não | Exibe número de página no rodapé (para rascunhos de revisão). |
 | **Links** | `linkscomcor` | `colorlinks` | **Sim** | Links em azul `#1051C1` com sublinhado permanente. |
 
@@ -79,8 +78,8 @@ O modelo aceita parâmetros equivalentes em **Português** e **Inglês**:
 \autorcurto{Exemplo et al. (2026)}    % ou \shortauthor{...}
 ```
 
-### 4.2 Cadastro de Autores em Linha (*In-line Authors*)
-No modo de coluna simples, cada autor é cadastrado com seus dados associados diretamente, eliminando notas de rodapé desconexas:
+### 4.2 Disposição Horizontal de Autores, Instituições e E-mails
+Os nomes dos autores são dispostos **horizontalmente** em linha contínua, com links textuais ORCID e marcadores sobrescritos vinculados às suas instituições. Imediatamente abaixo, apresentam-se as respectivas instituições (em itálico) e os e-mails (em fonte monoespaçada com hiperlinks diretos):
 
 ```latex
 \autor
@@ -392,7 +391,7 @@ Inseridos após a bibliografia:
 ## 13. Checklist Pré-Submissão para Autores LaTeX
 
 - [ ] Compilação com **pdfLaTeX** sem erros ou avisos de referências indefinidas.
-- [ ] No modo coluna simples, autores e afiliações cadastrados em linha via `\autor{...}`.
+- [ ] Nomes dos autores dispostos horizontalmente, acompanhados de suas instituições e e-mails respectivos.
 - [ ] Todas as figuras inseridas com `\figuraacessivel` (ou `\accessiblefigure`) com descrição detalhada.
 - [ ] Subfiguras construídas com `minipage` ou `subcaption` com texto alt individual para cada painel.
 - [ ] Gráficos com redundância de canal (linhas tracejadas, marcadores ou rótulos, além de cor).

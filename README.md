@@ -146,13 +146,12 @@ O modelo SBCArt foi projetado em estrita concordância com as legislações naci
 
 ## 5. Recursos de Acessibilidade Implementados no SBCArt
 
-### 5.1 Ordem de Leitura Linear e Autores em Linha (Acessibilidade)
-No modo recomendado de **coluna simples**, o texto flui continuamente em linha reta. Tecnologias assistivas (leitores de tela) e softwares de ampliação (*zoom* de 200% a 400%) percorrem a página sem quebras de coluna que causam desorientação espacial.
+### 5.1 Disposição Horizontal de Autores, Instituições e E-mails
+No SBCArt, os nomes dos autores são dispostos **horizontalmente** em uma linha elegante e contínua, com seus identificadores textuais ORCID e marcadores de afiliação sobrescritos. Imediatamente abaixo, apresentam-se as respectivas instituições (em itálico) e os e-mails (em fonte monoespaçada com hiperlinks diretos):
 
-A declaração de autoria é estruturada de forma estritamente linear e contínua:
-$$\text{Nome do Autor } [\text{iD: ORCID}] \ [ \text{Instituição} \mid \text{email} \mid \text{ORCID: número} ]$$
-
-Isso abole os tradicionais números sobrescritos espalhados que exigiam do leitor de tela saltar para o final do cabeçalho para decifrar a instituição do autor.
+$$\text{\textbf{Nome do Autor}}^{\text{índice}} \ [\text{iD: ORCID}]$$
+$$\text{}^{\text{índice}}\text{Instituição e Endereço}$$
+$$\text{\texttt{email@dominio.edu.br}}$$
 
 ### 5.2 Identificadores ORCID Integrados e Ultraleves
 Cada autor possui seu identificador ORCID registrado no preâmbulo:

@@ -105,11 +105,12 @@ O título deve ser declarado no preâmbulo. Artigos em português devem fornecer
 \autorcurto{Exemplo et al. (2026)}    % ou \shortauthor{...}
 ```
 
-### 4.2 Regra de Ouro: "Autoria em Linha" (*In-line Authors*)
-Tradicionalmente, artigos científicos usavam índices sobrescritos sobre os nomes dos autores apontando para rodapés distantes. Esse modelo foi descontinuado no SBCArt porque quebra a navegação sequencial em leitores de tela e obriga pessoas com deficiência visual a memorizar números.
+### 4.2 Disposição Horizontal de Autores, Instituições e E-mails
+No modelo SBCArt, os nomes dos autores são dispostos **horizontalmente** em linha contínua, com seus identificadores textuais ORCID e marcadores numéricos sobrescritos vinculados às suas instituições. Imediatamente abaixo, apresentam-se as respectivas instituições (em itálico) e a linha de e-mails em fonte monoespaçada com hiperlinks diretos:
 
-No layout de **coluna simples (padrão)**, todos os dados de cada autor são exibidos em uma única linha contínua:
-$$\text{Nome do Autor } [\text{iD: ORCID}] \ [ \text{Instituição} \mid \text{email} \mid \text{ORCID: número} ]$$
+$$\text{\textbf{Nome do Autor}}^{\text{índice}} \ [\text{iD: ORCID}]$$
+$$\text{}^{\text{índice}}\text{Instituição e Endereço}$$
+$$\text{\texttt{email@dominio.edu.br}}$$
 
 ### 4.3 Cadastramento de Autores no LaTeX
 Cadastre cada autor separadamente usando o comando `\autor{...}` ou `\author{...}`:
@@ -582,9 +583,9 @@ O SBCArt foi rigorosamente otimizado para o Overleaf:
 Se você utiliza o Microsoft Word, utilize o modelo `docx/SBCArt.docx`:
 
 1. **Uso Estrito dos Estilos Nomeados**:
-   - `SBCArt_Titulo`: Título principal (24pt negrito);
-   - `SBCArt_Subtitulo`: Subtítulo descritivo (14pt cinza);
-   - `SBCAfilLinear`: Parágrafo de autores e filiações em linha com separador `|`;
+   - `SBCAutores`: Nomes dos autores dispostos horizontalmente com identificador ORCID textual;
+   - `SBCInstituicoes`: Instituições em itálico com identificadores numéricos sobrescritos;
+   - `SBCEmail`: Lista de e-mails em fonte monoespaçada com hiperlinks;
    - `SBCLink`: Hiperlinks com cor `#1051C1` e sublinhado permanente;
    - `SBCArt_Resumo`: Texto do Resumo e Abstract (10pt, justificado);
    - `SBCArt_Secao`: Título de Seção (16pt negrito);
@@ -613,7 +614,7 @@ Se você utiliza o Microsoft Word, utilize o modelo `docx/SBCArt.docx`:
 Antes de enviar o manuscrito final pelo sistema JEMS3, valide cada um dos seguintes itens:
 
 - [ ] **Compilação Sem Erros**: O documento compila perfeitamente sem erros e sem avisos de referências indefinidas (`LaTeX Warning: Reference undefined`).
-- [ ] **Autoria em Linha**: No modo coluna simples, os nomes, filiações, e-mails e identificadores ORCID estão dispostos de forma sequencial na mesma linha.
+- [ ] **Autores e Afiliações Horizontais**: Nomes dos autores dispostos horizontalmente, acompanhados de suas instituições e e-mails respectivos.
 - [ ] **Imagens com Hover**: Todas as imagens usam `\figuraacessivel` (ou `\accessiblefigure`) com descrição textual rica.
 - [ ] **Múltiplas Figuras com Alt Individual**: Subfiguras e painéis comparativos possuem descrições acessíveis individuais para cada painel.
 - [ ] **Redundância Multicanal em Gráficos**: Gráficos não dependem exclusivamente da cor para distinguir curvas ou categorias (possuem traços, marcadores ou rótulos diretos).
