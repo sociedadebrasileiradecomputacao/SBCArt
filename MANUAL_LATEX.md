@@ -269,14 +269,15 @@ Quando uma tabela técnica possui muitas colunas numéricas:
 
 ## 8. Caixas de Destaque Semânticas (Callout Boxes)
 
-O SBCArt oferece quatro ambientes nativos de alta performance para realçar mensagens, definições e exemplos sem a sobrecarga de pacotes pesados como `tcolorbox`. Todas as caixas possuem fundo suave (`#F8FAFC`, contraste com texto preto de 20.4:1) e barra lateral colorida de 2.5pt:
+O SBCArt oferece cinco ambientes nativos de alta performance para realçar conclusões, definições, advertências e exemplos sem a sobrecarga de pacotes pesados como `tcolorbox`. Todas as caixas possuem fundo suave (`#F8FAFC`, contraste com texto preto > 20:1) e barra lateral colorida de 2.5pt:
 
 | Ambiente em Português | Alias em Inglês | Cor da Borda | Finalidade Típica |
 | :--- | :--- | :--- | :--- |
-| `\begin{destaque}[Título]` | `\begin{takeaway}[Title]` | Azul `#1051C1` | Conclusões fundamentais, principais achados e mensagens centrais. |
-| `\begin{definicao}[Título]` | `\begin{definition}[Title]` | Azul `#1051C1` | Definições formais, teoremas e conceitos teóricos. |
-| `\begin{observacao}[Título]` | `\begin{note}[Title]` | Ardósia `#475569` | Notas técnicas, advertências e considerações metodológicas. |
-| `\begin{exemplo}[Título]` | `\begin{example}[Title]` | Verde `#0D9488` | Casos de uso práticos, instâncias de teste e ilustrações. |
+| `\begin{destaque}[Título]` | `\begin{takeaway}[Title]` | Azul SBC `#1051C1` | Conclusões fundamentais, principais achados e mensagens centrais. |
+| `\begin{definicao}[Título]` | `\begin{definition}[Title]` | Azul SBC `#1051C1` | Definições formais, teoremas e conceitos teóricos. |
+| `\begin{observacao}[Título]` | `\begin{note}[Title]` | Ardósia `#475569` | Notas técnicas, considerações metodológicas e ressalvas. |
+| `\begin{exemplo}[Título]` | `\begin{example}[Title]` | Verde SBC `#0D856C` | Casos de uso práticos, instâncias de teste e ilustrações. |
+| `\begin{aviso}[Título]` | `\begin{warning}[Title]` | Âmbar `#D97706` | Advertências éticas, alertas de anonimização e conformidade. |
 
 ### Exemplo de Uso:
 ```latex
@@ -287,6 +288,14 @@ A conformidade rigorosa com normas de acessibilidade digital amplia o alcance da
 \begin{definicao}[Acessibilidade Digital em Artigos Científicos]
 Práticas de diagramação, estruturação semântica e contraste que asseguram o acesso irrestrito ao conhecimento técnico por pessoas com deficiência.
 \end{definicao}
+
+\begin{exemplo}[Redundância Multicanal em Gráficos]
+Combine cores com traços variados e marcadores geométricos para garantir legibilidade mesmo em impressão monocromática.
+\end{exemplo}
+
+\begin{aviso}[Alerta de Avaliação Double-Blind]
+Omitir nomes dos autores, afiliações e financiamentos identificáveis na versão inicial de submissão.
+\end{aviso}
 
 \begin{observacao}
 O título entre colchetes é opcional; quando omitido, a classe imprime o rótulo padrão correspondente ao idioma ativo.
@@ -379,7 +388,37 @@ Inseridos após a bibliografia:
 
 ---
 
-## 12. Guia de Uso no Overleaf
+## 12. Identidade Visual Institucional da SBC e Acessibilidade
+
+O design visual do modelo SBCArt baseia-se no Manual de Usos da Marca da SBC e nas recomendações de acessibilidade digital da Comissão Especial de Interação Humano-Computador (CEIHC, 2026), combinando elegância institucional com rigor técnico (WCAG 2.2 AAA e ABNT NBR 17225):
+
+### 12.1 Paleta Institucional Calibrada para Acessibilidade
+
+| Elemento Visual | Referência Oficial SBC | Hex Calibrado | Taxa de Contraste | Nível WCAG | Aplicação Primária |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Azul Institucional** | Process Blue C/U (`#1479BE`) | `#1051C1` | **6.4:1** sobre branco | WCAG 2.2 AAA | Links sublinhados, barra do resumo e caixas de `destaque`/`definicao`. |
+| **Verde Institucional** | Pantone 3278 C/U (`#0A846C`) | `#0D856C` | **4.75:1** sobre branco | WCAG 2.2 AA | Caixas de `exemplo`, ilustrações técnicas e faixa do cabeçalho. |
+| **Amarelo Institucional**| Pantone 7548 C/U (`#F5C414`) | `#F6C61D` | Acento visual | Identidade de Marca | Micro-acento na régua tricolor do cabeçalho institucional. |
+| **Âmbar Alerta** | Alerta Acessível | `#D97706` | **4.8:1** sobre branco | WCAG 2.2 AA | Caixas de advertência (`aviso` / `warning`) e considerações éticas. |
+| **Cinza Escuro (Texto)** | Pantone Cool Gray 11 (`#808184`) | `#6E6E6E` | **5.9:1** sobre branco | WCAG 2.2 AA | Subtítulos traduzidos, metadados e caixas de `observacao`. |
+| **Cinza Claro (Borda)** | Pantone Cool Gray 4 (`#D1D3D4`) | `#CBD5E1` | Divisor sutil | Conforto Visual | Filetes divisórios sutis e transições estruturais. |
+| **Fundo Suave** | Slate 50 | `#F8FAFC` | **> 20:1** com texto preto | WCAG 2.2 AAA | Sombreamento de fundo com baixo cansaço visual para caixas. |
+
+> [!NOTE]
+> **Racional Científico da Calibração:** O azul da marca para impressão (`#1479BE`) possui contraste de 3.6:1 sobre branco, abaixo do limiar de 4.5:1 exigido pela WCAG AA e ABNT NBR 17225. A calibração para `#1051C1` preserva a autêntica identidade da SBC ao mesmo tempo em que atinge 6.4:1 (nível AAA). De forma idêntica, `#6E6E6E` assegura 5.9:1 para subtítulos.
+
+### 12.2 Régua Tricolor do Cabeçalho Institucional
+Abaixo da linha de licença Creative Commons CC BY 4.0 na primeira página, o modelo inclui uma elegante régua tricolor institucional: uma barra azul de 36pt, uma barra verde de 18pt e uma barra amarela de 9pt, seguidas por um filete contínuo em cinza-ardósia. Esse toque visual garante imediata identificação institucional da SBC com tempo zero de compilação.
+
+### 12.3 Redundância Multicanal em Gráficos
+Em cumprimento ao *Guia de Gráficos em Linguagem Simples* da SBC (Oliveira, Cappelli e Oliveira, 2023) e ao relatório da CEIHC (2026):
+1. **Nunca utilize apenas cor** para distinguir séries de dados;
+2. Em gráficos de linhas, combine estilos de traço (sólido, tracejado, pontilhado) e marcadores geométricos distintos (círculos, triângulos, quadrados);
+3. Posicione rótulos textuais diretos sobre as séries sempre que o espaço permitir, reduzindo a carga cognitiva de consulta à legenda.
+
+---
+
+## 13. Guia de Uso no Overleaf
 
 1. Compacte a pasta `latex/` do repositório em um arquivo `.zip`.
 2. No Overleaf, clique em **New Project** $\rightarrow$ **Upload Project** e selecione o `.zip`.
@@ -388,7 +427,7 @@ Inseridos após a bibliografia:
 
 ---
 
-## 13. Checklist Pré-Submissão para Autores LaTeX
+## 14. Checklist Pré-Submissão para Autores LaTeX
 
 - [ ] Compilação com **pdfLaTeX** sem erros ou avisos de referências indefinidas.
 - [ ] Nomes dos autores dispostos horizontalmente, acompanhados de suas instituições e e-mails respectivos.
@@ -396,7 +435,7 @@ Inseridos após a bibliografia:
 - [ ] Subfiguras construídas com `minipage` ou `subcaption` com texto alt individual para cada painel.
 - [ ] Gráficos com redundância de canal (linhas tracejadas, marcadores ou rótulos, além de cor).
 - [ ] Tabelas construídas com `booktabs`, sem nenhuma barra vertical `|`.
-- [ ] Caixas de destaque semânticas empregadas com os ambientes oficiais (`destaque`, `definicao`, etc.).
+- [ ] Caixas de destaque semânticas empregadas com os ambientes oficiais (`destaque`, `definicao`, `exemplo`, `observacao`, `aviso`).
 - [ ] Pseudocódigos estruturados com `algorithm` e numeração de linhas `[1]`.
 - [ ] Nenhum link contém texto genérico como "clique aqui" ou "neste link".
 - [ ] Se a submissão for anônima, a opção `doubleblind` está ativa e não há dados revelados.

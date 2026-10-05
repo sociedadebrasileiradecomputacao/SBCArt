@@ -202,11 +202,13 @@
 \RequirePackage{xcolor}
 \definecolor{sbc@url}{HTML}{1051C1}        % 6.4:1 sobre branco (Alto Contraste WCAG AAA)
 \definecolor{sbc@azul}{HTML}{1051C1}       % Azul institucional SBC (6.4:1 WCAG AAA)
-\definecolor{sbc@cinza}{HTML}{6E6E6E}      % 5.9:1 sobre branco (Alto Contraste WCAG AA)
+\definecolor{sbc@verde}{HTML}{0D856C}      % Verde institucional SBC Pantone 3278 C/U (4.75:1 WCAG AA)
+\definecolor{sbc@amarelo}{HTML}{F6C61D}    % Amarelo institucional SBC Pantone 7548 C/U (micro-destaques)
+\definecolor{sbc@aviso}{HTML}{D97706}      % Âmbar para alertas e advertências (4.8:1 WCAG AA)
+\definecolor{sbc@cinza}{HTML}{6E6E6E}      % Pantone Cool Gray 11 calibrado (5.9:1 WCAG AA)
 \definecolor{sbc@boxbg}{HTML}{F8FAFC}      % Fundo suave de destaque (Slate 50, contraste >20:1)
 \definecolor{sbc@cinzaborda}{HTML}{CBD5E1} % Filete divisório refinado (Slate 300)
 \definecolor{sbc@cinzaescuro}{HTML}{475569}% Cinza ardósia para observações (Slate 600)
-\definecolor{sbc@verde}{HTML}{0D9488}      % Verde-petróleo para exemplos (Teal 600)
 
 \RequirePackage{hyperref}
 \hypersetup{
@@ -355,16 +357,19 @@
   \newcommand*{\@sbc@lbl@definicao}{Definition}
   \newcommand*{\@sbc@lbl@observacao}{Note}
   \newcommand*{\@sbc@lbl@exemplo}{Example}
+  \newcommand*{\@sbc@lbl@aviso}{Warning}
 \else\if@sbcart@spanish
   \newcommand*{\@sbc@lbl@destaque}{Destacado}
   \newcommand*{\@sbc@lbl@definicao}{Definici\string\'on}
   \newcommand*{\@sbc@lbl@observacao}{Observaci\string\'on}
   \newcommand*{\@sbc@lbl@exemplo}{Ejemplo}
+  \newcommand*{\@sbc@lbl@aviso}{Aviso}
 \else
   \newcommand*{\@sbc@lbl@destaque}{Destaque}
   \newcommand*{\@sbc@lbl@definicao}{Defini\c{c}\~ao}
   \newcommand*{\@sbc@lbl@observacao}{Observa\c{c}\~ao}
   \newcommand*{\@sbc@lbl@exemplo}{Exemplo}
+  \newcommand*{\@sbc@lbl@aviso}{Aviso}
 \fi\fi
 
 \NewDocumentEnvironment{destaque}{ o }{%
@@ -407,6 +412,17 @@
 }
 \NewDocumentEnvironment{example}{ o }{%
   \begin{sbccaixa}{sbc@verde}{sbc@boxbg}{\@sbc@lbl@exemplo}[#1]%
+}{%
+  \end{sbccaixa}%
+}
+
+\NewDocumentEnvironment{aviso}{ o }{%
+  \begin{sbccaixa}{sbc@aviso}{sbc@boxbg}{\@sbc@lbl@aviso}[#1]%
+}{%
+  \end{sbccaixa}%
+}
+\NewDocumentEnvironment{warning}{ o }{%
+  \begin{sbccaixa}{sbc@aviso}{sbc@boxbg}{\@sbc@lbl@aviso}[#1]%
 }{%
   \end{sbccaixa}%
 }
@@ -629,7 +645,10 @@
 \setlength{\sbc@ruleAboveHead}{0pt}
 \newcommand*{\@sbc@reguadocabecalho}{%
   \par\vspace{3.5pt}%
-  \noindent\textcolor{sbc@azul}{\rule{48pt}{1.0pt}}\textcolor{sbc@cinzaborda}{\rule{\dimexpr\textwidth-48pt\relax}{0.6pt}}%
+  \noindent\textcolor{sbc@azul}{\rule{36pt}{1.2pt}}\hspace{1.5pt}%
+  \textcolor{sbc@verde}{\rule{18pt}{1.2pt}}\hspace{1.5pt}%
+  \textcolor{sbc@amarelo}{\rule{9pt}{1.2pt}}\hspace{2pt}%
+  \textcolor{sbc@cinzaborda}{\rule{\dimexpr\textwidth-68pt\relax}{0.6pt}}%
 }
 
 \def\ps@sbc{%

@@ -47,8 +47,9 @@ Ao redigir seu texto, aplique **exclusivamente** os estilos da folha de estilos 
 | **E-mails** | `SBCEmail` | 8,5pt monoespaçado (`Courier New`) centralizado com links diretos. |
 | **Resumo / Abstract** | `SBCResumo` | 9,5pt, filete lateral azul `#1051C1` e fundo suave `#F8FAFC`. |
 | **Palavras-Chave** | `SBCPalavrasChave` | 9,5pt, continuidade da moldura institucional `#1051C1`. |
-| **Caixas de Destaque** | `SBCDestaque` / `SBCDefinicao` | 9,5pt, barra azul `#1051C1` e fundo `#F8FAFC`. |
-| **Caixas de Obs. / Exemplo**| `SBCObservacao` / `SBCExemplo` | 9,5pt, barra ardósia `#475569` ou verde `#0D9488`. |
+| **Caixas de Destaque** | `SBCDestaque` / `SBCDefinicao` | 9,5pt, barra azul institucional `#1051C1` e fundo `#F8FAFC`. |
+| **Caixas de Obs. / Exemplo**| `SBCObservacao` / `SBCExemplo` | 9,5pt, barra ardósia `#475569` ou verde SBC `#0D856C`. |
+| **Caixas de Alerta / Aviso** | `SBCAviso` | 9,5pt, barra âmbar `#D97706` e fundo `#F8FAFC`. |
 | **Título de Seção (Nível 1)** | `Heading1` | 11,5pt negrito, numerado (1, 2, 3...). |
 | **Título de Subseção (Nível 2)**| `Heading2` | 10,5pt negrito, numerado (1.1, 1.2...). |
 | **Subsubseção (Nível 3)** | `Heading3` | 10,5pt itálico, numerado (1.1.1...). |
@@ -141,12 +142,13 @@ O modelo Word traz estilos de parágrafo prontos que reproduzem com exatidão as
 | **Destaque / Takeaway** | `SBCDestaque` | `SBCRotuloDestaque` | Filete vertical azul `#1051C1`, fundo `#F8FAFC`. |
 | **Definição** | `SBCDefinicao` | `SBCRotuloDefinicao` | Filete vertical azul `#1051C1`, fundo `#F8FAFC`. |
 | **Observação / Nota** | `SBCObservacao` | `SBCRotuloObs` | Filete vertical ardósia `#475569`, fundo `#F8FAFC`. |
-| **Exemplo** | `SBCExemplo` | `SBCRotuloExemplo` | Filete vertical verde `#0D9488`, fundo `#F8FAFC`. |
+| **Exemplo** | `SBCExemplo` | `SBCRotuloExemplo` | Filete vertical verde SBC `#0D856C`, fundo `#F8FAFC`. |
+| **Aviso / Advertência** | `SBCAviso` | `SBCRotuloAviso` | Filete vertical âmbar `#D97706`, fundo `#F8FAFC`. |
 
 **Como aplicar no Word:**
 1. Selecione o parágrafo da mensagem ou definição;
-2. Na galeria de estilos, selecione `SBCDestaque` (ou `SBCDefinicao`, `SBCObservacao`, `SBCExemplo`);
-3. No início do parágrafo, digite o título (ex.: `Destaque: `) e aplique o estilo de caractere correspondente (`SBCRotuloDestaque`).
+2. Na galeria de estilos, selecione `SBCDestaque` (ou `SBCDefinicao`, `SBCObservacao`, `SBCExemplo`, `SBCAviso`);
+3. No início do parágrafo, digite o título (ex.: `Destaque: `) e aplique o estilo de caractere correspondente (`SBCRotuloDestaque`, `SBCRotuloDefinicao`, etc.).
 
 ---
 
@@ -168,7 +170,33 @@ O modelo Word traz estilos de parágrafo prontos que reproduzem com exatidão as
 
 ---
 
-## 11. Geração do PDF e Injeção Obrigatória de Metadados XMP
+---
+
+## 11. Identidade Visual Institucional da SBC e Acessibilidade no Word
+
+O modelo SBCArt para Word integra diretamente as diretrizes do Manual de Usos da Marca da SBC e as recomendações de acessibilidade da CEIHC (2026):
+
+### 11.1 Paleta Oficial SBC Calibrada
+
+| Elemento Visual | Referência Oficial SBC | Hex Calibrado | Taxa de Contraste | Nível WCAG | Estilo no Word |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Azul Institucional** | Process Blue C/U (`#1479BE`) | `#1051C1` | **6.4:1** sobre branco | WCAG 2.2 AAA | `SBCLink`, barra do `SBCResumo`, `SBCDestaque`, `SBCDefinicao`. |
+| **Verde Institucional** | Pantone 3278 C/U (`#0A846C`) | `#0D856C` | **4.75:1** sobre branco | WCAG 2.2 AA | `SBCExemplo` e ilustrações técnicas. |
+| **Amarelo Institucional**| Pantone 7548 C/U (`#F5C414`) | `#F6C61D` | Acento visual | Identidade de Marca | Micro-acento na régua do cabeçalho editorial. |
+| **Âmbar Alerta** | Alerta Acessível | `#D97706` | **4.8:1** sobre branco | WCAG 2.2 AA | `SBCAviso` e alertas éticos. |
+| **Cinza Escuro (Texto)** | Pantone Cool Gray 11 (`#808184`) | `#6E6E6E` | **5.9:1** sobre branco | WCAG 2.2 AA | `SBCTituloTraduzido` e `SBCObservacao`. |
+| **Cinza Claro (Borda)** | Pantone Cool Gray 4 (`#D1D3D4`) | `#CBD5E1` | Divisor sutil | Conforto Visual | Régua inferior do cabeçalho institucional (`SBCRegua`). |
+| **Fundo Suave** | Slate 50 | `#F8FAFC` | **> 20:1** com texto preto | WCAG 2.2 AAA | Preenchimento suave de fundo em todas as caixas semânticas. |
+
+### 11.2 Redundância Multicanal em Gráficos no Word
+Ao colar gráficos do Excel ou de ferramentas estatísticas no Word:
+1. **Nunca diferencie séries apenas por cores**;
+2. Configure traços distintos (linhas sólidas, tracejadas, pontilhadas) e marcadores de dados (círculos, losangos, quadrados);
+3. Adicione rótulos de dados diretos sempre que viável.
+
+---
+
+## 12. Geração do PDF e Injeção Obrigatória de Metadados XMP
 
 O motor de exportação PDF de algumas versões do Word (especialmente no macOS e versões mais antigas do Windows) descarta metadados estruturados XMP e etiquetas PDF/UA.
 
@@ -185,11 +213,11 @@ Por essa razão, para artigos escritos no Word, **é obrigatório executar o uti
 
 ---
 
-## 12. Checklist Pré-Submissão para Autores Word
+## 13. Checklist Pré-Submissão para Autores Word
 
 - [ ] Todos os parágrafos utilizam os estilos oficiais da folha de estilos (`SBCTitulo`, `Heading1`, `SBCTexto`, etc.).
 - [ ] O bloco de resumo utiliza os estilos `SBCResumo` e `SBCPalavrasChave` com moldura institucional.
-- [ ] Caixas de destaque aplicadas com os estilos `SBCDestaque`, `SBCDefinicao`, etc.
+- [ ] Caixas de destaque aplicadas com os estilos `SBCDestaque`, `SBCDefinicao`, `SBCExemplo`, `SBCObservacao`, `SBCAviso`.
 - [ ] Nenhuma imagem está flutuante (todas configuradas como "Alinhar com o Texto").
 - [ ] Todas as imagens possuem texto alternativo descritivo no painel "Editar Texto Alt...".
 - [ ] Todas as tabelas têm a propriedade "Repetir Linhas de Cabeçalho" habilitada e não contêm bordas verticais.

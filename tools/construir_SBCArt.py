@@ -177,9 +177,12 @@ ESTILOS_XML = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
               alinhamento="left", entrelinhas=15, depois=14, sem_hifen=True)}
   {estilo_par("SBCAutores", "SBC Autores", proximo="SBCInstituicoes",
               fonte=SANS, tam=SS(11.5), negrito=True,
-              alinhamento="left", entrelinhas=14, depois=6, sem_hifen=True)}
-  {estilo_par("SBCInstituicoes", "SBC Instituições", proximo="SBCResumo",
+              alinhamento="center", entrelinhas=14, depois=6, sem_hifen=True)}
+  {estilo_par("SBCInstituicoes", "SBC Instituições", proximo="SBCEmail",
               fonte=SANS, tam=SS(9.5), italico=True,
+              alinhamento="center", entrelinhas=10, depois=4, sem_hifen=True)}
+  {estilo_par("SBCEmail", "SBC E-mails", proximo="SBCResumo",
+              fonte="Courier New", tam=HP(8.5),
               alinhamento="center", entrelinhas=10, depois=12, sem_hifen=True)}
 
   <!-- O bloco de resumo moderno com filete lateral institucional e fundo suave -->
@@ -210,12 +213,17 @@ ESTILOS_XML = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
               recuo_lateral=8)}
   {estilo_par("SBCExemplo", "SBC Exemplo", proximo="SBCTexto",
               tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
-              borda_esquerda=True, cor_borda_esq="0D9488", fundo="F8FAFC",
+              borda_esquerda=True, cor_borda_esq="0D856C", fundo="F8FAFC",
+              recuo_lateral=8)}
+  {estilo_par("SBCAviso", "SBC Aviso", proximo="SBCTexto",
+              tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
+              borda_esquerda=True, cor_borda_esq="D97706", fundo="F8FAFC",
               recuo_lateral=8)}
   {estilo_char("SBCRotuloDestaque", "SBC Rótulo de Destaque", negrito=True, cor="1051C1")}
   {estilo_char("SBCRotuloDefinicao", "SBC Rótulo de Definição", negrito=True, cor="1051C1")}
   {estilo_char("SBCRotuloObs", "SBC Rótulo de Observação", negrito=True, cor="475569")}
-  {estilo_char("SBCRotuloExemplo", "SBC Rótulo de Exemplo", negrito=True, cor="0D9488")}
+  {estilo_char("SBCRotuloExemplo", "SBC Rótulo de Exemplo", negrito=True, cor="0D856C")}
+  {estilo_char("SBCRotuloAviso", "SBC Rótulo de Aviso", negrito=True, cor="D97706")}
 
   <!-- Corpo. Dois estilos porque o primeiro parágrafo depois de um título
        não leva recuo, que é a convenção tipográfica em português. -->
@@ -462,32 +470,34 @@ def bloco_de_titulo(colunas=1, blind=False):
     if blind:
         p.append(par("SBCAutores", [run("[Autores omitidos para avaliação double-blind]")]))
     else:
-        if colunas == 1:
-            # Formato linear acessível: nomes, instituições, e-mails e ORCIDs em linha
-            for a in AUTORES_DETALHADOS:
-                nome, inst, email, orcid = a["nome"], a["inst"], a["email"], a["orcid"]
-                p.append(par("SBCAutores", [
-                    run(nome),
-                    run(" "),
-                    run(f"[iD: {orcid}]", "SBCLink"),
-                    run(f" [{inst} | {email} | ORCID: {orcid}]", "SBCAfilLinear")
-                ]))
-        else:
-            runs = []
-            for i, a in enumerate(AUTORES_DETALHADOS):
-                if i: runs.append(run(L("econectivo") if i == len(AUTORES_DETALHADOS) - 1 else ", "))
-                runs += [
-                    run(a["nome"]),
-                    run(f" [iD: {a['orcid']}]", "SBCLink"),
-                    run(a["marca"], "SBCExpoente")
-                ]
-            p.append(par("SBCAutores", runs))
+        # Autores horizontal com expoentes e ORCID textual
+        runs = []
+        for i, a in enumerate(AUTORES_DETALHADOS):
+            if i:
+                runs.append(run(L("econectivo") if i == len(AUTORES_DETALHADOS) - 1 else ", "))
+            runs += [
+                run(a["nome"]),
+                run(a["marca"], "SBCExpoente"),
+                run(" "),
+                run(f"[iD: {a['orcid']}]", "SBCLink"),
+            ]
+        p.append(par("SBCAutores", runs))
 
-            runs = []
-            for i, nome in enumerate(INSTITUICOES):
-                if i: runs.append(run(", "))
-                runs += [run(str(i + 1), "SBCExpoente"), run(nome)]
-            p.append(par("SBCInstituicoes", runs))
+        # Instituições seguidas
+        runs = []
+        for i, nome in enumerate(INSTITUICOES):
+            if i:
+                runs.append(run(", "))
+            runs += [run(str(i + 1), "SBCExpoente"), run(f" {nome}")]
+        p.append(par("SBCInstituicoes", runs))
+
+        # E-mails seguidos
+        runs = []
+        for i, a in enumerate(AUTORES_DETALHADOS):
+            if i:
+                runs.append(run(", "))
+            runs += [run(a["email"], "SBCLink")]
+        p.append(par("SBCEmail", runs))
 
     # Em inglês o abstract vem antes do resumo; em espanhol vem Resumen
     if LANG == "en":
@@ -540,6 +550,16 @@ def corpo(colunas=1, blind=False):
             p.append(par("SBCDestaque", [
                 run(callout_title, "SBCRotuloDestaque"),
                 run(callout_text)
+            ]))
+            aviso_title = ("Warning: Evaluation Notice. " if LANG == "en"
+                           else "Aviso: Evaluación Anónima. " if LANG == "es"
+                           else "Aviso: Avaliação e Ética. ")
+            aviso_text = ("When preparing papers under the doubleblind option, authors must omit their names, direct affiliations, acknowledgments to identified grants, and self-identifying first-person citations." if LANG == "en"
+                          else "En envíos bajo la modalidad doubleblind, omita los nombres de los autores, instituciones, agradecimientos específicos y citas en primera persona para preservar el anonimato." if LANG == "es"
+                          else "Em submissões na modalidade doubleblind, certifique-se de omitir nomes de autores, agradecimentos a agências de fomento nominais e referências diretas em primeira pessoa, preservando o sigilo da revisão pelos pares.")
+            p.append(par("SBCAviso", [
+                run(aviso_title, "SBCRotuloAviso"),
+                run(aviso_text)
             ]))
             texto("Algoritmos e pseudocódigo utilizam numeração de linhas explícita e palavras-chave estruturadas para navegação assistiva e leitura sequencial por leitores de tela:")
             for l_alg in ALGORITMO_BFS:

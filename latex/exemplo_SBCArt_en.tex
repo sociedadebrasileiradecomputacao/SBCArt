@@ -134,6 +134,21 @@ Formulas compiled via \LaTeX\ incorporate accessibility annotations using the \t
   E = m c^2 + \int_{0}^{\infty} \psi(x) \, dx
 \end{equation}
 
+\subsection{Semantic Callout Boxes}
+To emphasize core findings, definitions, examples, and warnings without breaking the assistive linear reading flow, SBCArt provides lightweight native callout environments featuring institutional sidebars and soft background shading:
+
+\begin{takeaway}[Key Takeaway: Editorial Design and Accessibility]
+The SBCArt template combines modern editorial design with strict WCAG 2.2 AAA and PDF/UA-1 compliance. Semantic callout boxes and the institutional abstract frame enhance the reading experience without affecting compilation speed.
+\end{takeaway}
+
+\begin{example}[Multichannel Redundancy in Data Visualizations]
+In line charts, combine distinct stroke styles (solid, dashed, dotted) and geometric markers (circles, triangles, squares) with color, ensuring clarity in grayscale print or for readers with color vision deficiencies.
+\end{example}
+
+\begin{warning}[Double-Blind Evaluation Notice]
+When preparing papers under the \texttt{doubleblind} option, authors must omit their names, direct affiliations, acknowledgments to identified grants, and self-identifying first-person citations.
+\end{warning}
+
 \section{Accessible Graphics with Hover Tooltips and Tables}
 
 All figures must include concise and descriptive alternative text via \verb|\figuraacessivel|:

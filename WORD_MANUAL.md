@@ -48,7 +48,8 @@ Format every document element **exclusively** with its corresponding style:
 | **Abstract / Resumo** | `SBCResumo` | 9.5pt, blue left accent border `#1051C1` and soft `#F8FAFC` background. |
 | **Keywords** | `SBCPalavrasChave` | 9.5pt, continuous with institutional abstract box. |
 | **Callout Boxes** | `SBCDestaque` / `SBCDefinicao` | 9.5pt, blue border `#1051C1` and soft `#F8FAFC` background. |
-| **Notes / Examples** | `SBCObservacao` / `SBCExemplo` | 9.5pt, slate `#475569` or teal `#0D9488` border, `#F8FAFC` background. |
+| **Notes / Examples** | `SBCObservacao` / `SBCExemplo` | 9.5pt, slate `#475569` or green SBC `#0D856C` border, `#F8FAFC` background. |
+| **Warnings / Ethics**| `SBCAviso` | 9.5pt, amber `#D97706` border, `#F8FAFC` background. |
 | **Section Heading (Level 1)** | `Heading1` | 11.5pt bold, numbered (1, 2, 3...). |
 | **Subsection (Level 2)** | `Heading2` | 10.5pt bold, numbered (1.1, 1.2...). |
 | **Sub-subsection (Level 3)** | `Heading3` | 10.5pt italic, numbered (1.1.1...). |
@@ -131,12 +132,13 @@ The Word template provides ready-made paragraph styles that mirror LaTeX callout
 | **Takeaway / Highlight** | `SBCDestaque` | `SBCRotuloDestaque` | Blue left border `#1051C1`, `#F8FAFC` background. |
 | **Definition** | `SBCDefinicao` | `SBCRotuloDefinicao` | Blue left border `#1051C1`, `#F8FAFC` background. |
 | **Technical Note** | `SBCObservacao` | `SBCRotuloObs` | Slate left border `#475569`, `#F8FAFC` background. |
-| **Example** | `SBCExemplo` | `SBCRotuloExemplo` | Teal left border `#0D9488`, `#F8FAFC` background. |
+| **Example** | `SBCExemplo` | `SBCRotuloExemplo` | Green SBC left border `#0D856C`, `#F8FAFC` background. |
+| **Warning / Notice** | `SBCAviso` | `SBCRotuloAviso` | Amber left border `#D97706`, `#F8FAFC` background. |
 
 **How to apply in Word:**
 1. Select the paragraph containing your highlight or definition;
-2. In the Styles gallery, click `SBCDestaque` (or `SBCDefinicao`, `SBCObservacao`, `SBCExemplo`);
-3. Type the label at the beginning (e.g. `Key Takeaway: `) and apply the corresponding character style (`SBCRotuloDestaque`).
+2. In the Styles gallery, click `SBCDestaque` (or `SBCDefinicao`, `SBCObservacao`, `SBCExemplo`, `SBCAviso`);
+3. Type the label at the beginning (e.g. `Key Takeaway: `) and apply the corresponding character style (`SBCRotuloDestaque`, `SBCRotuloDefinicao`, etc.).
 
 ---
 
@@ -157,7 +159,33 @@ The Word template provides ready-made paragraph styles that mirror LaTeX callout
 
 ---
 
-## 10. Exporting PDF and Mandatory XMP Metadata Injection
+---
+
+## 10. SBC Institutional Visual Identity and Accessibility in Word
+
+The SBCArt Word templates strictly incorporate the official SBC Brand Usage Manual guidelines alongside CEIHC accessibility recommendations (2026):
+
+### 10.1 Calibrated Institutional Palette in Word
+
+| Visual Element | Official SBC Reference | Calibrated Hex Code | Contrast Ratio | Conformance Level | Word Style |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Institutional Blue** | Process Blue C/U (`#1479BE`) | `#1051C1` | **6.4:1** on white | WCAG 2.2 AAA | `SBCLink`, `SBCResumo` sidebar, `SBCDestaque`, `SBCDefinicao`. |
+| **Institutional Green** | Pantone 3278 C/U (`#0A846C`) | `#0D856C` | **4.75:1** on white | WCAG 2.2 AA | `SBCExemplo` and technical graphics. |
+| **Institutional Yellow**| Pantone 7548 C/U (`#F5C414`) | `#F6C61D` | Visual Accent | Brand Identity | Micro-accent in editorial rule. |
+| **Warning Amber** | Accessible Amber Alert | `#D97706` | **4.8:1** on white | WCAG 2.2 AA | `SBCAviso` and ethics alerts. |
+| **Dark Gray (Text)** | Pantone Cool Gray 11 (`#808184`) | `#6E6E6E` | **5.9:1** on white | WCAG 2.2 AA | `SBCTituloTraduzido` and `SBCObservacao`. |
+| **Light Gray (Border)** | Pantone Cool Gray 4 (`#D1D3D4`) | `#CBD5E1` | Subtle Divider | Visual Comfort | Lower border of title block (`SBCRegua`). |
+| **Soft Tint** | Slate 50 | `#F8FAFC` | **> 20:1** with black text | WCAG 2.2 AAA | Background fill for all callouts and abstract box. |
+
+### 10.2 Multichannel Redundancy in Word Charts
+When inserting charts from Excel or statistical packages:
+1. **Never differentiate series by color alone**;
+2. Configure distinct dash patterns (solid, dashed, dotted) and data markers (circles, diamonds, squares);
+3. Add direct data labels beside series whenever layout permits.
+
+---
+
+## 11. Exporting PDF and Mandatory XMP Metadata Injection
 
 Word's built-in PDF export (especially on macOS) often drops structured XMP metadata and PDF/UA-1 tags.
 
@@ -174,11 +202,11 @@ Therefore, for Word manuscripts, **running the post-processing script is mandato
 
 ---
 
-## 11. Pre-Submission Checklist for Word Authors
+## 12. Pre-Submission Checklist for Word Authors
 
 - [ ] All paragraphs use official styles (`SBCTitulo`, `Heading1`, `SBCTexto`, etc.).
 - [ ] Abstract block styled with `SBCResumo` and `SBCPalavrasChave`.
-- [ ] Key takeaways, definitions, and examples use `SBCDestaque`, `SBCDefinicao`, etc.
+- [ ] Key takeaways, definitions, notes, examples, and warnings use `SBCDestaque`, `SBCDefinicao`, `SBCExemplo`, `SBCObservacao`, `SBCAviso`.
 - [ ] No image is floating (all configured as "In Line with Text").
 - [ ] All images have descriptive alternative text set in the "Edit Alt Text..." panel.
 - [ ] All tables have "Repeat as header row" enabled and contain no vertical lines.

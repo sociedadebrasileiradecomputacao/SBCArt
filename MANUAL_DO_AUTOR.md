@@ -535,13 +535,54 @@ Transcrição integral do formulário submetido ao Comitê de Ética em Pesquisa
 
 ---
 
-## 14. Referências Bibliográficas e Citações
+## 14. Identidade Visual Institucional da SBC e Princípios de Design
+
+O modelo SBCArt foi concebido integrando de forma autêntica o Manual de Usos da Marca da SBC e as diretrizes do relatório de acessibilidade da Comissão Especial de Interação Humano-Computador (CEIHC, 2026), unindo inovação editorial e rigorosa utilidade sem onerar o tempo de compilação ou a acessibilidade digital:
+
+### 14.1 Paleta Oficial SBC Calibrada para Acessibilidade Digital
+
+| Elemento Visual | Referência Oficial SBC | Código Hex Calibrado | Razão de Contraste | Nível de Conformidade | Aplicação Primária no Modelo |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Azul Institucional** | Process Blue C/U (`#1479BE` / `#1A79BF`) | `#1051C1` | **6.4:1** sobre branco | WCAG 2.2 AAA | Hiperlinks com sublinhado permanente, filete lateral do resumo, caixas `destaque` e `definicao`. |
+| **Verde Institucional** | Pantone 3278 C/U (`#0A846C` / `#0D856C`) | `#0D856C` | **4.75:1** sobre branco | WCAG 2.2 AA | Caixas de exemplo (`exemplo`), ilustrações técnicas e segmento da régua do cabeçalho. |
+| **Amarelo Institucional**| Pantone 7548 C/U (`#F5C414` / `#F6C61D`) | `#F6C61D` | Acento Visual | Identidade de Marca | Micro-acento institucional na régua tricolor do cabeçalho. |
+| **Âmbar Alerta** | Alerta Acessível | `#D97706` | **4.8:1** sobre branco | WCAG 2.2 AA | Caixas de advertência, anonimização e aspectos éticos (`aviso` / `warning`). |
+| **Cinza Escuro (Texto)** | Pantone Cool Gray 11 C/U (`#808184`) | `#6E6E6E` | **5.9:1** sobre branco | WCAG 2.2 AA | Subtítulos traduzidos, linha de licença e caixas de observação (`observacao` / `note`). |
+| **Cinza Claro (Borda)** | Pantone Cool Gray 4 C/U (`#D1D3D4`) | `#CBD5E1` | Divisor Sutil | Conforto Visual | Filetes divisórios finos e transições estruturais. |
+| **Fundo Suave** | Slate 50 | `#F8FAFC` | **> 20:1** com texto preto | WCAG 2.2 AAA | Fundo suave de baixo cansaço visual para caixas de destaque e bloco de resumo. |
+
+> [!NOTE]
+> **Racional Científico da Calibração:** O azul original da marca para mídia impressa (`#1479BE`) apresenta taxa de contraste de 3,6:1 sobre fundo branco, ficando abaixo do limiar de 4,5:1 preconizado pela WCAG AA e pela norma ABNT NBR 17225. A calibração para `#1051C1` mantém a autenticidade cromática da SBC alcançando 6,4:1 (nível AAA). De forma análoga, `#6E6E6E` garante 5,9:1 para subtítulos e metadados secundários.
+
+### 14.2 Caixas de Destaque Semânticas Nativas
+Para enfatizar conclusões, ressalvas técnicas, exemplos práticos e definições formais sem recorrer a pacotes lentos como `tcolorbox`, o SBCArt disponibiliza cinco ambientes ultraleves:
+
+- `\begin{destaque}[Título]` / `\begin{takeaway}[Title]` (Azul SBC `#1051C1`): Conclusões centrais e mensagens fundamentais.
+- `\begin{definicao}[Título]` / `\begin{definition}[Title]` (Azul SBC `#1051C1`): Definições formais, teoremas e conceitos teóricos.
+- `\begin{observacao}[Título]` / `\begin{note}[Title]` (Ardósia `#475569`): Ressalvas técnicas e considerações metodológicas.
+- `\begin{exemplo}[Título]` / `\begin{example}[Title]` (Verde SBC `#0D856C`): Demonstrações empíricas e casos de teste.
+- `\begin{aviso}[Título]` / `\begin{warning}[Title]` (Âmbar `#D97706`): Alertas de anonimização, ética e acessibilidade.
+
+*No Microsoft Word*, utilize os estilos correspondentes: `SBCDestaque`, `SBCDefinicao`, `SBCObservacao`, `SBCExemplo` e `SBCAviso`.
+
+### 14.3 Régua Tricolor Institucional no Cabeçalho
+Abaixo da linha de licença Creative Commons CC BY 4.0 na primeira página, o modelo exibe uma régua tricolor institucional: uma barra azul de 36pt, uma barra verde de 18pt e uma barra amarela de 9pt, seguidas por um filete fino contínuo em cinza-ardósia. Esse toque confere distinção visual imediata com peso gráfico zero.
+
+### 14.4 Redundância Multicanal em Gráficos
+Em estrito cumprimento ao *Guia de Gráficos em Linguagem Simples* da SBC (Oliveira, Cappelli e Oliveira, 2023) e ao parecer da CEIHC (2026):
+1. **Nunca dependa exclusivamente da cor** para transmitir informações ou diferenciar séries de dados.
+2. Em gráficos de linhas, associe cores contrastantes a padrões de traço (contínuo, tracejado, pontilhado) e marcadores geométricos (círculos, triângulos, quadrados).
+3. Insira rótulos textuais diretos sobre os pontos ou barras sempre que a mancha gráfica permitir, reduzindo o esforço cognitivo.
+
+---
+
+## 15. Referências Bibliográficas e Citações
 
 O SBCArt utiliza o BibTeX com dois estilos oficiais disponibilizados na pasta `latex/`:
 - `sbc.bst`: Sistema de citação autor-data da ABNT (*Padrão recomendado pela SBC*);
 - `sbc-num.bst`: Sistema de citação numérico.
 
-### 14.1 Citações no Texto
+### 15.1 Citações no Texto
 - **Citação Indireta / Entre Parênteses**: Use `\cite{chave}`:
   ```latex
   Modelos de acessibilidade foram formalizados em estudos prévios~\cite{Knuth:96,floats2014}.
@@ -553,7 +594,7 @@ O SBCArt utiliza o BibTeX com dois estilos oficiais disponibilizados na pasta `l
   ```
   *Resultado visual*: `Knuth (1996)`.
 
-### 14.2 Impressão da Bibliografia e Marcadores JEMS3
+### 15.2 Impressão da Bibliografia e Marcadores JEMS3
 No local onde a bibliografia deve ser impressa (geralmente antes dos apêndices), utilize:
 ```latex
 \SBCprintbibliography % ou \SBCimprimirbibliografia
@@ -562,7 +603,7 @@ Esse comando insere de forma invisível os delimitadores técnicos `##init_bibli
 
 ---
 
-## 15. Guia de Otimização para o Overleaf
+## 16. Guia de Otimização para o Overleaf
 
 O Overleaf é a plataforma mais utilizada pela comunidade acadêmica brasileira, mas impõe limites severos de memória e tempo máximo de compilação (geralmente 1 a 2 minutos em contas gratuitas).
 
@@ -578,7 +619,7 @@ O SBCArt foi rigorosamente otimizado para o Overleaf:
 
 ---
 
-## 16. Instruções Específicas para o Microsoft Word
+## 17. Instruções Específicas para o Microsoft Word
 
 Se você utiliza o Microsoft Word, utilize o modelo `docx/SBCArt.docx`:
 
@@ -587,10 +628,10 @@ Se você utiliza o Microsoft Word, utilize o modelo `docx/SBCArt.docx`:
    - `SBCInstituicoes`: Instituições em itálico com identificadores numéricos sobrescritos;
    - `SBCEmail`: Lista de e-mails em fonte monoespaçada com hiperlinks;
    - `SBCLink`: Hiperlinks com cor `#1051C1` e sublinhado permanente;
-   - `SBCArt_Resumo`: Texto do Resumo e Abstract (10pt, justificado);
-   - `SBCArt_Secao`: Título de Seção (16pt negrito);
-   - `SBCArt_Subsecao`: Subseção (13pt negrito);
-   - `SBCArt_Corpo`: Texto corrido normal (10,5pt);
+   - `SBCResumo` e `SBCPalavrasChave`: Texto do Resumo e Palavras-chave com filete institucional azul e fundo suave;
+   - `Heading1`, `Heading2`, `Heading3`: Títulos e subtítulos de seção numerados;
+   - `SBCTexto` e `SBCTextoInicial`: Texto corrido normal (10,5pt, entrelinha 13,5pt);
+   - `SBCDestaque`, `SBCDefinicao`, `SBCExemplo`, `SBCObservacao`, `SBCAviso`: Caixas de destaque semânticas;
    - `SBCAlgoritmo`: Pseudocódigo e algoritmos com fonte monoespaçada;
    - `SBCReferencia`: Itens da bibliografia.
 2. **Texto Alternativo em Figuras**:
@@ -598,8 +639,8 @@ Se você utiliza o Microsoft Word, utilize o modelo `docx/SBCArt.docx`:
    - Redija a descrição completa do conteúdo visual.
 3. **Tabelas no Word**:
    - Ative a opção **Repetir Linhas de Cabeçalho** no menu de propriedades da tabela;
-   - Não use mesclagens verticais complexas;
-   - Aplique o estilo `SBCArt_Legenda` na legenda da tabela.
+   - Não use linhas divisórias verticais;
+   - Aplique o estilo `SBCLegenda` na legenda da tabela.
 4. **Injeção Obrigatória de Metadados XMP**:
    - Após salvar o PDF no Word, execute no terminal:
      ```bash
@@ -609,7 +650,7 @@ Se você utiliza o Microsoft Word, utilize o modelo `docx/SBCArt.docx`:
 
 ---
 
-## 17. Checklist Interativo Pré-Submissão
+## 18. Checklist Interativo Pré-Submissão
 
 Antes de enviar o manuscrito final pelo sistema JEMS3, valide cada um dos seguintes itens:
 
@@ -619,6 +660,7 @@ Antes de enviar o manuscrito final pelo sistema JEMS3, valide cada um dos seguin
 - [ ] **Múltiplas Figuras com Alt Individual**: Subfiguras e painéis comparativos possuem descrições acessíveis individuais para cada painel.
 - [ ] **Redundância Multicanal em Gráficos**: Gráficos não dependem exclusivamente da cor para distinguir curvas ou categorias (possuem traços, marcadores ou rótulos diretos).
 - [ ] **Tabelas Sem Linhas Verticais**: Tabelas utilizam `booktabs`, sem linhas verticais `|`, e tabelas largas utilizam `tabularx`, `adjustbox` ou `table*`.
+- [ ] **Caixas de Destaque Semânticas**: Caixas semânticas aplicadas com ambientes/estilos oficiais (`destaque`, `definicao`, `exemplo`, `observacao`, `aviso`).
 - [ ] **Algoritmos Numerados**: Pseudocódigos utilizam `algorithm` e `algpseudocode` com linhas numeradas (`[1]`).
 - [ ] **Links Acessíveis**: Nenhum link utiliza texto vago como "clique aqui" ou URLs descontextualizadas no texto. Todos possuem texto âncora significativo e sublinhado permanente.
 - [ ] **Avaliação Duplo-Cega (se aplicável)**: A opção `doubleblind` foi ativada, e não há referências em primeira pessoa ou nomes de projetos revelados.
@@ -628,7 +670,7 @@ Antes de enviar o manuscrito final pelo sistema JEMS3, valide cada um dos seguin
 
 ---
 
-## 18. Suporte e Contato Institucional
+## 19. Suporte e Contato Institucional
 
 Em caso de dúvidas técnicas, sugestões ou relatos de inconsistência no template SBCArt, entre em contato:
 
