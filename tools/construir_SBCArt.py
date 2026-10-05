@@ -313,7 +313,7 @@ ESTILOS_XML = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
               fonte=SERIF, tam=HP(8.5), alinhamento="both",
               antes=0, depois=0, entrelinhas=10.5, recuo_pendurado=(4, 5))}
   {estilo_char("SBCRefNota", "SBC Marcador de nota", sobrescrito=True)}
-  <!-- Cor de hiperlink com alto contraste (6.4:1) e sublinhado obrigatório (Ponto 3 CEIHC) -->
+  <!-- Cor de hiperlink com alto contraste (6.4:1) e sublinhado obrigatório (Acessibilidade) -->
   {estilo_char("SBCLink", "SBC Link", cor="1051C1", sublinhado=True)}
   {estilo_char("SBCAfilLinear", "SBC Afiliação Linear", tam=HP(9.5), negrito=False)}
   <!-- Destaque do título da obra dentro da referência. No LaTeX o estilo .bst
@@ -438,7 +438,7 @@ def bloco_de_titulo(colunas=1, blind=False):
         p.append(par("SBCAutores", [run("[Autores omitidos para avaliação double-blind]")]))
     else:
         if colunas == 1:
-            # Formato linear acessível (Ponto 2 CEIHC): nomes, instituições, e-mails e ORCIDs em linha
+            # Formato linear acessível: nomes, instituições, e-mails e ORCIDs em linha
             for a in AUTORES_DETALHADOS:
                 nome, inst, email, orcid = a["nome"], a["inst"], a["email"], a["orcid"]
                 p.append(par("SBCAutores", [

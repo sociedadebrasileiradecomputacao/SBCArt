@@ -3,10 +3,10 @@
 %%
 %% Diretrizes Arquiteturais:
 %% 1. Compilação ultrarrápida (< 1s) sob pdfLaTeX com fontes Type 1 (txfonts).
-%% 2. Acessibilidade Total (PDF/UA e Diretrizes CEIHC de Maio/2026):
+%% 2. Acessibilidade Total (PDF/UA e Diretrizes de Acessibilidade SBC):
 %%    - Coluna simples por padrão (opção twocolumn suportada);
 %%    - Família sem serifa no corpo por padrão (opção serif suportada);
-%%    - Afiliações e e-mails lineares por autor (Ponto 2 CEIHC);
+%%    - Afiliações e e-mails lineares por autor (Acessibilidade);
 %%    - Alto contraste: subtítulo em #6E6E6E (5.9:1) e links em #1051C1 (6.4:1);
 %%    - Links com duplo reforço visual: cor e sublinhado (\uline);
 %%    - Fórmulas matemáticas assistivas com axessibility (ActualText);
@@ -78,7 +78,7 @@
 \DeclareOption{colorlinks}{\@sbcart@colorlinkstrue}
 \DeclareOption{nocolorlinks}{\@sbcart@colorlinksfalse}
 
-%% --- 7. Disposição de Autores (compatibilidade CEIHC e clássica) ---
+%% --- 7. Disposição de Autores (compatibilidade linear e clássica) ---
 \newif\if@sbcart@authorsrunin
 \newif\if@sbcart@authorsruninset
 \@sbcart@authorsruninsetfalse
@@ -158,7 +158,7 @@
   \RequirePackage[accsupp]{axessibility}%
 }{}
 
-%% Tipografia sem serifa para acessibilidade (Ponto 4 CEIHC)
+%% Tipografia sem serifa para acessibilidade
 \if@sbcart@sans
   \renewcommand{\familydefault}{\sfdefault}
   \renewcommand{\sfdefault}{phv}
@@ -185,8 +185,8 @@
 %% CORES, ACESSIBILIDADE E LINKS (WCAG 2.2 / ABNT 17225)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage{xcolor}
-\definecolor{sbc@url}{HTML}{1051C1}  % 6.4:1 sobre branco (Ponto 3 CEIHC)
-\definecolor{sbc@cinza}{HTML}{6E6E6E} % 5.9:1 sobre branco (Ponto 3 CEIHC)
+\definecolor{sbc@url}{HTML}{1051C1}  % 6.4:1 sobre branco (Alto Contraste WCAG AAA)
+\definecolor{sbc@cinza}{HTML}{6E6E6E} % 5.9:1 sobre branco (Alto Contraste WCAG AA)
 
 \RequirePackage{hyperref}
 \hypersetup{
@@ -252,7 +252,7 @@
     \def\@sbc@alt{#1}%
     \ifx\@sbc@alt\@empty
       \ClassError{SBCArt}{Figura sem texto alternativo}%
-        {Toda figura requer descricao textual acessivel para leitores de tela (Ponto 9.1 da CEIHC).}%
+        {Toda figura requer descricao textual acessivel para leitores de tela (Diretrizes de Acessibilidade SBC).}%
     \fi
   \endgroup
   \pdftooltip{\includegraphics[#2]{#3}}{#1}%
@@ -639,7 +639,7 @@
       { #1 , }
   }
 
-%% Autores em formato linear acessível (Ponto 2 CEIHC)
+%% Autores em formato linear acessível
 \cs_new_protected:Npn \__sbc_autores_linear:
   {
     \seq_map_inline:Nn \g__sbc_authors_seq

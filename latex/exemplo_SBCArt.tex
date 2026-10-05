@@ -9,7 +9,7 @@
 % - Layout:    onecolumn (padrão acessível) ou twocolumn (tradicional)
 % - Revisão:   singleblind (padrão com autores) ou doubleblind / anonymous (anônimo)
 % - Idioma:    portuguese (padrão) / english / spanish
-% - Tipografia: sans (padrão sem serifa CEIHC) ou serif (Times)
+% - Tipografia: sans (padrão sem serifa acessível) ou serif (Times)
 % - Paginação: numeropaginas (opcional, desligado por padrão)
 %
 % Exemplos de uso:
@@ -89,17 +89,17 @@
 \institution{UFRGS}{Universidade Federal do Rio Grande do Sul}
 
 %% Resumo e Palavras-chave
-\resumo{Este artigo apresenta o novo modelo oficial de artigos da Sociedade Brasileira de Computação (SBCArt), concebido para ser moderno, ultrarrápido na compilação e estritamente aderente às diretrizes de acessibilidade digital (PDF/UA e recomendações da CEIHC/SBC). O template unifica o suporte a coluna simples e dupla, modalidades de revisão aberta e duplo-cega, bem como operação multilíngue (Português, Inglês e Espanhol). Demonstram-se os padrões de contraste tipográfico, fórmulas matemáticas assistivas, imagens com descrição textual obrigatória e a preservação integral dos metadados para indexação automática na SBC OpenLib e submissão no JEMS3.}
+\resumo{Este artigo apresenta o novo modelo oficial de artigos da Sociedade Brasileira de Computação (SBCArt), concebido para ser moderno, ultrarrápido na compilação e estritamente aderente às diretrizes de acessibilidade digital (PDF/UA e diretrizes de acessibilidade da SBC). O template unifica o suporte a coluna simples e dupla, modalidades de revisão aberta e duplo-cega, bem como operação multilíngue (Português, Inglês e Espanhol). Demonstram-se os padrões de contraste tipográfico, fórmulas matemáticas assistivas, imagens com descrição textual obrigatória e a preservação integral dos metadados para indexação automática na SBC OpenLib e submissão no JEMS3.}
 
-\abstract{This paper presents SBCArt, the new official article template of the Brazilian Computer Society (SBC). Designed for modern academic publishing, fast compilation, and strict digital accessibility compliance (PDF/UA and SBC/CEIHC guidelines), SBCArt provides unified support for single- and two-column layouts, single- and double-blind peer review, and multilingual capabilities (Portuguese, English, and Spanish). We describe typographic contrast requirements, assistive mathematical formulas, mandatory descriptive alternative text for graphics, and complete metadata interoperability with the JEMS3 submission platform and the SBC OpenLib digital repository.}
+\abstract{This paper presents SBCArt, the new official article template of the Brazilian Computer Society (SBC). Designed for modern academic publishing, fast compilation, and strict digital accessibility compliance (PDF/UA and SBC accessibility guidelines), SBCArt provides unified support for single- and two-column layouts, single- and double-blind peer review, and multilingual capabilities (Portuguese, English, and Spanish). We describe typographic contrast requirements, assistive mathematical formulas, mandatory descriptive alternative text for graphics, and complete metadata interoperability with the JEMS3 submission platform and the SBC OpenLib digital repository.}
 
 \palavraschave{SBCArt \sep Modelo de Artigo \sep Acessibilidade Digital \sep PDF/UA \sep JEMS3}
 \keywords{SBCArt \sep Article Template \sep Digital Accessibility \sep PDF/UA \sep JEMS3}
 
 %% Declarações Complementares Obrigatórias e Opcionais
-\contributeinfo{JV e NSL conceberam os fundamentos do modelo editorial. LG e RMV projetaram a arquitetura de metadados JEMS3 e compilação rápida. A Diretoria de TI e a CEIHC integraram as diretrizes de acessibilidade e a matriz de variações.}
+\contributeinfo{JV e NSL conceberam os fundamentos do modelo editorial. LG e RMV projetaram a arquitetura de metadados JEMS3 e compilação rápida. A Diretoria de Tecnologia da Informação (DTI/SBC) integrou as diretrizes de acessibilidade e a matriz de variações.}
 
-\acknowledgements{Agradecemos à Comissão Especial de Interação Humano-Computador (CEIHC) e à Comissão para Inclusão, Diversidade e Equidade (CIDE) pelas contribuições fundamentais sobre acessibilidade digital.}
+\acknowledgements{Agradecemos à comunidade da SBC e a todos os colaboradores pelas contribuições fundamentais sobre acessibilidade digital.}
 
 \funding{Este projeto foi desenvolvido no âmbito da Sociedade Brasileira de Computação (SBC) com apoio institucional da comunidade científica.}
 
@@ -138,7 +138,7 @@ O SBCArt foi concebido em estrita concordância com o conjunto de normas e legis
   \item \textbf{Legislação Nacional}: Lei Brasileira de Inclusão da Pessoa com Deficiência (LBI -- Lei nº 13.146/2015, Arts. 42 e 67), Decreto Federal nº 5.296/2004 e Modelo de Acessibilidade em Governo Eletrônico (eMAG -- Portaria SEDGGD/ME nº 5.801/2020);
   \item \textbf{Normas Técnicas Brasileiras}: ABNT NBR 17225 (\emph{Acessibilidade em Documentos Digitais -- Formato PDF}) e ABNT NBR 9050 (\emph{Princípios de Desenho Universal});
   \item \textbf{Padrões Internacionais}: W3C Web Content Accessibility Guidelines (WCAG 2.2, critérios de sucesso Níveis AA e AAA), ISO 14289-1 (PDF/UA-1), ISO 32000-1 (PDF Specification), Section 508 do Rehabilitation Act (EUA) e Norma Europeia EN 301 549;
-  \item \textbf{Recomendações da CEIHC/SBC}: As 10 diretrizes do relatório técnico elaborado por Sacramento, Rodrigues e Oliveira~\cite{sacramento2026acessibilidade}.
+  \item \textbf{Diretrizes da SBC}: Recomendações e requisitos de acessibilidade digital para publicações científicas da Sociedade Brasileira de Computação.
 \end{itemize}
 
 \subsection{Ordem Linear de Leitura e Autoria}
@@ -159,7 +159,7 @@ Fórmulas matemáticas compiladas via \LaTeX\ incorporam anotações de acessibi
 \end{equation}
 
 \subsection{Mudança de Idioma no Texto}
-Trechos em língua estrangeira devem ser semanticamente sinalizados utilizando o comando do Babel \verb|\foreignlanguage{english}{...}|. Isso orienta os sintetizadores de voz a comutarem a pronúncia para o idioma correto, como na expressão \foreignlanguage{english}{human-computer interaction}.
+Trechos em língua estrangeira devem ser semanticamente sinalizados utilizando o comando do Babel \verb|\foreignlanguage{english}{...}|. Isso orienta os sintetizadores de voz a comutarem a pronúncia para o idioma correto, como na expressão \foreignlanguage{english}{computer science}.
 
 \section{Figuras com Hover e Tabelas Acessíveis}
 
@@ -237,7 +237,7 @@ Para maximizar a acessibilidade cognitiva e a leitura sequencial por tecnologias
 
 \section{Citações e Metadados do JEMS3}
 
-O SBCArt adota por padrão o sistema de citação autor-data da ABNT, exemplificado por \citeonline{Knuth:96}, recomendado pela CEIHC para reduzir o deslocamento contínuo entre o corpo do texto e a lista bibliográfica. Caso o comitê de programa exija o formato numérico, basta declarar \texttt{bibstyle=sbc-num} no comando \verb|\metadata|.
+O SBCArt adota por padrão o sistema de citação autor-data da ABNT, exemplificado por \citeonline{Knuth:96}, recomendado para reduzir o deslocamento contínuo entre o corpo do texto e a lista bibliográfica. Caso o comitê de programa exija o formato numérico, basta declarar \texttt{bibstyle=sbc-num} no comando \verb|\metadata|.
 
 Exemplos de citações no texto: obras de referência~\cite{Knuth:96,floats2014}, artigos em anais de congressos~\cite{alves03:simi} e capítulos temáticos~\cite{bobaoglu93:concepts}.
 

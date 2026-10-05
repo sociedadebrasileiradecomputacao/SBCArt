@@ -2,8 +2,6 @@
 
 **Sociedade Brasileira de Computação (SBC)**  
 *Diretoria de Tecnologia da Informação (DTI/SBC)*  
-*Comissão Especial de Interação Humano-Computador (CEIHC/SBC)*  
-*Comissão para Inclusão, Diversidade e Equidade (CIDE/SBC)*  
 
 ---
 
@@ -15,7 +13,7 @@ Desenvolvido para modernizar a infraestrutura de publicação científica brasil
 - **LaTeX** (classe `SBCArt.cls`) — projetada para compilação ultrarrápida (<1s via pdfLaTeX) com fontes Type 1 vetoriais nativas;
 - **Microsoft Word** (arquivos `.docx`) — estruturado inteiramente com base em estilos nomeados e OpenXML sem formatação manual espúria.
 
-O modelo atende integralmente às exigências da **Lei Brasileira de Inclusão da Pessoa com Deficiência (LBI — Lei Federal nº 13.146/2015)**, às diretrizes técnicas de acessibilidade digital elaboradas pela **CEIHC/SBC (2026)**, às normas técnicas brasileiras (**ABNT NBR 17225** e **ABNT NBR 9050**) e às normas internacionais (**W3C WCAG 2.2 Níveis AA/AAA**, **ISO 14289-1 PDF/UA-1**, **US Section 508** e **Norma Europeia EN 301 549**).
+O modelo atende integralmente às exigências da **Lei Brasileira de Inclusão da Pessoa com Deficiência (LBI — Lei Federal nº 13.146/2015)**, às diretrizes de acessibilidade digital da **SBC**, às normas técnicas brasileiras (**ABNT NBR 17225** e **ABNT NBR 9050**) e às normas internacionais (**W3C WCAG 2.2 Níveis AA/AAA**, **ISO 14289-1 PDF/UA-1**, **US Section 508** e **Norma Europeia EN 301 549**).
 
 ---
 
@@ -33,7 +31,7 @@ sbc_template/
 ├── latex/                         # Infraestrutura completa do ecossistema LaTeX
 │   ├── SBCArt.cls                 # Classe principal do template SBCArt
 │   ├── bibliografia.bib           # Base bibliográfica de demonstração
-│   ├── sbc.bst                    # Estilo BibTeX oficial autor-data (ABNT / CEIHC padrão)
+│   ├── sbc.bst                    # Estilo BibTeX oficial autor-data (ABNT / SBC padrão)
 │   ├── sbc-num.bst                # Estilo BibTeX oficial numérico
 │   ├── exemplo_SBCArt.tex         # Artigo de exemplo canônico e manual em LaTeX (1 col, PT)
 │   ├── exemplo_SBCArt_en.tex      # Exemplo e manual em língua inglesa (LaTeX, EN)
@@ -114,7 +112,7 @@ O modelo SBCArt foi projetado em estrita concordância com as legislações naci
 ### 4.2 Normas Técnicas Brasileiras (ABNT)
 - **ABNT NBR 17225:2024 (*Acessibilidade em Documentos Digitais — Formato PDF*)**: Define requisitos técnicos essenciais para arquivos PDF acessíveis, incluindo marcação semântica (*Tagged PDF*), descrições de imagens e ordem de leitura linear.
 - **ABNT NBR 9050**: Princípios de Desenho Universal aplicados à percepção de cores, contrastes e símbolos visuais.
-- **Diretrizes da CEIHC/SBC (Maio de 2026)**: As 10 recomendações fundamentadas no relatório técnico de Sacramento, Rodrigues e Oliveira (2026).
+- **Diretrizes de Acessibilidade da SBC (2026)**: Recomendações e requisitos de acessibilidade digital adotados pela Sociedade Brasileira de Computação.
 
 ### 4.3 Padrões Internacionais
 - **W3C WCAG 2.2 (Web Content Accessibility Guidelines)**: Critérios de sucesso Níveis AA e AAA para percepção, operabilidade, compreensão e robustez.
@@ -128,7 +126,7 @@ O modelo SBCArt foi projetado em estrita concordância com as legislações naci
 
 ## 5. Recursos de Acessibilidade Implementados no SBCArt
 
-### 5.1 Ordem de Leitura Linear e Autores em Linha (Ponto 2 da CEIHC)
+### 5.1 Ordem de Leitura Linear e Autores em Linha (Acessibilidade)
 No modo recomendado de **coluna simples**, o texto flui continuamente em linha reta. Tecnologias assistivas (leitores de tela) e softwares de ampliação (*zoom* de 200% a 400%) percorrem a página sem quebras de coluna que causam desorientação espacial.
 
 A declaração de autoria é estruturada de forma estritamente linear e contínua:
@@ -318,7 +316,7 @@ python3 tools/metadados-docx.py docx/meu_artigo.docx meu_artigo.pdf -o meu_artig
 **R:** Basta declarar `\documentclass[doubleblind]{SBCArt}` no LaTeX ou utilizar o arquivo `docx/SBCArt_doubleblind.docx`. O modelo substituirá automaticamente o bloco de autoria por um aviso formal padronizado, removerá agradecimentos e limpará os metadados XMP de autoria. Para a versão final (*camera-ready*), basta remover a opção `doubleblind`.
 
 #### P: Onde encontro suporte e como reportar melhorias?
-**R:** Abra uma *Issue* no repositório oficial da SBC no GitHub ou entre em contato com a Diretoria de TI da SBC e a Comissão Especial de Interação Humano-Computador (CEIHC).
+**R:** Abra uma *Issue* no repositório oficial da SBC no GitHub ou entre em contato com a Diretoria de Tecnologia da Informação (DTI/SBC).
 
 ---
 
@@ -329,5 +327,3 @@ O modelo **SBCArt** é desenvolvido e mantido pela **Sociedade Brasileira de Com
 **Agradecimentos Institucionais:**
 - Diretoria da Sociedade Brasileira de Computação (SBC)
 - Diretoria de Tecnologia da Informação (DTI/SBC)
-- Comissão Especial de Interação Humano-Computador (CEIHC/SBC)
-- Comissão para Inclusão, Diversidade e Equidade (CIDE/SBC)

@@ -16,7 +16,7 @@ em total conformidade com o JEMS3 e a SBC OpenLib (SOL).
 DE ONDE VÊM OS DADOS
 --------------------
 Dos ESTILOS NOMEADOS do .docx — SBCTitulo, SBCAutores, SBCResumo e companhia.
-Suporta tanto o formato linear acessível (recomendado pela CEIHC):
+Suporta tanto o formato linear acessível (recomendado para acessibilidade):
     Nome do Autor [Instituição | email@dominio.br]
 quanto o formato clássico com sobrescritos vinculados a SBCInstituicoes.
 """

@@ -1,8 +1,6 @@
 # Manual Definitivo do Autor — SBCArt
 **Sociedade Brasileira de Computação (SBC)**  
 *Diretoria de Tecnologia da Informação (DTI/SBC)*  
-*Comissão Especial de Interação Humano-Computador (CEIHC/SBC)*  
-*Comissão para Inclusão, Diversidade e Equidade (CIDE/SBC)*  
 
 ---
 
@@ -48,7 +46,7 @@ No preâmbulo do seu arquivo `.tex`, configure as opções na chamada da classe 
 As opções disponíveis são:
 
 1. **Layout de Colunas**:
-   - `onecolumn` ou `singlecolumn` (*Padrão recomendado pela CEIHC*): Diagramação em coluna simples. Elimina quebras de fluxo, facilita a ampliação em telas pequenas e leitura contínua por softwares de voz.
+   - `onecolumn` ou `singlecolumn` (*Padrão recomendado para acessibilidade*): Diagramação em coluna simples. Elimina quebras de fluxo, facilita a ampliação em telas pequenas e leitura contínua por softwares de voz.
    - `twocolumn`: Diagramação clássica em duas colunas, com largura de coluna de 8,0 cm e separador de 0,8 cm.
 
 2. **Modalidade de Avaliação**:
@@ -195,7 +193,7 @@ Esse utilitário lê o arquivo Word original, extrai automaticamente título, au
 
 ## 6. Diretrizes de Acessibilidade Digital (Passo a Passo)
 
-O SBCArt atende rigorosamente à **Lei Federal nº 13.146/2015 (LBI)**, às diretrizes da **CEIHC/SBC (2026)**, à norma **ABNT NBR 17225:2024** e aos padrões internacionais **W3C WCAG 2.2** e **ISO 14289-1 (PDF/UA-1)**. Siga as instruções abaixo para garantir que seu manuscrito atinja 100% de conformidade.
+O SBCArt atende rigorosamente à **Lei Federal nº 13.146/2015 (LBI)**, às diretrizes de acessibilidade digital da **SBC (2026)**, à norma **ABNT NBR 17225:2024** e aos padrões internacionais **W3C WCAG 2.2** e **ISO 14289-1 (PDF/UA-1)**. Siga as instruções abaixo para garantir que seu manuscrito atinja 100% de conformidade.
 
 ### 6.1 Estrutura e Hierarquia de Seções
 - Utilize sempre comandos de seção semânticos (`\section`, `\subsection`, `\subsubsection` no LaTeX; estilos `SBCArt_Secao`, `SBCArt_Subsecao` no Word).
@@ -203,7 +201,7 @@ O SBCArt atende rigorosamente à **Lei Federal nº 13.146/2015 (LBI)**, às dire
 - **Não use formatação manual para simular títulos**: nunca use parágrafos em negrito para fingir que são títulos de seção.
 
 ### 6.2 Imagens e Figuras: Macros `\figuraacessivel` e `\sbcimage`
-Em conformidade com a CEIHC/SBC, **todas as imagens devem possuir descrição alternativa significativa**. Figuras sem texto alternativo causam erro de compilação proposital na classe `SBCArt.cls`.
+Em conformidade com as diretrizes de acessibilidade da SBC, **todas as imagens devem possuir descrição alternativa significativa**. Figuras sem texto alternativo causam erro de compilação proposital na classe `SBCArt.cls`.
 
 O modelo oferece duas macros intercambiáveis para inclusão de imagens:
 
@@ -463,11 +461,10 @@ Antes de realizar o *upload* do seu PDF final no JEMS3, confira cada um dos iten
 
 ## 11. Suporte e Contato Institucional
 
-Em caso de dúvidas técnicas, sugestões de aprimoramento ou relatos de inconsistência no template SBCArt, entre em contato com as comissões organizadoras:
+Em caso de dúvidas técnicas, sugestões de aprimoramento ou relatos de inconsistência no template SBCArt, entre em contato:
 
-- **Diretoria de TI da SBC**: [dti@sbc.org.br](mailto:dti@sbc.org.br)
-- **Comissão Especial de Interação Humano-Computador (CEIHC/SBC)**: [ceihc@sbc.org.br](mailto:ceihc@sbc.org.br)
-- **Comissão para Inclusão, Diversidade e Equidade (CIDE/SBC)**: [cide@sbc.org.br](mailto:cide@sbc.org.br)
-- **Repositório Oficial no GitHub**: [https://github.com/sbc-openlib/sbcart](https://github.com/sbc-openlib/sbcart)
+- **Diretoria de Tecnologia da Informação (DTI/SBC)**: [dti@sbc.org.br](mailto:dti@sbc.org.br)
+- **Diretoria de Publicações da SBC**: [publicacoes@sbc.org.br](mailto:publicacoes@sbc.org.br)
+- **Repositório Oficial no GitHub**: [https://github.com/sociedadebrasileiradecomputacao/SBCArt](https://github.com/sociedadebrasileiradecomputacao/SBCArt)
 
 *A Sociedade Brasileira de Computação agradece o seu compromisso com a ciência aberta, inclusiva e universalmente acessível!*
