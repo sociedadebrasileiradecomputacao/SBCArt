@@ -58,8 +58,7 @@ sbc_template/
 │   ├── exemplo_SBCArt_es.tex      # Exemplo e manual em língua espanhola (LaTeX, ES)
 │   ├── exemplo_SBCArt_2col.tex    # Exemplo em diagramação de duas colunas (LaTeX, 2col)
 │   ├── exemplo_SBCArt_doubleblind.tex # Exemplo para avaliação por pares duplo-cega (LaTeX, anônimo)
-│   ├── logos/                     # Badges e ícones vetoriais otimizados
-│   │   ├── orcid-icone.pdf        # Ícone oficial ORCID (vetorial Type 1)
+│   ├── logos/                     # Badges e ícones vetoriais
 │   │   └── envelope.pdf           # Ícone de contato para correspondência
 │   └── figuras/                   # Ilustrações e diagramas do modelo LaTeX (PDF)
 │       ├── page-layout.pdf        # Diagrama de geometria de página A4
@@ -169,9 +168,7 @@ Cada autor possui seu identificador ORCID registrado no preâmbulo:
     orcid=0000-0002-1825-0097,
   }
 ```
-- **Desempenho Zero-Overhead**: O ícone do ORCID é embutido a partir de vetor pré-renderizado Type 1 (`logos/orcid-icone.pdf`), dispensando pacotes pesados como `academicons` ou compilações TikZ lentas;
-- **Interatividade**: O ícone é renderizado como link clicável direto para o perfil do autor (`https://orcid.org/...`);
-- **Anotação de Tooltip**: Ao posicionar o cursor sobre o ícone do ORCID, um tooltip exibe a mensagem `ORCID: 0000-0002-1825-0097`.
+- **Paridade Total e Acessibilidade**: O identificador textual `[iD: 0000-...]` é renderizado como link direto para o perfil do autor (`https://orcid.org/...`) de forma idêntica no LaTeX e no Word, sem depender de imagens ou ícones adicionais;
 
 ### 5.3 Cores e Contraste Tipográfico Rigoroso
 Todas as cores do SBCArt foram calibradas e verificadas por analisadores fotométricos de contraste sobre fundo branco:

@@ -28,7 +28,6 @@ latex/
 ├── exemplo_SBCArt_2col.tex    # Two-column layout example
 ├── exemplo_SBCArt_doubleblind.tex # Double-blind anonymous review example
 ├── logos/
-│   ├── orcid-icone.pdf        # Pre-rendered Type 1 vector ORCID badge
 │   └── envelope.pdf           # Contact icon
 └── figuras/                   # High-resolution vector (PDF) or bitmap (PNG) graphics
     ├── page-layout.pdf

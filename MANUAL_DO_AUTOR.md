@@ -146,8 +146,7 @@ Cadastre cada autor separadamente usando o comando `\autor{...}` ou `\author{...
 ```
 
 #### Recursos Automáticos do LaTeX:
-- **Badge ORCID Interativo**: O ícone oficial do ORCID é impresso automaticamente ao lado do nome do autor. Ao passar o mouse, um *tooltip* nativo exibe `ORCID: 0000-0002-...` e, ao clicar, abre o link oficial (`https://orcid.org/...`).
-- **Desempenho Zero-Overhead**: O ícone utiliza vetor Type 1 pré-renderizado (`logos/orcid-icone.pdf`), compilando instantaneamente sem pacotes lentos como `academicons` ou TikZ.
+- **Identificador ORCID Textual com Hiperlink e Paridade Total**: O identificador `[iD: 0000-...]` é impresso em texto com link clicável direto para o perfil oficial (`https://orcid.org/...`) com exata paridade entre o LaTeX e o Word, sem necessidade de ícones gráficos.
 - **Anonimização no Modo Duplo-Cego**: Quando a opção `doubleblind` está ativa, os blocos de autores e afiliações são suprimidos e substituídos por um aviso discreto de avaliação anônima.
 
 ---
@@ -568,7 +567,7 @@ O Overleaf é a plataforma mais utilizada pela comunidade acadêmica brasileira,
 
 O SBCArt foi rigorosamente otimizado para o Overleaf:
 1. **Compilador Obrigatório**: Defina sempre o compilador como **pdfLaTeX** (*Menu* $\rightarrow$ *Compiler* $\rightarrow$ *pdfLaTeX*). Não selecione LuaLaTeX ou XeLaTeX. O pdfLaTeX com fontes Type 1 vetoriais compila em menos de 1 segundo.
-2. **Ícones Vetoriais Otimizados**: Os ícones ORCID e de contato foram construídos em vetor Type 1 compacto (`logos/orcid-icone.pdf`), dispensando pacotes lentos baseados em TikZ que causavam estouro de memória no Overleaf.
+2. **Tipografia Pura Sem Pacotes Pesados**: O modelo utiliza fontes vetoriais Type 1 nativas e links textuais diretos, dispensando pacotes lentos baseados em TikZ ou imagens desnecessárias que causavam estouro de memória no Overleaf.
 3. **Sem Warnings Cíclicos**: A classe foi depurada para não gerar referências circulares no `latexmk`, evitando ciclos repetitivos de compilação.
 4. **Como Submeter o Projeto no Overleaf**:
    - Faça o download da pasta `latex/` do repositório;

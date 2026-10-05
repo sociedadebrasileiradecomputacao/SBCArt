@@ -312,15 +312,7 @@
 }
 
 \newcommand{\@sbc@orcidicon}[1]{%
-  \IfFileExists{logos/orcid-icone.pdf}{%
-    \raisebox{-0.8pt}{\includegraphics[height=8.5pt]{logos/orcid-icone}}%
-  }{%
-    \IfFileExists{orcid-icone.pdf}{%
-      \raisebox{-0.8pt}{\includegraphics[height=8.5pt]{orcid-icone}}%
-    }{%
-      \textcolor{sbc@azul}{\fontsize{7}{7}\selectfont\bfseries[iD]}%
-    }%
-  }%
+  \href{https://orcid.org/#1}{[iD:~#1]}%
 }
 
 \raggedbottom
@@ -737,9 +729,9 @@
         {\bfseries \__sbc_author_name: }%
         \tl_if_empty:NF \l__sbc_orcid_tl
           {%
-            \hspace{0.25em}%
-            \href{https://orcid.org/\l__sbc_orcid_tl}{%
-              \pdftooltip{\@sbc@orcidicon{\l__sbc_orcid_tl}}{ORCID:~\l__sbc_orcid_tl}%
+            ~%
+            {\normalfont\fontsize{9.5}{12}\selectfont
+              \href{https://orcid.org/\l__sbc_orcid_tl}{[iD:~\l__sbc_orcid_tl]}%
             }%
           }%
         \hspace{0.4em}%
@@ -775,9 +767,9 @@
         \__sbc_author_name:
         \tl_if_empty:NF \l__sbc_orcid_tl
           {%
-            \hspace{0.15em}%
-            \href{https://orcid.org/\l__sbc_orcid_tl}{%
-              \pdftooltip{\@sbc@orcidicon{\l__sbc_orcid_tl}}{ORCID:~\l__sbc_orcid_tl}%
+            ~%
+            {\normalfont\fontsize{9.5}{12}\selectfont
+              \href{https://orcid.org/\l__sbc_orcid_tl}{[iD:~\l__sbc_orcid_tl]}%
             }%
           }%
         \clist_set:Nx \l_tmpa_clist

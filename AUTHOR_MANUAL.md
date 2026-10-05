@@ -143,8 +143,7 @@ Register each author individually using `\author{...}` or `\autor{...}`:
 ```
 
 #### Automated Features in LaTeX:
-- **Interactive ORCID Badge**: The official ORCID icon is displayed adjacent to the author's name. Hovering the mouse triggers a tooltip showing `ORCID: 0000-0002-...`, and clicking opens the verified URL (`https://orcid.org/...`).
-- **Zero-Overhead Performance**: The icon is drawn from a pre-rendered Type 1 vector file (`logos/orcid-icone.pdf`), compiling instantly without heavy packages like `academicons` or TikZ.
+- **Textual In-line ORCID Hyperlink & Full Parity**: The `[iD: 0000-...]` identifier is rendered as hyperlinked text linking directly to the verified profile (`https://orcid.org/...`), maintaining 100% parity between LaTeX and Word without graphic icons.
 - **Double-Blind Anonymization**: When `doubleblind` mode is enabled, author information is completely suppressed and replaced by an anonymous review notice.
 
 ---
@@ -563,7 +562,7 @@ This command automatically inserts invisible technical markers (`##init_bibliogr
 Overleaf imposes hard memory limits and compilation timeouts (typically 1–2 minutes on standard accounts). SBCArt has been specially optimized for Overleaf:
 
 1. **Mandatory Compiler**: Set the project compiler to **pdfLaTeX** (*Menu* $\rightarrow$ *Compiler* $\rightarrow$ *pdfLaTeX*). Do not select LuaLaTeX or XeLaTeX. pdfLaTeX with native Type 1 vector fonts compiles in under 1 second.
-2. **Optimized Vector Badges**: ORCID and contact badges use compact Type 1 vectors (`logos/orcid-icone.pdf`), avoiding slow TikZ-based macros that exhaust Overleaf memory.
+2. **Pure Typography Without Heavy Packages**: The template uses native Type 1 vector fonts and clean textual links, avoiding slow TikZ-based macros or extra images that exhaust Overleaf memory.
 3. **No Cyclic Warnings**: The class was audited to avoid cyclic reference warnings in Overleaf's `latexmk` daemon.
 4. **Submitting to Overleaf**:
    - Download the `latex/` folder from the repository;

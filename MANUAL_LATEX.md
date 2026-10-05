@@ -30,7 +30,6 @@ latex/
 ├── exemplo_SBCArt_2col.tex    # Exemplo em duas colunas (layout tradicional)
 ├── exemplo_SBCArt_doubleblind.tex # Exemplo para avaliação duplo-cega (anônimo)
 ├── logos/
-│   ├── orcid-icone.pdf        # Badge vetorial Type 1 do ORCID
 │   └── envelope.pdf           # Ícone de correspondência
 └── figuras/                   # Imagens e ilustrações em PDF ou PNG
     ├── page-layout.pdf

@@ -29,5 +29,5 @@ Esta pasta contém todos os arquivos necessários para redigir, compilar e subme
 - `exemplo_SBCArt_es.tex` — Exemplo oficial em espanhol;
 - `exemplo_SBCArt_2col.tex` — Exemplo em duas colunas;
 - `exemplo_SBCArt_doubleblind.tex` — Exemplo anônimo para avaliação duplo-cega;
-- `logos/` — Ícones vetoriais Type 1 do ORCID e contato;
+- `logos/` — Ícones vetoriais de correspondência;
 - `figuras/` — Ilustrações e diagramas de demonstração em alta resolução.
