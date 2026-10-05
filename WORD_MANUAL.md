@@ -1,0 +1,158 @@
+# Microsoft Word (.docx) Author Manual — SBCArt
+**Brazilian Computer Society (SBC)**  
+*Information Technology Directorate (DTI/SBC)*  
+
+---
+
+## 1. Overview and Architecture
+
+The **SBCArt** Microsoft Word templates provide researchers working in WYSIWYG environments with **100% aesthetic, structural, and digital accessibility parity** with the LaTeX version.
+
+Official templates are located in the `docx/` folder:
+
+| File | Editorial Purpose |
+| :--- | :--- |
+| **`docx/SBCArt.docx`** | Primary template: single column, in-line authors, Portuguese. |
+| **`docx/SBCArt_2col.docx`** | Two-column template: traditional layout with stacked affiliations. |
+| **`docx/SBCArt_doubleblind.docx`** | Anonymous template for double-blind peer review. |
+| **`docx/SBCArt_en.docx`** | English language template (single column). |
+| **`docx/SBCArt_es.docx`** | Spanish language template (single column). |
+
+Compatible with Microsoft Word 2016+, Microsoft 365, and LibreOffice Writer.
+
+---
+
+## 2. Fundamental Rule: Strict Use of Named Styles
+
+In accessible scientific document authoring, **manual formatting is strictly forbidden**:
+- ❌ **Do not highlight text to manually apply bold, font size, or color from the toolbar.**
+- ❌ **Do not hit Enter multiple times to create vertical whitespace or push headings to new pages.**
+- ❌ **Do not simulate tables with spaces or tab keys.**
+
+### Why This Is Essential
+The **JEMS3** submission platform and the official metadata extraction script (`tools/metadados-docx.py`) inspect the underlying OpenXML semantic structure. Manually styled text loses semantic tagging, preventing automated indexing and disrupting screen reader navigation (NVDA, JAWS, VoiceOver).
+
+---
+
+## 3. Pre-Defined SBCArt Styles Reference
+
+Format every document element **exclusively** with its corresponding style:
+
+| Document Element | Word Style | Visual & Semantic Details |
+| :--- | :--- | :--- |
+| **Article Title** | `SBCArt_Titulo` | 24pt bold, left-aligned. |
+| **Subtitle** | `SBCArt_Subtitulo` | 14pt, institutional gray `#6E6E6E`. |
+| **In-line Authors** | `SBCAfilLinear` | 9.5pt, pipe `\|` separators with `SBCLink` hyperlinked ORCID. |
+| **Abstract / Resumo** | `SBCArt_Resumo` | 10pt, 0.8 cm margin indent, justified. |
+| **Section Heading (Level 1)** | `SBCArt_Secao` | 16pt bold, numbered (1, 2, 3...). |
+| **Subsection (Level 2)** | `SBCArt_Subsecao` | 13pt bold, numbered (1.1, 1.2...). |
+| **Sub-subsection (Level 3)** | `SBCArt_Subsubsecao` | 11pt bold, numbered (1.1.1...). |
+| **Body Paragraph** | `SBCArt_Corpo` | 10.5pt, single line spacing, justified. |
+| **Figure / Table Caption** | `SBCArt_Legenda` | 9.5pt centered, above tables and below figures. |
+| **Algorithm / Pseudocode**| `SBCAlgoritmo` | 9pt monospace, shaded background, numbered lines. |
+| **Hyperlinks** | `SBCLink` | Institutional blue `#1051C1` with permanent underlining. |
+| **Bibliography Entry** | `SBCReferencia` | 9pt, left-aligned, 3pt space-after. |
+
+---
+
+## 4. Registering Authors in Word
+
+### 4.1 Single-Column Template (`SBCArt.docx` / `SBCArt_en.docx`)
+Authors flow in a continuous in-line paragraph under the subtitle, formatted with style `SBCAfilLinear`:
+
+> **João da Silva Exemplo** [iD: 0000-0002-1825-0097] [Universidade de Exemplo | joao@uniexemplo.edu.br | ORCID: 0000-0002-1825-0097]  
+> **Maria dos Santos Modelo** [iD: 0000-0001-5109-3700] [Instituto Modelo de Tecnologia | maria@instmodelo.org.br | ORCID: 0000-0001-5109-3700]
+
+### 4.2 Double-Blind Review Template (`SBCArt_doubleblind.docx`)
+Author details are replaced by the official anonymization notice:
+> `[Autores omitidos para avaliação double-blind]`
+
+---
+
+## 5. Accessible Figures and Images in Word
+
+### 5.1 Image Layout Positioning
+When inserting pictures (*Insert* $\rightarrow$ *Pictures*):
+1. Click the image layout options button;
+2. Select **In Line with Text**. **Never select floating modes like "Square", "Behind Text", or "In Front of Text"**, as they break linear assistive reading order.
+
+### 5.2 Mandatory Alternative Text
+Every image requires alternative text for screen reader users:
+1. Right-click the image;
+2. Select **Edit Alt Text...**;
+3. Write a thorough description of the graphic content;
+4. **Never check "Mark as decorative"** for scientific figures or diagrams.
+
+### 5.3 Multiple Side-by-Side Images
+1. Insert a **1-row, 2-column table**;
+2. Remove all table borders (*No Border*);
+3. Place one image in each cell;
+4. Set individual alt text on each image;
+5. Add the collective caption below the table formatted with `SBCArt_Legenda`.
+
+---
+
+## 6. Accessible Tables in Word
+
+### 6.1 Semantic Table Construction
+- Insert native tables (*Insert* $\rightarrow$ *Table*). **Never paste screenshots of tables**.
+- Make sure the top row contains bold header cells.
+
+### 6.2 Mandatory Setting: Repeat Header Rows
+1. Select the top table header row;
+2. Right-click $\rightarrow$ **Table Properties...**;
+3. In the **Row** tab, check **Repeat as header row at the top of each page**;
+4. Uncheck **Allow row to break across pages** for data rows.
+
+### 6.3 No Vertical Borders
+In accordance with SBC standards:
+- **Do not use vertical borders** in any table.
+- Use only horizontal borders at the top, bottom, and directly below the header row.
+
+---
+
+## 7. Mathematical Equations in Word
+
+1. Use **only** Word's native equation editor (*Insert* $\rightarrow$ *Equation* or `Alt + =`).
+2. The native editor saves math in OMML/MathML, which screen readers convert to phonetic speech.
+3. **Never paste equations as images**.
+
+---
+
+## 8. Accessible Hyperlinks in Word
+
+- ❌ **Forbidden:** Vague texts such as *"click here"*, *"link"*, or raw URLs in running text.
+- ✔️ **Required:** Meaningful anchor text describing destination content:
+  > *"Browse the complete catalog at the [SBC OpenLib (SOL)](https://sol.sbc.org.br)."*
+- Apply the `SBCLink` character style to every hyperlink.
+
+---
+
+## 9. Exporting PDF and Mandatory XMP Metadata Injection
+
+Word's built-in PDF export (especially on macOS) often drops structured XMP metadata and PDF/UA-1 tags.
+
+Therefore, for Word manuscripts, **running the post-processing script is mandatory**:
+
+### Step-by-Step Finalization:
+1. In Word, save your document as PDF:
+   - *File* $\rightarrow$ *Save As...* $\rightarrow$ *PDF*.
+2. Open terminal in the project root and run:
+   ```bash
+   python3 tools/metadados-docx.py docx/my_paper.docx docx/my_paper.pdf
+   ```
+3. This script parses Word styles, injects XMP title, author, abstract, and keyword metadata, and writes a compliant PDF/UA-ready document for **JEMS3**.
+
+---
+
+## 10. Pre-Submission Checklist for Word Authors
+
+- [ ] All paragraphs use official styles (`SBCArt_Titulo`, `SBCArt_Secao`, `SBCArt_Corpo`, etc.).
+- [ ] No image is floating (all configured as "In Line with Text").
+- [ ] All images have descriptive alternative text set in the "Edit Alt Text..." panel.
+- [ ] All tables have "Repeat as header row" enabled and contain no vertical lines.
+- [ ] All math equations were typed via native equation editor (`Alt + =`).
+- [ ] All links have descriptive anchor text and `SBCLink` style applied.
+- [ ] For double-blind submissions, `SBCArt_doubleblind.docx` was used with no author names.
+- [ ] The `tools/metadados-docx.py` script was executed on the exported PDF.
+- [ ] The resulting PDF passed automated validation via `python3 tools/a11y.py`.

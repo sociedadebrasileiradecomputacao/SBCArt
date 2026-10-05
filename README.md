@@ -15,6 +15,20 @@ Desenvolvido para modernizar a infraestrutura de publicação científica brasil
 
 O modelo atende integralmente às exigências da **Lei Brasileira de Inclusão da Pessoa com Deficiência (LBI — Lei Federal nº 13.146/2015)**, às diretrizes de acessibilidade digital da **SBC**, às normas técnicas brasileiras (**ABNT NBR 17225** e **ABNT NBR 9050**) e às normas internacionais (**W3C WCAG 2.2 Níveis AA/AAA**, **ISO 14289-1 PDF/UA-1**, **US Section 508** e **Norma Europeia EN 301 549**).
 
+### 📚 Escolha seu Formato e Consulte o Manual Dedicado
+
+Para facilitar a consulta dos autores conforme a ferramenta de preferência, os manuais estão separados por tecnologia e idioma:
+
+- **Para Autores LaTeX:**
+  - 🇧🇷 **[Manual do Autor para LaTeX (Português)](MANUAL_LATEX.md)** — Opções da classe, preâmbulo, Overleaf, figuras com hover, tabelas e equações.
+  - 🇺🇸 **[LaTeX Author Manual (English)](LATEX_MANUAL.md)** — Complete English guide for LaTeX authors.
+- **Para Autores Microsoft Word (.docx):**
+  - 🇧🇷 **[Manual do Autor para Word (Português)](MANUAL_WORD.md)** — Catálogo de estilos, texto alt em imagens, tabelas e injeção de metadados XMP.
+  - 🇺🇸 **[Microsoft Word Author Manual (English)](WORD_MANUAL.md)** — Complete English guide for Word authors.
+- **Manuais Gerais e Normas de Acessibilidade:**
+  - 🇧🇷 **[Manual Geral de Acessibilidade (Português)](MANUAL_DO_AUTOR.md)** — Diretrizes completas LBI, WCAG 2.2, PDF/UA-1 e checklist.
+  - 🇺🇸 **[Comprehensive Author Manual (English)](AUTHOR_MANUAL.md)** — Comprehensive guidelines, standards, and submission checklist.
+
 ---
 
 ## 2. Estrutura Modular de Diretórios
@@ -24,12 +38,17 @@ O repositório é rigorosamente organizado em pastas dedicadas, separando o ecos
 ```text
 sbc_template/
 ├── README.md                      # Manual completo de arquitetura, normas e referência técnica (este arquivo)
-├── MANUAL_DO_AUTOR.md             # Guia prático passo a passo de escrita científica acessível (Português)
-├── AUTHOR_MANUAL.md               # Step-by-step practical accessible scientific writing guide (English)
+├── MANUAL_LATEX.md                # Manual do autor dedicado ao LaTeX (Português)
+├── LATEX_MANUAL.md                # Dedicated LaTeX author manual (English)
+├── MANUAL_WORD.md                 # Manual do autor dedicado ao Microsoft Word (Português)
+├── WORD_MANUAL.md                 # Dedicated Microsoft Word author manual (English)
+├── MANUAL_DO_AUTOR.md             # Manual geral de acessibilidade e escrita científica (Português)
+├── AUTHOR_MANUAL.md               # Comprehensive accessibility & scientific writing manual (English)
 ├── build.sh                       # Script mestre de automação (compilação, geração DOCX e checagem a11y)
 ├── .gitignore                     # Filtros de exclusão para arquivos auxiliares e logs de compilação
 │
 ├── latex/                         # Infraestrutura completa do ecossistema LaTeX
+│   ├── README.md                  # Guia de início rápido na pasta LaTeX
 │   ├── SBCArt.cls                 # Classe principal do template SBCArt
 │   ├── bibliografia.bib           # Base bibliográfica de demonstração
 │   ├── sbc.bst                    # Estilo BibTeX oficial autor-data (ABNT / SBC padrão)
@@ -48,6 +67,7 @@ sbc_template/
 │       └── xkcd_552_correlation.png # Ilustração bitmap
 │
 ├── docx/                          # Modelos oficiais para Microsoft Word (.docx)
+│   ├── README.md                  # Guia de início rápido na pasta Word
 │   ├── SBCArt.docx                # Modelo principal (coluna simples, aberto, português)
 │   ├── SBCArt_2col.docx           # Modelo em duas colunas (layout tradicional)
 │   ├── SBCArt_doubleblind.docx    # Modelo anônimo para avaliação duplo-cega

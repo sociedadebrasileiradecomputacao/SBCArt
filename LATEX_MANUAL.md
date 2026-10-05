@@ -1,0 +1,334 @@
+# LaTeX Author Manual — SBCArt
+**Brazilian Computer Society (SBC)**  
+*Information Technology Directorate (DTI/SBC)*  
+
+---
+
+## 1. Overview and Architecture
+
+**SBCArt** for LaTeX is distributed through the official `SBCArt.cls` class. It has been engineered to comply with SBC editorial and digital accessibility regulations while ensuring maximum **usability** and **sub-second compilation speed**:
+
+- **Mandatory Engine:** **pdfLaTeX** (TeX Live 2023+ or standard Overleaf).
+- **Sub-Second Compilation (<1s):** Powered by native Type 1 vector fonts (`txfonts` / Nimbus), pre-rendered PDF vector badges, and streamlined macros. Prevents timeouts and memory exhaustion on free Overleaf tiers.
+- **Native Digital Accessibility (PDF/UA-1):** Seamless integration with `axessibility` (phonetic mathematical speech output), `hyperxmp` (XMP metadata schema), interactive image annotations with hover tooltips (`/TU`), and strict contrast ratios (WCAG 2.2 AA/AAA).
+
+---
+
+## 2. Directory Layout (`latex/`)
+
+```text
+latex/
+├── SBCArt.cls                 # Primary class file (DO NOT MODIFY)
+├── bibliografia.bib           # BibTeX bibliography database
+├── sbc.bst                    # Official author-date BibTeX style (SBC / ABNT)
+├── sbc-num.bst                # Official numerical BibTeX style
+├── exemplo_SBCArt.tex         # Portuguese canonical example (1 column, open review)
+├── exemplo_SBCArt_en.tex      # English official example
+├── exemplo_SBCArt_es.tex      # Spanish official example
+├── exemplo_SBCArt_2col.tex    # Two-column layout example
+├── exemplo_SBCArt_doubleblind.tex # Double-blind anonymous review example
+├── logos/
+│   ├── orcid-icone.pdf        # Pre-rendered Type 1 vector ORCID badge
+│   └── envelope.pdf           # Contact icon
+└── figuras/                   # High-resolution vector (PDF) or bitmap (PNG) graphics
+    ├── page-layout.pdf
+    ├── graph-functions.pdf
+    └── xkcd_552_correlation.png
+```
+
+---
+
+## 3. Class Options Matrix (`\documentclass`)
+
+Configure your manuscript directly in the document preamble:
+
+```latex
+\documentclass[<options>]{SBCArt}
+```
+
+The class supports equivalent options in **English** and **Portuguese**:
+
+| Setting | English Options | Portuguese Options | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| **Columns** | `onecolumn`, `singlecolumn` | `umacoluna` | **Yes** | Single-column format (17.5 cm width). Recommended for accessibility and screen reading. |
+| | `twocolumn` | `duascolunas` | No | Classic two-column format (8.0 cm columns, 0.8 cm gutter). |
+| **Review** | `singleblind`, `notblind` | `aberto` | **Yes** | Open review with author names, affiliations, ORCIDs, and funding visible. |
+| | `doubleblind`, `blind`, `anonymous` | `duplocego`, `anonimo` | No | Anonymous review. Suppresses names, emails, ORCID badges, and funding statements. |
+| **Language** | `english` | `ingles` | No | English labels and hyphenation ("Abstract", "Table", etc.). |
+| | `portuguese`, `brazilian` | `portugues` | **Yes** | Portuguese labels and hyphenation ("Resumo", "Tabela", etc.). |
+| | `spanish` | `espanhol` | No | Spanish labels and hyphenation ("Resumen", "Tabla", etc.). |
+| **Typography**| `sans` | `semserifa` | **Yes** | Sans-serif family (Nimbus Sans / Arial). Optimal for screen legibility. |
+| | `serif` | `comserifa` | No | Serif family (Nimbus Roman / Times New Roman). |
+| **Authorship**| `authorsRunIn` | `autoresEmLinha` | **Yes** (1 col)| Continuous in-line authors, affiliations, and ORCID badges. |
+| | `authorsTraditional` | `autoresTradicional` | **Yes** (2 cols)| Grouped author names with stacked superscript-indexed affiliations. |
+| **Page Numbers**| `pagenumbers` | `numeropaginas` | No | Enables page numbers in footers for draft reviews. |
+| **Links** | `colorlinks` | `linkscomcor` | **Yes** | Links in institutional blue `#1051C1` with permanent underlining. |
+
+---
+
+## 4. Preamble: Title, Authors, Institutions, and Metadata
+
+### 4.1 Title and Translated Title
+```latex
+\title{SBCArt: Guidelines and Manual for the New Official SBC Article Template}
+\translatedtitle{SBCArt: Diretrizes e Manual do Novo Modelo Oficial de Artigos da SBC}
+
+% Running headers:
+\shorttitle{SBCArt Template Manual} % or \titulocurto{...}
+\shortauthor{Example et al. (2026)} % or \autorcurto{...}
+```
+
+### 4.2 In-line Author Registration
+In single-column mode, register each author individually:
+
+```latex
+\author
+  {
+    first=João,
+    middle=da Silva,
+    last=Exemplo,
+    email=joao@uniexemplo.edu.br,
+    institution={UniExemplo,IMT},
+    country=Brazil,
+    orcid=0000-0002-1825-0097,
+  }
+
+\author
+  {
+    first=Maria,
+    middle=dos Santos,
+    last=Modelo,
+    email=maria@instmodelo.org.br,
+    institution={IMT},
+    country=Brazil,
+    orcid=0000-0001-5109-3700,
+  }
+
+% Institutional mappings and physical addresses:
+\institution{UniExemplo}{Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brazil}
+\institution{IMT}{Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brazil}
+```
+
+### 4.3 Publication Metadata for JEMS3 and SBC OpenLib (SOL)
+```latex
+\metadata
+  {
+    publicationTitle={Brazilian Symposium on Computing (SBC 2026)},
+    publicationAcronym={SBC 2026},
+    idjems={12345},
+    publicationYear=2026,
+    bibstyle=sbc, % 'sbc' (author-date) or 'sbc-num' (numerical)
+  }
+```
+
+---
+
+## 5. Abstract, Resumo, and Keywords
+
+Declare in the preamble:
+
+```latex
+\abstract{This paper presents the digital accessibility scientific guidelines...}
+\keywords{SBCArt \sep Digital Accessibility \sep PDF/UA \sep JEMS3}
+
+\resumo{Este artigo apresenta as diretrizes de escrita científica acessível...}
+\palavraschave{SBCArt \sep Acessibilidade Digital \sep PDF/UA \sep JEMS3}
+```
+
+---
+
+## 6. Accessible Figures
+
+The `SBCArt.cls` class **mandates** meaningful alternative text for all figures. Figures without descriptions will trigger compile errors.
+
+### 6.1 Basic Figure with Hover Tooltip
+`\accessiblefigure` automatically injects a PDF `/TU` tooltip visible when hovering over the image in supported PDF viewers:
+
+```latex
+\begin{figure}[htbp]
+  \centering
+  \accessiblefigure
+    {Block diagram illustrating three tiers: ingestion, distributed processing with load balancing, and persistence in relational storage.}
+    {width=0.85\linewidth}
+    {figuras/my_graphic}
+  \caption{Modular architecture of proposed system (hover mouse to inspect alt text).}
+  \label{fig:architecture}
+\end{figure}
+```
+
+### 6.2 Aspect Ratio and Constrained Height
+```latex
+\accessiblefigure{Descriptive text}{width=0.8\linewidth, height=8cm, keepaspectratio}{figuras/flow}
+```
+
+### 6.3 Side-by-Side Subfigures (with `minipage`)
+The `minipage` approach is the most stable and lightweight choice for Overleaf:
+
+```latex
+\begin{figure}[htbp]
+  \centering
+  % First subfigure (48% width)
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \accessiblefigure{Scatter plot of Algorithm A showing rapid convergence in 50 iterations.}{width=\linewidth}{figuras/plot_a}
+    \caption*{(a) Algorithm A Performance}
+    \label{fig:sub_a}
+  \end{minipage}
+  \hfill
+  % Second subfigure (48% width)
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \accessiblefigure{Scatter plot of Algorithm B showing transient oscillations before stabilizing at 120 iterations.}{width=\linewidth}{figuras/plot_b}
+    \caption*{(b) Algorithm B Performance}
+    \label{fig:sub_b}
+  \end{minipage}
+  \caption{Experimental comparison: (a) rapid convergence of A; (b) transient oscillations of B.}
+  \label{fig:comparison}
+\end{figure}
+```
+
+### 6.4 Double-Column Floats
+In two-column mode, use `figure*` to span across both columns:
+```latex
+\begin{figure*}[t]
+  \centering
+  \accessiblefigure{Wide view of deep neural network architecture.}{width=0.9\textwidth}{figuras/wide_network}
+  \caption{Complete neural network pipeline.}
+  \label{fig:pipeline}
+\end{figure*}
+```
+
+---
+
+## 7. Accessible Tables
+
+### 7.1 Accessibility Rules
+- Use clean horizontal rules (`booktabs`): `\toprule`, `\midrule`, and `\bottomrule`.
+- **Never use vertical lines `|`** in column alignments (use `{llr}`, never `{|l|l|r|}`).
+- Right-align numerical data (`r`).
+
+### 7.2 Full-Width Table with Auto-Wrapping (`tabularx`)
+```latex
+% In preamble: \usepackage{tabularx}
+\begin{table}[htbp]
+  \caption{Functional comparison of evaluated architectures.}
+  \label{tab:functional}
+  \centering
+  \begin{tabularx}{\linewidth}{lXrr}
+    \toprule
+    \textbf{Approach} & \textbf{Accessibility Mechanism Description} & \textbf{Complexity} & \textbf{Score} \\
+    \midrule
+    Legacy            & Detached numerical footnotes with distant references. & $O(n^2)$ & 4.2 \\
+    SBCArt In-Line    & Authors, institutions, and ORCIDs in continuous flow. & $O(n)$   & 9.8 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+```
+
+### 7.3 Resizing with `adjustbox`
+```latex
+% In preamble: \usepackage{adjustbox}
+\begin{table}[htbp]
+  \caption{Consolidated latency benchmark matrix.}
+  \label{tab:benchmark}
+  \centering
+  \begin{adjustbox}{width=\linewidth}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Scenario} & \textbf{T1} & \textbf{T2} & \textbf{T3} & \textbf{T4} & \textbf{T5} & \textbf{Mean} \\
+    \midrule
+    Alpha & 12.3 & 14.1 & 11.8 & 12.0 & 13.5 & 12.74 \\
+    Beta  & 45.0 & 42.8 & 44.1 & 43.9 & 46.2 & 44.40 \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+```
+
+---
+
+## 8. Pseudocode and Algorithms
+
+```latex
+\begin{algorithm}[htbp]
+  \caption{Breadth-First Search with Predecessors (BFS)}\label{alg:bfs}
+  \begin{algorithmic}[1]
+    \Require Graph $G = (V, E)$, root vertex $s \in V$
+    \Ensure Distance array $d$ and predecessor tree $\pi$
+    \Statex \Comment{\emph{Initialization}}
+    \ForAll{$v \in V \setminus \{s\}$}
+      \State $d[v] \gets \infty$, $\pi[v] \gets \text{NIL}$
+    \EndFor
+    \State $d[s] \gets 0$, $\pi[s] \gets \text{NIL}$
+    \State $Q \gets \text{empty queue}$; \Call{Enqueue}{$Q, s$}
+    \While{$Q \neq \emptyset$}
+      \State $u \gets$ \Call{Dequeue}{$Q$}
+      \ForAll{neighbor $v \in \text{Adj}[u]$}
+        \If{$d[v] = \infty$}
+          \State $d[v] \gets d[u] + 1$
+          \State $\pi[v] \gets u$
+          \State \Call{Enqueue}{$Q, v$}
+        \EndIf
+      \EndFor
+    \EndWhile
+    \State \Return $d, \pi$
+  \end{algorithmic}
+\end{algorithm}
+```
+
+---
+
+## 9. Accessible Hyperlinks and URLs
+
+- ❌ **Forbidden:** Vague texts such as *"click here"*, *"link"*, or raw URLs in sentences.
+- ✔️ **Required:** Explicit descriptive anchor text:
+  ```latex
+  Full proceedings are accessible via the \href{https://sol.sbc.org.br}{SBC OpenLib (SOL)}.
+  ```
+- Long URLs in footnotes:
+  ```latex
+  \footnote{Available in the repository: \url{https://sol.sbc.org.br/index.php/anais}}
+  ```
+
+---
+
+## 10. End-Matter, Appendices, and References
+
+### 10.1 CRediT Statements and Funding
+```latex
+\authorcontributions{J.S.E. conceived the methodology. M.S.M. conducted experiments.}
+\acknowledgements{We thank the reviewers for valuable feedback.}
+\funding{Funded by CAPES (Code 001) and CNPq.}
+\dataavailability{Replication artifacts are deposited on Zenodo.}
+```
+> Under `doubleblind` mode, `\acknowledgements` and `\funding` are **automatically hidden**.
+
+### 10.2 Appendices and Annexes
+```latex
+% Appendices (authored by the researchers):
+\appendix % or \apendice
+\section{Extended Mathematical Proofs}
+...
+
+% Annexes (third-party or official instruments):
+\anexo
+\section{Institutional Review Board Approval}
+...
+```
+
+### 10.3 Bibliography
+- **In-text Author Citation:** `\textcite{key}` $\rightarrow$ `Silva et al. (2026)`
+- **Parenthetical Citation:** `\cite{key}` $\rightarrow$ `(Silva et al., 2026)`
+- **Print References:**
+  ```latex
+  \SBCprintbibliography
+  ```
+
+---
+
+## 11. Overleaf Quickstart
+
+1. Compress the `latex/` folder into a `.zip` archive.
+2. In Overleaf, click **New Project** $\rightarrow$ **Upload Project**.
+3. Select **pdfLaTeX** as Compiler (*Menu* $\rightarrow$ *Compiler* $\rightarrow$ *pdfLaTeX*). **Do not use LuaLaTeX or XeLaTeX**.
+4. Click **Recompile**.
