@@ -24,7 +24,8 @@ O repositório é rigorosamente organizado em pastas dedicadas, separando o ecos
 ```text
 sbc_template/
 ├── README.md                      # Manual completo de arquitetura, normas e referência técnica (este arquivo)
-├── MANUAL_DO_AUTOR.md             # Guia prático passo a passo de escrita científica acessível e checklist
+├── MANUAL_DO_AUTOR.md             # Guia prático passo a passo de escrita científica acessível (Português)
+├── AUTHOR_MANUAL.md               # Step-by-step practical accessible scientific writing guide (English)
 ├── build.sh                       # Script mestre de automação (compilação, geração DOCX e checagem a11y)
 ├── .gitignore                     # Filtros de exclusão para arquivos auxiliares e logs de compilação
 │
@@ -139,17 +140,18 @@ Cada autor possui seu identificador ORCID registrado no preâmbulo:
 ```latex
 \author
   {
-    first=José,
-    last=Viterbo,
-    email=viterbo@ic.uff.br,
-    institution={UFF,SBC},
+    first=João,
+    middle=da Silva,
+    last=Exemplo,
+    email=joao@uniexemplo.edu.br,
+    institution={UniExemplo,IMT},
     country=Brasil,
-    orcid=0000-0002-0339-6624,
+    orcid=0000-0002-1825-0097,
   }
 ```
 - **Desempenho Zero-Overhead**: O ícone do ORCID é embutido a partir de vetor pré-renderizado Type 1 (`logos/orcid-icone.pdf`), dispensando pacotes pesados como `academicons` ou compilações TikZ lentas;
 - **Interatividade**: O ícone é renderizado como link clicável direto para o perfil do autor (`https://orcid.org/...`);
-- **Anotação de Tooltip**: Ao posicionar o cursor sobre o ícone do ORCID, um tooltip exibe a mensagem `ORCID: 0000-0002-0339-6624`.
+- **Anotação de Tooltip**: Ao posicionar o cursor sobre o ícone do ORCID, um tooltip exibe a mensagem `ORCID: 0000-0002-1825-0097`.
 
 ### 5.3 Cores e Contraste Tipográfico Rigoroso
 Todas as cores do SBCArt foram calibradas e verificadas por analisadores fotométricos de contraste sobre fundo branco:

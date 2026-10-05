@@ -37,7 +37,9 @@
 \@sbcart@twocolumnfalse
 \DeclareOption{onecolumn}{\@sbcart@twocolumnfalse}
 \DeclareOption{singlecolumn}{\@sbcart@twocolumnfalse}
+\DeclareOption{umacoluna}{\@sbcart@twocolumnfalse}
 \DeclareOption{twocolumn}{\@sbcart@twocolumntrue}
+\DeclareOption{duascolunas}{\@sbcart@twocolumntrue}
 \DeclareOption{1col}{\@sbcart@twocolumnfalse}
 \DeclareOption{2col}{\@sbcart@twocolumntrue}
 
@@ -46,9 +48,13 @@
 \@sbcart@doubleblindfalse
 \DeclareOption{singleblind}{\@sbcart@doubleblindfalse}
 \DeclareOption{notblind}{\@sbcart@doubleblindfalse}
+\DeclareOption{revisaoaberta}{\@sbcart@doubleblindfalse}
+\DeclareOption{aberto}{\@sbcart@doubleblindfalse}
 \DeclareOption{doubleblind}{\@sbcart@doubleblindtrue}
 \DeclareOption{blind}{\@sbcart@doubleblindtrue}
 \DeclareOption{anonymous}{\@sbcart@doubleblindtrue}
+\DeclareOption{duplocego}{\@sbcart@doubleblindtrue}
+\DeclareOption{anonimo}{\@sbcart@doubleblindtrue}
 
 %% --- 3. Idioma: portuguese (padrão) vs. english vs. spanish ---
 \newif\if@sbcart@english
@@ -56,35 +62,48 @@
 \@sbcart@englishfalse
 \@sbcart@spanishfalse
 \DeclareOption{portuguese}{\@sbcart@englishfalse\@sbcart@spanishfalse}
+\DeclareOption{portugues}{\@sbcart@englishfalse\@sbcart@spanishfalse}
 \DeclareOption{brazilian}{\@sbcart@englishfalse\@sbcart@spanishfalse}
 \DeclareOption{english}{\@sbcart@englishtrue\@sbcart@spanishfalse}
+\DeclareOption{ingles}{\@sbcart@englishtrue\@sbcart@spanishfalse}
 \DeclareOption{spanish}{\@sbcart@englishfalse\@sbcart@spanishtrue}
+\DeclareOption{espanhol}{\@sbcart@englishfalse\@sbcart@spanishtrue}
 
 %% --- 4. Tipografia: sans (padrão de acessibilidade) vs. serif ---
 \newif\if@sbcart@sans
 \@sbcart@sanstrue
 \DeclareOption{sans}{\@sbcart@sanstrue}
+\DeclareOption{sansserif}{\@sbcart@sanstrue}
+\DeclareOption{semserifa}{\@sbcart@sanstrue}
 \DeclareOption{serif}{\@sbcart@sansfalse}
+\DeclareOption{comserifa}{\@sbcart@sansfalse}
 
 %% --- 5. Numeração de páginas (desligada por padrão) ---
 \newif\if@sbcart@numeropaginas
 \@sbcart@numeropaginasfalse
 \DeclareOption{numeropaginas}{\@sbcart@numeropaginastrue}
+\DeclareOption{numeracaopaginas}{\@sbcart@numeropaginastrue}
 \DeclareOption{pagenumbers}{\@sbcart@numeropaginastrue}
+\DeclareOption{semnumeropaginas}{\@sbcart@numeropaginasfalse}
+\DeclareOption{nopagenumbers}{\@sbcart@numeropaginasfalse}
 
 %% --- 6. Cores nos links ---
 \newif\if@sbcart@colorlinks
 \@sbcart@colorlinkstrue
 \DeclareOption{colorlinks}{\@sbcart@colorlinkstrue}
+\DeclareOption{linkscomcor}{\@sbcart@colorlinkstrue}
 \DeclareOption{nocolorlinks}{\@sbcart@colorlinksfalse}
+\DeclareOption{semlinkscomcor}{\@sbcart@colorlinksfalse}
 
 %% --- 7. Disposição de Autores (compatibilidade linear e clássica) ---
 \newif\if@sbcart@authorsrunin
 \newif\if@sbcart@authorsruninset
 \@sbcart@authorsruninsetfalse
 \DeclareOption{authorsRunIn}{\@sbcart@authorsrunintrue\@sbcart@authorsruninsettrue}
-\DeclareOption{authorsTraditional}{\@sbcart@authorsruninfalse\@sbcart@authorsruninsettrue}
+\DeclareOption{autoresEmLinha}{\@sbcart@authorsrunintrue\@sbcart@authorsruninsettrue}
 \DeclareOption{authorsInParagraph}{\@sbcart@authorsrunintrue\@sbcart@authorsruninsettrue}
+\DeclareOption{authorsTraditional}{\@sbcart@authorsruninfalse\@sbcart@authorsruninsettrue}
+\DeclareOption{autoresTradicional}{\@sbcart@authorsruninfalse\@sbcart@authorsruninsettrue}
 \DeclareOption{institutionsInBlock}{}
 \DeclareOption{institutionsInFootnotes}{}
 \DeclareOption{institutionsAtEnd}{}
@@ -261,6 +280,19 @@
 %% \sbcimage[opções]{arquivo}{descrição} — Equivalente direto e compatível com manual original
 \NewDocumentCommand{\sbcimage}{ O{} m m }{%
   \figuraacessivel{#3}{#1}{#2}%
+}
+
+%% Versão em português de \sbcimage
+\NewDocumentCommand{\sbcfigura}{ O{} m m }{%
+  \sbcimage[#1]{#2}{#3}%
+}
+
+%% Versão em inglês de \figuraacessivel
+\NewDocumentCommand{\accessiblefigure}{ m O{} m }{%
+  \figuraacessivel{#1}{#2}{#3}%
+}
+\NewDocumentCommand{\accessibleimage}{ m O{} m }{%
+  \figuraacessivel{#1}{#2}{#3}%
 }
 
 %% Configuração acessível para listagens de código (listings)
@@ -485,8 +517,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newcommand*{\@sbc@shorttitle}{}
 \newcommand*{\shorttitle}[1]{\gdef\@sbc@shorttitle{#1}}
+\newcommand*{\titulocurto}[1]{\shorttitle{#1}}
 \newcommand*{\@sbc@shortauthor}{}
 \newcommand*{\shortauthor}[1]{\gdef\@sbc@shortauthor{#1}}
+\newcommand*{\autorcurto}[1]{\shortauthor{#1}}
 \newcommand*{\@sbc@limpa}{\let\\\space \let\thanks\@gobble}
 \newcommand*{\@sbc@numero}{\if@sbcart@numeropaginas\thepage\fi}
 
@@ -548,31 +582,70 @@
 \tl_new:N \l__sbc_pubyear_tl
 \tl_new:N \l__sbc_bibstyle_tl
 \tl_new:N \l__sbc_idjems_tl
+\tl_new:N \l__sbc_doi_tl
+\tl_new:N \l__sbc_volume_tl
+\tl_new:N \l__sbc_issue_tl
+\tl_new:N \l__sbc_firstpage_tl
+\tl_new:N \l__sbc_lastpage_tl
+\tl_new:N \l__sbc_publisher_tl
+\tl_new:N \l__sbc_city_tl
 
 \tl_new:N \l__sbc_category_tl
 \bool_new:N \l__sbc_authorcopyright_bool
 
 \keys_define:nn { sbc / metadata }
   {
+    doi                .tl_set:N = \l__sbc_doi_tl,
+    pubtitle           .tl_set:N = \l__sbc_pubname_tl,
     publicationTitle   .tl_set:N = \l__sbc_pubname_tl,
     pubname            .tl_set:N = \l__sbc_pubname_tl,
+    titulopublicacao   .tl_set:N = \l__sbc_pubname_tl,
+    pubacronym         .tl_set:N = \l__sbc_pubacron_tl,
     publicationAcronym .tl_set:N = \l__sbc_pubacron_tl,
     pubacron           .tl_set:N = \l__sbc_pubacron_tl,
+    siglapublicacao    .tl_set:N = \l__sbc_pubacron_tl,
+    year               .tl_set:N = \l__sbc_pubyear_tl,
     publicationYear    .tl_set:N = \l__sbc_pubyear_tl,
     copyrightyear      .tl_set:N = \l__sbc_pubyear_tl,
+    ano                .tl_set:N = \l__sbc_pubyear_tl,
+    volume             .tl_set:N = \l__sbc_volume_tl,
+    issue              .tl_set:N = \l__sbc_issue_tl,
+    fasciculo          .tl_set:N = \l__sbc_issue_tl,
+    numero             .tl_set:N = \l__sbc_issue_tl,
+    firstpage          .tl_set:N = \l__sbc_firstpage_tl,
+    primeirapagina     .tl_set:N = \l__sbc_firstpage_tl,
+    lastpage           .tl_set:N = \l__sbc_lastpage_tl,
+    ultimapagina       .tl_set:N = \l__sbc_lastpage_tl,
+    publisher          .tl_set:N = \l__sbc_publisher_tl,
+    editora            .tl_set:N = \l__sbc_publisher_tl,
+    city               .tl_set:N = \l__sbc_city_tl,
+    cidade             .tl_set:N = \l__sbc_city_tl,
     category           .tl_set:N = \l__sbc_category_tl,
+    categoria          .tl_set:N = \l__sbc_category_tl,
     bibstyle           .tl_set:N = \l__sbc_bibstyle_tl,
+    estilobib          .tl_set:N = \l__sbc_bibstyle_tl,
+    estilobibliografia .tl_set:N = \l__sbc_bibstyle_tl,
     idjems             .tl_set:N = \l__sbc_idjems_tl,
     authorcopyright    .bool_set:N = \l__sbc_authorcopyright_bool,
+    direitosautor      .bool_set:N = \l__sbc_authorcopyright_bool,
+    direitosautorais   .bool_set:N = \l__sbc_authorcopyright_bool,
   }
 
 \NewDocumentCommand \metadata { m }
   { \keys_set:nn { sbc / metadata } {#1} }
 \@onlypreamble \metadata
 
+\NewDocumentCommand \metadados { m }
+  { \keys_set:nn { sbc / metadata } {#1} }
+\@onlypreamble \metadados
+
 \NewDocumentCommand \institution { m m }
   { \prop_gput:Nnn \g__sbc_inst_prop {#1} {#2} }
 \@onlypreamble \institution
+
+\NewDocumentCommand \instituicao { m m }
+  { \prop_gput:Nnn \g__sbc_inst_prop {#1} {#2} }
+\@onlypreamble \instituicao
 
 \cs_new_protected:Npn \__sbc_inst_use:n #1
   {
@@ -590,20 +663,35 @@
   {
     first          .tl_set:N = \l__sbc_first_tl,
     firstName      .tl_set:N = \l__sbc_first_tl,
+    primeiro       .tl_set:N = \l__sbc_first_tl,
+    primeiroNome   .tl_set:N = \l__sbc_first_tl,
     middle         .tl_set:N = \l__sbc_middle_tl,
     middleName     .tl_set:N = \l__sbc_middle_tl,
+    meio           .tl_set:N = \l__sbc_middle_tl,
+    nomeDoMeio     .tl_set:N = \l__sbc_middle_tl,
     last           .tl_set:N = \l__sbc_last_tl,
     lastName       .tl_set:N = \l__sbc_last_tl,
+    ultimo         .tl_set:N = \l__sbc_last_tl,
+    ultimoNome     .tl_set:N = \l__sbc_last_tl,
+    sobrenome      .tl_set:N = \l__sbc_last_tl,
     email          .tl_set:N = \l__sbc_email_tl,
     orcid          .tl_set:N = \l__sbc_orcid_tl,
     country        .tl_set:N = \l__sbc_country_tl,
+    pais           .tl_set:N = \l__sbc_country_tl,
     institution    .clist_set:N = \l__sbc_instid_clist,
     institutionID  .clist_set:N = \l__sbc_instid_clist,
+    instituicao    .clist_set:N = \l__sbc_instid_clist,
+    instituicaoID  .clist_set:N = \l__sbc_instid_clist,
+    inst           .clist_set:N = \l__sbc_instid_clist,
   }
 
 \RenewDocumentCommand \author { m }
   { \seq_gput_right:Nn \g__sbc_authors_seq {#1} }
 \@onlypreamble \author
+
+\NewDocumentCommand \autor { m }
+  { \seq_gput_right:Nn \g__sbc_authors_seq {#1} }
+\@onlypreamble \autor
 
 \cs_new_protected:Npn \__sbc_author_read:n #1
   {
@@ -758,8 +846,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newcommand*{\@sbc@translatedtitle}{}
 \newcommand*{\translatedtitle}[1]{\gdef\@sbc@translatedtitle{#1}}
+\newcommand*{\titulotraduzido}[1]{\translatedtitle{#1}}
 \newcommand*{\@sbc@extraaffil}{}
 \newcommand{\extraAffiliationsLast}[1]{\gdef\@sbc@extraaffil{#1}}
+\newcommand{\afiliacoesadicionais}[1]{\extraAffiliationsLast{#1}}
+\newcommand{\afiliacoesExtrasFim}[1]{\extraAffiliationsLast{#1}}
 
 \ExplSyntaxOn
 \tl_new:N \l__sbc_mainlanguagetitle_tl
@@ -767,7 +858,9 @@
 \keys_define:nn { sbc / title }
   {
     mainlanguagetitle .tl_set:N = \l__sbc_mainlanguagetitle_tl,
+    tituloprincipal   .tl_set:N = \l__sbc_mainlanguagetitle_tl,
     translatedtitle   .tl_set:N = \l__sbc_translatetitle_tl,
+    titulotraduzido   .tl_set:N = \l__sbc_translatetitle_tl,
   }
 
 \RenewDocumentCommand \title { m }
@@ -780,9 +873,21 @@
           { \tl_gset_eq:NN \@sbc@translatedtitle \l__sbc_translatetitle_tl }
       }
       {
-        \gdef\@title{#1}
+        \tl_if_in:nnTF {#1} { tituloprincipal }
+          {
+            \keys_set:nn { sbc / title } {#1}
+            \tl_gset_eq:NN \@title \l__sbc_mainlanguagetitle_tl
+            \tl_if_empty:NF \l__sbc_translatetitle_tl
+              { \tl_gset_eq:NN \@sbc@translatedtitle \l__sbc_translatetitle_tl }
+          }
+          {
+            \gdef\@title{#1}
+          }
       }
   }
+
+\NewDocumentCommand \titulo { m }
+  { \title{#1} }
 \ExplSyntaxOff
 
 \newlength{\sbc@afterTitle}      \setlength{\sbc@afterTitle}{6pt}
@@ -1082,14 +1187,39 @@
 \newcommand*{\@sbc@decl@authors}{}
 
 \newcommand{\contributeinfo}[1]{\gdef\@sbc@decl@contrib{#1}}
+\newcommand{\authorcontributions}[1]{\gdef\@sbc@decl@contrib{#1}}
+\newcommand{\contribuicoes}[1]{\gdef\@sbc@decl@contrib{#1}}
+\newcommand{\contribuciones}[1]{\gdef\@sbc@decl@contrib{#1}}
+
 \newcommand{\acknowledgements}[1]{\gdef\@sbc@decl@acks{#1}}
+\newcommand{\agradecimentos}[1]{\gdef\@sbc@decl@acks{#1}}
+\newcommand{\agradecimientos}[1]{\gdef\@sbc@decl@acks{#1}}
+
 \newcommand{\funding}[1]{\gdef\@sbc@decl@funding{#1}}
+\newcommand{\financiamento}[1]{\gdef\@sbc@decl@funding{#1}}
+\newcommand{\financiamiento}[1]{\gdef\@sbc@decl@funding{#1}}
+
 \newcommand{\datainfo}[1]{\gdef\@sbc@decl@data{#1}}
+\newcommand{\dataavailability}[1]{\gdef\@sbc@decl@data{#1}}
+\newcommand{\disponibilidadedados}[1]{\gdef\@sbc@decl@data{#1}}
+\newcommand{\dados}[1]{\gdef\@sbc@decl@data{#1}}
+\newcommand{\datos}[1]{\gdef\@sbc@decl@data{#1}}
+
 \newcommand{\furtherinfo}[1]{\gdef\@sbc@decl@further{#1}}
+\newcommand{\informacoesadicionais}[1]{\gdef\@sbc@decl@further{#1}}
+\newcommand{\informacionesadicionales}[1]{\gdef\@sbc@decl@further{#1}}
+
 \newcommand{\aboutauthors}[1]{\gdef\@sbc@decl@authors{#1}}
-\@onlypreamble\contributeinfo  \@onlypreamble\acknowledgements
-\@onlypreamble\funding         \@onlypreamble\datainfo
-\@onlypreamble\furtherinfo     \@onlypreamble\aboutauthors
+\newcommand{\sobreosautores}[1]{\gdef\@sbc@decl@authors{#1}}
+\newcommand{\sobrelosautores}[1]{\gdef\@sbc@decl@authors{#1}}
+
+\@onlypreamble\contributeinfo      \@onlypreamble\authorcontributions
+\@onlypreamble\contribuicoes       \@onlypreamble\contribuciones
+\@onlypreamble\acknowledgements   \@onlypreamble\agradecimentos   \@onlypreamble\agradecimientos
+\@onlypreamble\funding            \@onlypreamble\financiamento    \@onlypreamble\financiamiento
+\@onlypreamble\datainfo           \@onlypreamble\dataavailability \@onlypreamble\disponibilidadedados \@onlypreamble\dados \@onlypreamble\datos
+\@onlypreamble\furtherinfo        \@onlypreamble\informacoesadicionais \@onlypreamble\informacionesadicionales
+\@onlypreamble\aboutauthors       \@onlypreamble\sobreosautores   \@onlypreamble\sobrelosautores
 
 \if@sbcart@english
   \newcommand*{\declname}{Complementary declarations}
@@ -1206,9 +1336,13 @@
 \NewDocumentCommand{\SBCprintbibliography}{ O{bibliografia} }{%
   \bibliography{#1}%
 }
+\NewDocumentCommand{\SBCimprimirbibliografia}{ O{bibliografia} }{%
+  \SBCprintbibliography[#1]%
+}
 
 %% Macro de citação com autor no texto
 \providecommand{\citeonline}[1]{\cite{#1}}
+\providecommand{\textcite}[1]{\citeonline{#1}}
 
 \renewcommand\@openbib@code{%
   \setlength{\labelwidth}{5pt}%

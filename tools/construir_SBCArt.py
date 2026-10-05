@@ -1008,7 +1008,7 @@ CORE = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
  xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:title>{TITULO}</dc:title>
-<dc:creator>José Viterbo; Nelson Silva Lago; Raphael Malinski Vieira; Lisandro Granville</dc:creator>
+<dc:creator>João da Silva Exemplo; Maria dos Santos Modelo; Carlos Eduardo Fictício; Ana Paula Demonstrativa</dc:creator>
 </cp:coreProperties>'''
 
 

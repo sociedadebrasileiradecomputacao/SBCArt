@@ -23,44 +23,44 @@ TITULO_EN = "How to use the SBC template for papers published in the SBC OpenLib
 SHORTTITLE = "Como usar o modelo da SBC"
 # usado pelo modelo em inglês, no cabeçalho das páginas 2 em diante
 SHORTTITLE_EN = "How to use the SBC template"
-SHORTAUTHOR = "Viterbo et al. 2026"
+SHORTAUTHOR = "Exemplo et al. 2026"
 
-AUTORES = [("José Viterbo", "1,2"), ("Nelson Silva Lago", "3"),
-           ("Raphael Malinski Vieira", "4"), ("Lisandro Granville", "4,2")]
+AUTORES = [("João da Silva Exemplo", "1,2"), ("Maria dos Santos Modelo", "2"),
+           ("Carlos Eduardo Fictício", "3"), ("Ana Paula Demonstrativa", "4")]
 AUTORES_DETALHADOS = [
     {
-        "nome": "José Viterbo",
+        "nome": "João da Silva Exemplo",
         "marca": "1,2",
-        "inst": "Universidade Federal Fluminense, Sociedade Brasileira de Computação",
-        "email": "viterbo@ic.uff.br",
-        "orcid": "0000-0002-0339-6624",
+        "inst": "Universidade de Exemplo, Instituto Modelo de Tecnologia",
+        "email": "joao@uniexemplo.edu.br",
+        "orcid": "0000-0002-1825-0097",
     },
     {
-        "nome": "Nelson Silva Lago",
+        "nome": "Maria dos Santos Modelo",
+        "marca": "2",
+        "inst": "Instituto Modelo de Tecnologia",
+        "email": "maria@instmodelo.org.br",
+        "orcid": "0000-0001-5109-3700",
+    },
+    {
+        "nome": "Carlos Eduardo Fictício",
         "marca": "3",
-        "inst": "Universidade de São Paulo",
-        "email": "lago@ime.usp.br",
-        "orcid": "0000-0002-4306-8078",
+        "inst": "Faculdade Fictícia de Computação",
+        "email": "carlos@facficticia.edu.br",
+        "orcid": "0000-0002-1694-233X",
     },
     {
-        "nome": "Raphael Malinski Vieira",
+        "nome": "Ana Paula Demonstrativa",
         "marca": "4",
-        "inst": "Universidade Federal do Rio Grande do Sul",
-        "email": "rmvieira@inf.ufrgs.br",
-        "orcid": "0009-0009-1113-0867",
-    },
-    {
-        "nome": "Lisandro Granville",
-        "marca": "4,2",
-        "inst": "Universidade Federal do Rio Grande do Sul, Sociedade Brasileira de Computação",
-        "email": "granville@inf.ufrgs.br",
-        "orcid": "0000-0001-8956-8660",
+        "inst": "Centro de Pesquisa Demonstrativo",
+        "email": "ana@pesquisamodelo.org.br",
+        "orcid": "0000-0003-4567-8901",
     },
 ]
-INSTITUICOES = ["Universidade Federal Fluminense",
-                "Sociedade Brasileira de Computação",
-                "Universidade de São Paulo",
-                "Universidade Federal do Rio Grande do Sul"]
+INSTITUICOES = ["Universidade de Exemplo",
+                "Instituto Modelo de Tecnologia",
+                "Faculdade Fictícia de Computação",
+                "Centro de Pesquisa Demonstrativo"]
 
 RESUMO = ("Este artigo é o manual do modelo da SBC para trabalhos publicados "
     "na SBC OpenLib e, ao mesmo tempo, o exemplo dele: cada seção explica uma "
@@ -340,9 +340,8 @@ REFERENCIAS = [
 DECL_TITULO = "Declarações complementares"
 DECLARACOES = [
   (("Contribuições dos autores", "Author contributions"),
-   "JV elaborou a primeira versão do modelo e os textos explicativos. NSL "
-   "aprimorou o modelo. LG propôs a inclusão de metadados no PDF gerado e RMV "
-   "implementou esta proposta."),
+   "JSE e MSM conceberam a proposta e a metodologia. CEF e APD "
+   "implementaram os algoritmos e realizaram os experimentos."),
   (("Agradecimentos", "Acknowledgements"),
    "Agradecimentos a colegas e colaboradores que contribuíram para o trabalho "
    "sem serem autores."),

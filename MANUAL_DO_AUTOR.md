@@ -114,31 +114,31 @@ Cadastre cada autor separadamente usando o bloco `\author{...}`. O modelo aceita
 ```latex
 \author
   {
-    firstName=Lisandro Zambenedetti,
-    lastName=Granville,
-    email=granville@inf.ufrgs.br,
-    institutionID={UFRGS, SBC},
+    firstName=João da Silva,
+    lastName=Exemplo,
+    email=joao@uniexemplo.edu.br,
+    institutionID={UniExemplo, IMT},
     country=Brasil,
-    orcid=0000-0002-7634-7187,
+    orcid=0000-0002-1825-0097,
   }
 
 \author
   {
-    first=José,
-    last=Viterbo,
-    email=viterbo@ic.uff.br,
-    institution={UFF, SBC},
+    first=Maria,
+    middle=dos Santos,
+    last=Modelo,
+    email=maria@instmodelo.org.br,
+    institution={IMT},
     country=Brasil,
-    orcid=0000-0002-0339-6624,
+    orcid=0000-0001-5109-3700,
   }
 
 % Mapeamento de siglas institucionais (opcional, pode ser usado diretamente no autor):
-\institution{UFRGS}{Universidade Federal do Rio Grande do Sul}
-\institution{SBC}{Sociedade Brasileira de Computação}
-\institution{UFF}{Universidade Federal Fluminense}
+\institution{UniExemplo}{Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brasil}
+\institution{IMT}{Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brasil}
 
 % Informações biográficas adicionais ou afiliações estendidas (opcional):
-\extraAffiliationsLast{Pesquisadores associados aos programas de pós-graduação e bolsistas de produtividade.}
+\extraAffiliationsLast{Pesquisadores associados aos programas de pesquisa demonstrativos.}
 ```
 
 #### Recursos Automáticos do LaTeX:
@@ -149,7 +149,7 @@ Cadastre cada autor separadamente usando o bloco `\author{...}`. O modelo aceita
 ### 4.4 Cadastramento no Microsoft Word
 No arquivo `SBCArt.docx`, cada autor é formatado usando o estilo de parágrafo `SBCAfilLinear` com o hiperlink no estilo `SBCLink`. Exemplo visual:
 
-> Lisandro Zambenedetti Granville [iD: 0000-0002-7634-7187] [Universidade Federal do Rio Grande do Sul (UFRGS) | granville@inf.ufrgs.br | ORCID: 0000-0002-7634-7187]
+> João da Silva Exemplo [iD: 0000-0002-1825-0097] [Universidade de Exemplo (UniExemplo) | joao@uniexemplo.edu.br | ORCID: 0000-0002-1825-0097]
 
 ---
 
@@ -203,10 +203,10 @@ O SBCArt atende rigorosamente à **Lei Federal nº 13.146/2015 (LBI)**, às dire
 ### 6.2 Imagens e Figuras: Macros `\figuraacessivel` e `\sbcimage`
 Em conformidade com as diretrizes de acessibilidade da SBC, **todas as imagens devem possuir descrição alternativa significativa**. Figuras sem texto alternativo causam erro de compilação proposital na classe `SBCArt.cls`.
 
-O modelo oferece duas macros intercambiáveis para inclusão de imagens:
+O modelo oferece macros intercambiáveis com paridade completa em Português e Inglês:
 
 ```latex
-% Forma canônica recomendada:
+% Forma canônica em Português (ou \accessiblefigure em Inglês):
 \begin{figure}[htbp]
   \centering
   \figuraacessivel
@@ -217,7 +217,18 @@ O modelo oferece duas macros intercambiáveis para inclusão de imagens:
   \label{fig:meu_diagrama}
 \end{figure}
 
-% Ou a macro compacta equivalente do manual clássico:
+% Forma canônica em Inglês (ou \sbcfigura em Português):
+\begin{figure}[htbp]
+  \centering
+  \accessiblefigure
+    {Detailed accessible description of graphic for assistive technologies.}
+    {width=0.85\linewidth}
+    {figuras/nome_do_arquivo}
+  \caption{Concise caption printed on the document.}
+  \label{fig:meu_diagrama_en}
+\end{figure}
+
+% Ou as macros compactas equivalentes: \sbcimage (EN) e \sbcfigura (PT):
 \begin{figure}[htbp]
   \centering
   \sbcimage[width=0.85\linewidth]{figuras/nome_do_arquivo}{Descrição acessível detalhada da imagem.}
@@ -225,6 +236,8 @@ O modelo oferece duas macros intercambiáveis para inclusão de imagens:
   \label{fig:meu_grafico}
 \end{figure}
 ```
+
+> **Nota de Compatibilidade Bilíngue**: Todos os comandos principais do SBCArt possuem sinônimos nativos em Português e Inglês (`\figuraacessivel` / `\accessiblefigure`, `\sbcfigura` / `\sbcimage`, `\autor` / `\author`, `\instituicao` / `\institution`, `\metadados` / `\metadata`, `\contribuicoes` / `\contributeinfo` / `\authorcontributions`, `\agradecimentos` / `\acknowledgements`, `\financiamento` / `\funding`, `\disponibilidadedados` / `\datainfo` / `\dataavailability`, `\SBCimprimirbibliografia` / `\SBCprintbibliography`).
 
 #### Hover e Tooltip Interativo:
 Ambas as macros injetam um campo interativo invisível com a chave PDF `/TU` (Text Tooltip). Quando um leitor visual passa o ponteiro do mouse sobre a figura, o texto explicativo aparece flutuando em um *tooltip*. Usuários de leitores de tela ouvem a descrição imediatamente ao focar a imagem.
