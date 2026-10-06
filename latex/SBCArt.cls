@@ -104,6 +104,10 @@
 \DeclareOption{authorsInParagraph}{\@sbcart@authorsrunintrue\@sbcart@authorsruninsettrue}
 \DeclareOption{authorsTraditional}{\@sbcart@authorsruninfalse\@sbcart@authorsruninsettrue}
 \DeclareOption{autoresTradicional}{\@sbcart@authorsruninfalse\@sbcart@authorsruninsettrue}
+\DeclareOption{authorstraditional}{\@sbcart@authorsruninfalse\@sbcart@authorsruninsettrue}
+\DeclareOption{autorestradicional}{\@sbcart@authorsruninfalse\@sbcart@authorsruninsettrue}
+\DeclareOption{authorsrunin}{\@sbcart@authorsrunintrue\@sbcart@authorsruninsettrue}
+\DeclareOption{autoresemlinha}{\@sbcart@authorsrunintrue\@sbcart@authorsruninsettrue}
 \DeclareOption{institutionsInBlock}{}
 \DeclareOption{institutionsInFootnotes}{}
 \DeclareOption{institutionsAtEnd}{}

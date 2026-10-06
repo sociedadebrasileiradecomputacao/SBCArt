@@ -42,7 +42,7 @@ O SBCArt unifica todas as variações editoriais em um único modelo paramétric
 No preâmbulo do seu arquivo `.tex`, configure as opções na chamada da classe `\documentclass`:
 
 ```latex
-\documentclass[<opcoes>]{SBCArt}
+\documentclass[autoresTradicional]{SBCArt}
 ```
 
 O modelo aceita opções em **Português** e **Inglês** de forma intercambiável:
@@ -56,8 +56,8 @@ O modelo aceita opções em **Português** e **Inglês** de forma intercambiáve
    - `doubleblind`, `blind`, `anonymous` ou `duplocego`: Submissão anônima para avaliação duplo-cega. Os nomes dos autores, filiações, e-mails, identificadores ORCID, seção de agradecimentos e notas de financiamento são suprimidos automaticamente, sendo substituídos por tarjas de anonimização sem deslocar a paginação nem quebrar referências cruzadas.
 
 3. **Disposição dos Autores**:
-   - `authorsRunIn` ou `autoresEmLinha` (*Padrão no modo onecolumn*): Autoria contínua em linha reta, com nome, filiação, e-mail e ORCID sem sobrecarga cognitiva de sobrescritos.
-   - `authorsTraditional` ou `autoresTradicional` (*Padrão no modo twocolumn*): Autoria tradicional com nomes agrupados e afiliações em bloco numeradas por sobrescritos.
+   - `autoresTradicional` ou `authorsTraditional` (*Padrão e base dos exemplos*): Autoria tradicional com nomes dispostos horizontalmente com links textuais ORCID e índices numéricos sobrescritos, seguidos das afiliações em bloco e linha de e-mails.
+   - `autoresEmLinha` ou `authorsRunIn`: Modo alternativo de autoria contínua em linha reta, com nome, filiação, e-mail e ORCID agrupados por autor.
 
 4. **Idioma Primário do Documento**:
    - `portuguese` ou `portugues` (*Padrão*): Hifenização e rótulos em português ("Resumo", "Figura", "Tabela", "Algoritmo", "Referências").
@@ -195,12 +195,12 @@ This paper describes the architecture...
 O processo editorial de conferências e periódicos da SBC adota políticas estritas de revisão:
 
 ### 6.1 Modo Aberto (Single-blind)
-Configurado com `\documentclass[singleblind]{SBCArt}` ou omitindo a opção (pois é o padrão):
+Configurado com `\documentclass[singleblind,autoresTradicional]{SBCArt}` ou `\documentclass[autoresTradicional]{SBCArt}`:
 - Todos os autores, filiações, e-mails e identificadores ORCID são visíveis;
 - Agradecimentos e declaração de agências de fomento (`\funding` / `\financiamento`) são impressos normalmente.
 
 ### 6.2 Modo Anônimo (Double-blind)
-Configurado com `\documentclass[doubleblind]{SBCArt}` (ou `anonymous`):
+Configurado com `\documentclass[doubleblind,autoresTradicional]{SBCArt}` (ou `anonymous`):
 - **O que a classe oculta automaticamente**:
   - Nomes de autores, e-mails, endereços, siglas institucionais e badges ORCID;
   - Seção de Agradecimentos (`\acknowledgements` / `\agradecimentos`);

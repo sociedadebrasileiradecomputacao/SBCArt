@@ -42,7 +42,7 @@ latex/
 Configure your manuscript directly in the document preamble:
 
 ```latex
-\documentclass[<options>]{SBCArt}
+\documentclass[autoresTradicional]{SBCArt}
 ```
 
 The class supports equivalent options in **English** and **Portuguese**:
@@ -53,14 +53,35 @@ The class supports equivalent options in **English** and **Portuguese**:
 | | `twocolumn` | `duascolunas` | No | Classic two-column format (8.0 cm columns, 0.8 cm gutter). |
 | **Review** | `singleblind`, `notblind` | `aberto` | **Yes** | Open review with author names, affiliations, ORCIDs, and funding visible. |
 | | `doubleblind`, `blind`, `anonymous` | `duplocego`, `anonimo` | No | Anonymous review. Suppresses names, emails, ORCID badges, and funding statements. |
+| **Authorship**| `autoresTradicional` | `authorsTraditional` | **Yes** | **Base of examples**: Horizontal author names with ORCID links, followed by institutions and emails. |
+| | `autoresEmLinha` | `authorsRunIn` | No | Alternative list format for authors. |
 | **Language** | `english` | `ingles` | No | English labels and hyphenation ("Abstract", "Table", etc.). |
 | | `portuguese`, `brazilian` | `portugues` | **Yes** | Portuguese labels and hyphenation ("Resumo", "Tabela", etc.). |
 | | `spanish` | `espanhol` | No | Spanish labels and hyphenation ("Resumen", "Tabla", etc.). |
 | **Typography**| `sans` | `semserifa` | **Yes** | Sans-serif family (Nimbus Sans / Arial). Optimal for screen legibility. |
-| **Authorship**| `authorsTraditional` | `autoresTradicional` | **Yes** | Horizontal author names with ORCID links, followed by institutions and emails. |
-| | `authorsRunIn` | `autoresEmLinha` | No | Alternative list format for authors. |
 | **Page Numbers**| `pagenumbers` | `numeropaginas` | No | Enables page numbers in footers for draft reviews. |
 | **Links** | `colorlinks` | `linkscomcor` | **Yes** | Links in institutional blue `#1051C1` with permanent underlining. |
+
+### 3.1 Practical Configuration Examples
+
+The `autoresTradicional` parameter is adopted as the canonical base in all example manuscripts:
+
+```latex
+% Official base example (single column, open review, Portuguese, traditional horizontal authors):
+\documentclass[autoresTradicional]{SBCArt}
+
+% Two-column manuscript with traditional authorship:
+\documentclass[twocolumn,autoresTradicional]{SBCArt}
+
+% Anonymous double-blind review submission:
+\documentclass[doubleblind,autoresTradicional]{SBCArt}
+
+% English language article with traditional authorship:
+\documentclass[english,autoresTradicional]{SBCArt}
+
+% Spanish language article with serif typography:
+\documentclass[spanish,serif,autoresTradicional]{SBCArt}
+```
 
 ---
 

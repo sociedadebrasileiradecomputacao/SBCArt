@@ -44,7 +44,7 @@ latex/
 Todas as variações editoriais são controladas diretamente na chamada da classe no início do arquivo `.tex`:
 
 ```latex
-\documentclass[<opcoes>]{SBCArt}
+\documentclass[autoresTradicional]{SBCArt}
 ```
 
 O modelo aceita parâmetros equivalentes em **Português** e **Inglês**:
@@ -55,14 +55,35 @@ O modelo aceita parâmetros equivalentes em **Português** e **Inglês**:
 | | `duascolunas` | `twocolumn` | Não | Duas colunas clássicas (8,0 cm por coluna, separador de 0,8 cm). |
 | **Revisão** | `aberto` | `singleblind`, `notblind` | **Sim** | Nomes, afiliações, ORCIDs, agradecimentos e financiamento visíveis. |
 | | `duplocego`, `anonimo` | `doubleblind`, `blind`, `anonymous` | Não | Avaliação anônima. Suprime dados de autores, e-mails, ORCIDs e fomento. |
+| **Autoria** | `autoresTradicional` | `authorsTraditional` | **Sim** | **Base dos exemplos**: Nomes dos autores dispostos horizontalmente com ORCID, seguidos das instituições e e-mails. |
+| | `autoresEmLinha` | `authorsRunIn` | Não | Modo alternativo de autores em lista direta. |
 | **Idioma** | `portugues` | `portuguese`, `brazilian` | **Sim** | Rótulos e hifenização em português ("Resumo", "Tabela", etc.). |
 | | `ingles` | `english` | Não | Rótulos e hifenização em inglês ("Abstract", "Table", etc.). |
 | | `espanhol` | `spanish` | Não | Rótulos e hifenização em espanhol ("Resumen", "Tabla", etc.). |
 | **Tipografia** | `semserifa` | `sans` | **Sim** | Família sem serifa (Nimbus Sans / Arial). Recomendada para telas. |
-| **Autoria** | `autoresTradicional` | `authorsTraditional` | **Sim** | Nomes dos autores dispostos horizontalmente com ORCID, seguidos das instituições e e-mails. |
-| | `autoresEmLinha` | `authorsRunIn` | Não | Modo alternativo de autores em lista direta. |
 | **Paginação** | `numeropaginas` | `pagenumbers` | Não | Exibe número de página no rodapé (para rascunhos de revisão). |
 | **Links** | `linkscomcor` | `colorlinks` | **Sim** | Links em azul `#1051C1` com sublinhado permanente. |
+
+### 3.1 Exemplos Práticos de Configuração da Classe
+
+O parâmetro `autoresTradicional` é adotado como base oficial em todos os modelos de exemplo:
+
+```latex
+% Exemplo base oficial (coluna simples, aberto, português, autoria tradicional horizontal):
+\documentclass[autoresTradicional]{SBCArt}
+
+% Artigo em duas colunas com autoria tradicional:
+\documentclass[twocolumn,autoresTradicional]{SBCArt}
+
+% Submissão anônima para avaliação duplo-cega:
+\documentclass[doubleblind,autoresTradicional]{SBCArt}
+
+% Artigo em língua inglesa com autoria tradicional:
+\documentclass[english,autoresTradicional]{SBCArt}
+
+% Artigo em língua espanhola com tipografia serifada:
+\documentclass[spanish,serif,autoresTradicional]{SBCArt}
+```
 
 ---
 

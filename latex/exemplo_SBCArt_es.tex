@@ -1,4 +1,4 @@
-\documentclass[spanish]{SBCArt}
+\documentclass[spanish,autoresTradicional]{SBCArt}
 
 \title{SBCArt: Directrices y Manual del Nuevo Modelo Oficial de Artículos de la SBC}
 
@@ -100,10 +100,16 @@ SBCArt consolida en un único paquete las siguientes configuraciones:
 
 \begin{enumerate}
   \item \textbf{Diseño:} Columna simple (\texttt{onecolumn}, recomendado por accesibilidad) y doble columna (\texttt{twocolumn}).
-  \item \textbf{Modalidad de Revisión:} \texttt{singleblind} (con autores) y \texttt{doubleblind} (anónimo para revisión doble ciego).
+  \item \textbf{Modalidad de Revisión:} \texttt{singleblind} (con autores) e \texttt{doubleblind} (anónimo para revisión doble ciego).
+  \item \textbf{Disposición de Autores:} Formato \texttt{autoresTradicional} (base recomendada, autores horizontales con enlaces de texto ORCID, seguidos de afiliaciones y correos) y \texttt{autoresEmLinha} (modo lineal).
   \item \textbf{Idiomas:} Español (\texttt{spanish}), Portugués (\texttt{portuguese}) e Inglés (\texttt{english}).
   \item \textbf{Tipografía:} Familia sin serifas (\texttt{sans}, por defecto) y con serifas (\texttt{serif}).
 \end{enumerate}
+
+Para configurar el artículo, basta declarar las opciones deseadas:
+\begin{verbatim}
+\documentclass[spanish,autoresTradicional]{SBCArt}
+\end{verbatim}
 
 \section{Pautas de Accesibilidad Digital y Normas Legales}
 

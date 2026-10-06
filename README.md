@@ -97,7 +97,7 @@ O **SBCArt** elimina a necessidade de múltiplos templates independentes. Ele co
 | :--- | :--- | :--- | :--- | :--- |
 | **Layout de Colunas** | Coluna simples (`onecolumn`) | Duas colunas (`twocolumn`, `2col`), `singlecolumn`, `1col` | `\documentclass[twocolumn]{SBCArt}` | `docx/SBCArt_2col.docx` |
 | **Modalidade de Revisão**| Aberta com autores (`singleblind`, `notblind`) | Duplo-cega anônima (`doubleblind`, `blind`, `anonymous`) | `\documentclass[doubleblind]{SBCArt}` | `docx/SBCArt_doubleblind.docx` |
-| **Disposição de Autores**| Autoria em linha (`authorsRunIn`) | Sobrescritos tradicionais (`authorsTraditional`) | `\documentclass[authorsTraditional]{SBCArt}` | Estilos em bloco |
+| **Disposição de Autores**| Autoria tradicional (`autoresTradicional`, `authorsTraditional`) | Autoria em linha (`autoresEmLinha`, `authorsRunIn`) | `\documentclass[autoresTradicional]{SBCArt}` | Estilos em bloco |
 | **Idioma Primário** | Português (`portuguese`, `brazilian`) | Inglês (`english`), Espanhol (`spanish`) | `\documentclass[english]{SBCArt}` | `docx/SBCArt_en.docx` |
 | **Família Tipográfica** | Sem serifa (`sans` / Nimbus / Arial) | Serifada (`serif` / Times) | `\documentclass[serif]{SBCArt}` | Estilos com base Serif |
 | **Estilo Bibliográfico**| Autor-data (`sbc.bst`) | Numérico (`sbc-num.bst`) | `bibstyle=sbc-num` em `\metadata` | Estilo SBCReferencia |
@@ -106,14 +106,17 @@ O **SBCArt** elimina a necessidade de múltiplos templates independentes. Ele co
 
 ### Exemplos de Configuração Combinada em LaTeX:
 ```latex
+% Artigo base oficial (português, coluna simples, autoria tradicional horizontal):
+\documentclass[autoresTradicional]{SBCArt}
+
 % Artigo em inglês, coluna simples, avaliação duplo-cega:
-\documentclass[english,onecolumn,doubleblind]{SBCArt}
+\documentclass[english,onecolumn,doubleblind,autoresTradicional]{SBCArt}
 
 % Artigo em português, duas colunas, com autores identificados:
-\documentclass[portuguese,twocolumn,singleblind]{SBCArt}
+\documentclass[portuguese,twocolumn,singleblind,autoresTradicional]{SBCArt}
 
 % Artigo em espanhol, coluna simples, tipografia serifada:
-\documentclass[spanish,serif]{SBCArt}
+\documentclass[spanish,serif,autoresTradicional]{SBCArt}
 ```
 
 ---
@@ -347,7 +350,7 @@ python3 tools/metadados-docx.py docx/meu_artigo.docx meu_artigo.pdf -o meu_artig
 **R:** O comando `\figuraacessivel` exige o primeiro argumento preenchido com uma descrição significativa da imagem para tecnologias assistivas. Forneça o texto explicativo no primeiro parâmetro.
 
 #### P: Como suprimir a identificação dos autores para revisão duplo-cega?
-**R:** Basta declarar `\documentclass[doubleblind]{SBCArt}` no LaTeX ou utilizar o arquivo `docx/SBCArt_doubleblind.docx`. O modelo substituirá automaticamente o bloco de autoria por um aviso formal padronizado, removerá agradecimentos e limpará os metadados XMP de autoria. Para a versão final (*camera-ready*), basta remover a opção `doubleblind`.
+**R:** Basta declarar `\documentclass[doubleblind,autoresTradicional]{SBCArt}` no LaTeX ou utilizar o arquivo `docx/SBCArt_doubleblind.docx`. O modelo substituirá automaticamente o bloco de autoria por um aviso formal padronizado, removerá agradecimentos e limpará os metadados XMP de autoria. Para a versão final (*camera-ready*), basta usar `\documentclass[autoresTradicional]{SBCArt}` (removendo a opção `doubleblind`).
 
 #### P: Onde encontro suporte e como reportar melhorias?
 **R:** Abra uma *Issue* no repositório oficial da SBC no GitHub ou entre em contato com a Diretoria de Tecnologia da Informação (DTI/SBC).

@@ -42,7 +42,7 @@ SBCArt consolidates all editorial variations into a single class file.
 In your `.tex` document preamble, configure desired options in the `\documentclass` declaration:
 
 ```latex
-\documentclass[<options>]{SBCArt}
+\documentclass[autoresTradicional]{SBCArt}
 ```
 
 The template accepts options in **English** and **Portuguese** interchangeably:
@@ -56,8 +56,8 @@ The template accepts options in **English** and **Portuguese** interchangeably:
    - `doubleblind`, `blind`, `anonymous`, or `duplocego`: Anonymous submission for double-blind peer review. Author names, affiliations, emails, ORCID badges, acknowledgements, and funding sections are automatically suppressed and replaced with anonymization markers without disrupting pagination or cross-references.
 
 3. **Author Disposition**:
-   - `authorsRunIn` or `autoresEmLinha` (*Default in onecolumn mode*): Continuous linear layout where author name, affiliation, email, and ORCID appear together on a single line without superscript index overload.
-   - `authorsTraditional` or `autoresTradicional` (*Default in twocolumn mode*): Traditional grouped author names followed by stacked affiliations numbered via superscripts.
+   - `autoresTradicional` or `authorsTraditional` (*Canonical default and base of examples*): Traditional authorship layout with names displayed horizontally, textual ORCID links, numbered superscripts, stacked institutional affiliations, and an email row.
+   - `autoresEmLinha` or `authorsRunIn`: Alternative linear layout with author name, affiliation, email, and ORCID grouped sequentially per author.
 
 4. **Primary Document Language**:
    - `portuguese` or `portugues` (*Default*): Portuguese hyphenation and section labels ("Resumo", "Figura", "Tabela", "Algoritmo", "Referências").
@@ -192,12 +192,12 @@ Este artigo descreve a arquitetura...
 The SBC editorial process adheres to strict peer review policies:
 
 ### 6.1 Open Review (Single-blind)
-Configured with `\documentclass[singleblind]{SBCArt}` or by omitting the option:
+Configured with `\documentclass[singleblind,autoresTradicional]{SBCArt}` or `\documentclass[autoresTradicional]{SBCArt}`:
 - All author names, affiliations, emails, and ORCID badges are displayed;
 - Acknowledgements (`\acknowledgements`) and funding statements (`\funding`) are printed normally.
 
 ### 6.2 Anonymous Submission (Double-blind)
-Configured with `\documentclass[doubleblind]{SBCArt}` (or `anonymous`):
+Configured with `\documentclass[doubleblind,autoresTradicional]{SBCArt}` (or `anonymous`):
 - **Automatically suppressed by the template**:
   - Author names, affiliations, emails, and ORCID badges;
   - Acknowledgements and funding sections;

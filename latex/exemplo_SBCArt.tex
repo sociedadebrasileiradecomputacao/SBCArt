@@ -8,18 +8,19 @@
 % MATRIZ DE OPÇÕES SUPORTADAS:
 % - Layout:    onecolumn (padrão acessível) ou twocolumn (tradicional)
 % - Revisão:   singleblind (padrão com autores) ou doubleblind / anonymous (anônimo)
+% - Autoria:   autoresTradicional (base recomendada dos exemplos) ou autoresEmLinha (alternativo)
 % - Idioma:    portuguese (padrão) / english / spanish
 % - Tipografia: sans (padrão sem serifa acessível) ou serif (Times)
 % - Paginação: numeropaginas (opcional, desligado por padrão)
 %
 % Exemplos de uso:
-%   \documentclass{SBCArt}                          % 1 coluna, autores, pt-BR, sem serifa
-%   \documentclass[twocolumn]{SBCArt}               % 2 colunas, autores, pt-BR
-%   \documentclass[doubleblind]{SBCArt}             % Anônimo para revisão duplo-cega
-%   \documentclass[english]{SBCArt}                 % Artigo em inglês
-%   \documentclass[spanish]{SBCArt}                 % Artigo em espanhol
+%   \documentclass[autoresTradicional]{SBCArt}                          % Base: 1 col, autores tradicionais, pt-BR, sem serifa
+%   \documentclass[twocolumn,autoresTradicional]{SBCArt}               % 2 colunas, autores tradicionais, pt-BR
+%   \documentclass[doubleblind,autoresTradicional]{SBCArt}             % Anônimo para revisão duplo-cega
+%   \documentclass[english,autoresTradicional]{SBCArt}                 % Artigo em inglês
+%   \documentclass[spanish,autoresTradicional]{SBCArt}                 % Artigo em espanhol
 %
-\documentclass{SBCArt}
+\documentclass[autoresTradicional]{SBCArt}
 
 \title{SBCArt: Diretrizes e Manual do Novo Modelo Oficial de Artigos da SBC}
 
@@ -124,13 +125,14 @@ O SBCArt foi concebido para eliminar a proliferação de templates divergentes, 
 \begin{enumerate}
   \item \textbf{Layout:} Suporte a \texttt{onecolumn} (coluna simples, padrão recomendado para acessibilidade) e \texttt{twocolumn} (duas colunas tradicionais).
   \item \textbf{Modalidade de Revisão:} Suporte a \texttt{singleblind} (com nomes dos autores, afiliações e financiamentos) e \texttt{doubleblind} (avaliação anônima, suprimindo automaticamente nomes, afiliações, agradecimentos e metadados de autoria).
+  \item \textbf{Disposição de Autores:} Opção \texttt{autoresTradicional} (base do modelo, com autores dispostos horizontalmente, com links textuais ORCID e marcadores vinculados às suas instituições e e-mails) e \texttt{autoresEmLinha} (modo linear alternativo).
   \item \textbf{Idiomas:} Suporte nativo a Português (\texttt{portuguese}), Inglês (\texttt{english}) e Espanhol (\texttt{spanish}), com hifenização automática e termos pré-traduzidos.
   \item \textbf{Tipografia Acessível:} Família sem serifa (\texttt{sans}, padrão) baseada em Nimbus Sans / Helvetica (equivalente métrica da Arial), e família serifada (\texttt{serif}) baseada em Times.
 \end{enumerate}
 
 Para alternar entre as configurações, o autor apenas especifica as opções desejadas na declaração da classe:
 \begin{verbatim}
-\documentclass[onecolumn,singleblind,portuguese]{SBCArt}
+\documentclass[onecolumn,singleblind,portuguese,autoresTradicional]{SBCArt}
 \end{verbatim}
 
 \section{Diretrizes e Normas de Acessibilidade Digital}
