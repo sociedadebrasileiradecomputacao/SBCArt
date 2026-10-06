@@ -55,8 +55,8 @@ O modelo aceita parâmetros equivalentes em **Português** e **Inglês**:
 | | `duascolunas` | `twocolumn` | Não | Duas colunas clássicas (8,0 cm por coluna, separador de 0,8 cm). |
 | **Revisão** | `aberto` | `singleblind`, `notblind` | **Sim** | Nomes, afiliações, ORCIDs, agradecimentos e financiamento visíveis. |
 | | `duplocego`, `anonimo` | `doubleblind`, `blind`, `anonymous` | Não | Avaliação anônima. Suprime dados de autores, e-mails, ORCIDs e fomento. |
-| **Autoria** | `autoresTradicional` | `authorsTraditional` | **Sim** | **Base dos exemplos**: Nomes dos autores dispostos horizontalmente com ORCID, seguidos das instituições e e-mails. |
-| | `autoresEmLinha` | `authorsRunIn` | Não | Modo alternativo de autores em lista direta. |
+| **Autoria** | `autoresTradicional` | `authorsTraditional` | **Sim** | **Base dos exemplos**: Cada autor em sua própria linha, acompanhado de sua respectiva instituição, e-mail e ORCID. |
+| | `autoresEmLinha` | `authorsRunIn` | Não | Alias mantido para compatibilidade. |
 | **Idioma** | `portugues` | `portuguese`, `brazilian` | **Sim** | Rótulos e hifenização em português ("Resumo", "Tabela", etc.). |
 | | `ingles` | `english` | Não | Rótulos e hifenização em inglês ("Abstract", "Table", etc.). |
 | | `espanhol` | `spanish` | Não | Rótulos e hifenização em espanhol ("Resumen", "Tabla", etc.). |
@@ -69,16 +69,16 @@ O modelo aceita parâmetros equivalentes em **Português** e **Inglês**:
 O parâmetro `autoresTradicional` é adotado como base oficial em todos os modelos de exemplo:
 
 ```latex
-% Exemplo base oficial (coluna simples, aberto, português, autoria tradicional horizontal):
+% Exemplo base oficial (coluna simples, aberto, português, autoria por linha):
 \documentclass[autoresTradicional]{SBCArt}
 
-% Artigo em duas colunas com autoria tradicional:
+% Artigo em duas colunas com autoria por linha:
 \documentclass[twocolumn,autoresTradicional]{SBCArt}
 
 % Submissão anônima para avaliação duplo-cega:
 \documentclass[doubleblind,autoresTradicional]{SBCArt}
 
-% Artigo em língua inglesa com autoria tradicional:
+% Artigo em língua inglesa com autoria por linha:
 \documentclass[english,autoresTradicional]{SBCArt}
 
 % Artigo em língua espanhola com tipografia serifada:
@@ -99,8 +99,8 @@ O parâmetro `autoresTradicional` é adotado como base oficial em todos os model
 \autorcurto{Exemplo et al. (2026)}    % ou \shortauthor{...}
 ```
 
-### 4.2 Disposição Horizontal de Autores, Instituições e E-mails
-Os nomes dos autores são dispostos **horizontalmente** em linha contínua, com links textuais ORCID e marcadores sobrescritos vinculados às suas instituições. Imediatamente abaixo, apresentam-se as respectivas instituições (em itálico) e os e-mails (em fonte monoespaçada com hiperlinks diretos):
+### 4.2 Estrutura de Autores por Linha (Nome, Instituição, E-mail e ORCID)
+No modelo SBCArt, **cada autor é disposto em sua própria linha**, contendo seu nome completo em negrito, sua respectiva instituição (em itálico), seu endereço de e-mail (em fonte monoespaçada) e seu link textual ORCID. Essa organização direta elimina a sobrecarga cognitiva de índices sobrescritos distantes e garante leitura auditiva sequencial perfeita em tecnologias assistivas:
 
 ```latex
 \autor
@@ -125,9 +125,9 @@ Os nomes dos autores são dispostos **horizontalmente** em linha contínua, com 
     orcid=0000-0001-5109-3700,
   }
 
-% Cadastro de siglas institucionais e endereços físicos:
-\instituicao{UniExemplo}{Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brasil}
-\instituicao{IMT}{Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brasil}
+% Cadastro de siglas institucionais:
+\instituicao{UniExemplo}{Universidade de Exemplo (UniExemplo)}
+\instituicao{IMT}{Instituto Modelo de Tecnologia (IMT)}
 ```
 *Equivalentes em inglês:* `\author{...}` e `\institution{...}`.
 

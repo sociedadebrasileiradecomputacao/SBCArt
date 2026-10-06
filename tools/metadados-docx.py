@@ -46,7 +46,9 @@ def sem_rotulo(texto, rotulos):
 
 
 def separa_autores_linear(paragrafos):
-    """Extrai autores no formato linear acessível:
+    """Extrai autores no formato em linha acessível:
+    Nome – Instituição – email – [iD: ORCID]
+    ou
     Nome (ORCID: ...) [Instituição | email | ORCID: ...]"""
     autores = []
     for p in paragrafos:
@@ -57,6 +59,17 @@ def separa_autores_linear(paragrafos):
         m_orcid = re.search(r"[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]", p)
         if m_orcid:
             orcid = m_orcid.group(0)
+
+        # Se usa o formato em linha: Nome – Instituição – email – [iD: ORCID]
+        if "–" in p or " - " in p:
+            p_limpo = re.sub(r"\[(?:iD|ORCID):\s*[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]\]", "", p).strip()
+            p_limpo = re.sub(r"\((?:iD|ORCID):\s*[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]\)", "", p_limpo).strip()
+            partes = [pt.strip() for pt in re.split(r"\s*[–-]\s*", p_limpo) if pt.strip()]
+            nome = partes[0] if len(partes) > 0 else ""
+            inst = partes[1] if len(partes) > 1 else ""
+            email = partes[2] if len(partes) > 2 else ""
+            autores.append((nome, inst, email, orcid))
+            continue
 
         # Limpa eventuais marcadores [iD: ...] ou (ORCID: ...) para isolar o bloco de filiação
         p_limpo = re.sub(r"\[(?:iD|ORCID):\s*[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]\]", "", p).strip()
@@ -119,10 +132,10 @@ def extrai(caminho_docx):
     traduzido = (texto_dos_paragrafos(doc, "SBCTituloTraduzido") or [""])[0]
     resumos   = texto_dos_paragrafos(doc, "SBCResumo")
     chaves    = texto_dos_paragrafos(doc, "SBCPalavrasChave")
-    p_autores = texto_dos_paragrafos(doc, "SBCAutores")
+    p_autores = texto_dos_paragrafos(doc, "SBCAutorLinha") or texto_dos_paragrafos(doc, "SBCAutores")
 
-    # Verifica se os autores estão no formato linear acessível ou tradicional
-    eh_linear = any("|" in p for p in p_autores)
+    # Verifica se os autores estão no formato linear/por linha ou tradicional
+    eh_linear = any(("|" in p or "–" in p or " - " in p) for p in p_autores)
     emails = []
 
     orcids = []

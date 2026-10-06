@@ -56,8 +56,8 @@ O modelo aceita opções em **Português** e **Inglês** de forma intercambiáve
    - `doubleblind`, `blind`, `anonymous` ou `duplocego`: Submissão anônima para avaliação duplo-cega. Os nomes dos autores, filiações, e-mails, identificadores ORCID, seção de agradecimentos e notas de financiamento são suprimidos automaticamente, sendo substituídos por tarjas de anonimização sem deslocar a paginação nem quebrar referências cruzadas.
 
 3. **Disposição dos Autores**:
-   - `autoresTradicional` ou `authorsTraditional` (*Padrão e base dos exemplos*): Autoria tradicional com nomes dispostos horizontalmente com links textuais ORCID e índices numéricos sobrescritos, seguidos das afiliações em bloco e linha de e-mails.
-   - `autoresEmLinha` ou `authorsRunIn`: Modo alternativo de autoria contínua em linha reta, com nome, filiação, e-mail e ORCID agrupados por autor.
+   - `autoresTradicional` ou `authorsTraditional` (*Padrão e base dos exemplos*): Cada autor em sua própria linha, acompanhado de sua respectiva instituição, e-mail e link ORCID. Elimina o desacoplamento cognitivo de índices sobrescritos e proporciona leitura auditiva direta e linear por tecnologias assistivas.
+   - `autoresEmLinha` ou `authorsRunIn`: Alias mantido para compatibilidade.
 
 4. **Idioma Primário do Documento**:
    - `portuguese` ou `portugues` (*Padrão*): Hifenização e rótulos em português ("Resumo", "Figura", "Tabela", "Algoritmo", "Referências").
@@ -105,12 +105,12 @@ O título deve ser declarado no preâmbulo. Artigos em português devem fornecer
 \autorcurto{Exemplo et al. (2026)}    % ou \shortauthor{...}
 ```
 
-### 4.2 Disposição Horizontal de Autores, Instituições e E-mails
-No modelo SBCArt, os nomes dos autores são dispostos **horizontalmente** em linha contínua, com seus identificadores textuais ORCID e marcadores numéricos sobrescritos vinculados às suas instituições. Imediatamente abaixo, apresentam-se as respectivas instituições (em itálico) e a linha de e-mails em fonte monoespaçada com hiperlinks diretos:
+### 4.2 Estrutura de Autores por Linha (Nome, Instituição, E-mail e ORCID)
+No modelo SBCArt, **cada autor é disposto em sua própria linha**, contendo seu nome completo em negrito, sua respectiva instituição (em itálico), seu endereço de e-mail (em fonte monoespaçada) e seu link textual ORCID:
 
-$$\text{\textbf{Nome do Autor}}^{\text{índice}} \ [\text{iD: ORCID}]$$
-$$\text{}^{\text{índice}}\text{Instituição e Endereço}$$
-$$\text{\texttt{email@dominio.edu.br}}$$
+$$\text{\textbf{Nome do Autor}} \ \text{\textendash} \ \text{\textit{Instituição}} \ \text{\textendash} \ \text{\texttt{email@dominio.edu.br}} \ \text{\textendash} \ [\text{iD: ORCID}]$$
+
+Essa organização direta elimina a sobrecarga cognitiva de índices sobrescritos distantes e assegura leitura auditiva sequencial perfeita em tecnologias assistivas (NVDA, JAWS, VoiceOver), conforme preconizado no relatório de acessibilidade da CEIHC (Sacramento, Rodrigues e Oliveira, 2026).
 
 ### 4.3 Cadastramento de Autores no LaTeX
 Cadastre cada autor separadamente usando o comando `\autor{...}` ou `\author{...}`:
@@ -138,9 +138,9 @@ Cadastre cada autor separadamente usando o comando `\autor{...}` ou `\author{...
     orcid=0000-0001-5109-3700,
   }
 
-% Cadastro de siglas institucionais e endereços:
-\instituicao{UniExemplo}{Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brasil}
-\instituicao{IMT}{Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brasil}
+% Cadastro de siglas e nomes institucionais:
+\instituicao{UniExemplo}{Universidade de Exemplo (UniExemplo)}
+\instituicao{IMT}{Instituto Modelo de Tecnologia (IMT)}
 
 % Ou com comandos em inglês:
 % \institution{UniExemplo}{Example University, Example St., 0, Example City, Brazil}
@@ -624,9 +624,10 @@ O SBCArt foi rigorosamente otimizado para o Overleaf:
 Se você utiliza o Microsoft Word, utilize o modelo `docx/SBCArt.docx`:
 
 1. **Uso Estrito dos Estilos Nomeados**:
-   - `SBCAutores`: Nomes dos autores dispostos horizontalmente com identificador ORCID textual;
-   - `SBCInstituicoes`: Instituições em itálico com identificadores numéricos sobrescritos;
-   - `SBCEmail`: Lista de e-mails em fonte monoespaçada com hiperlinks;
+   - `SBCAutorLinha`: Nomes dos autores por linha com nome em negrito, instituição em itálico, e-mail e identificador ORCID textual;
+   - `SBCAutores`: Utilizado na tarja de avaliação duplo-cega ou cabeçalho agrupado legado;
+   - `SBCInstituicoes`: Instituições em itálico (mantido para compatibilidade);
+   - `SBCEmail`: Lista de e-mails em fonte monoespaçada com hiperlinks (mantido para compatibilidade);
    - `SBCLink`: Hiperlinks com cor `#1051C1` e sublinhado permanente;
    - `SBCResumo` e `SBCPalavrasChave`: Texto do Resumo e Palavras-chave com filete institucional azul e fundo suave;
    - `Heading1`, `Heading2`, `Heading3`: Títulos e subtítulos de seção numerados;
@@ -655,7 +656,7 @@ Se você utiliza o Microsoft Word, utilize o modelo `docx/SBCArt.docx`:
 Antes de enviar o manuscrito final pelo sistema JEMS3, valide cada um dos seguintes itens:
 
 - [ ] **Compilação Sem Erros**: O documento compila perfeitamente sem erros e sem avisos de referências indefinidas (`LaTeX Warning: Reference undefined`).
-- [ ] **Autores e Afiliações Horizontais**: Nomes dos autores dispostos horizontalmente, acompanhados de suas instituições e e-mails respectivos.
+- [ ] **Autores e Afiliações por Linha**: Cada autor disposto em sua própria linha, acompanhado de sua respectiva instituição, e-mail e ORCID.
 - [ ] **Imagens com Hover**: Todas as imagens usam `\figuraacessivel` (ou `\accessiblefigure`) com descrição textual rica.
 - [ ] **Múltiplas Figuras com Alt Individual**: Subfiguras e painéis comparativos possuem descrições acessíveis individuais para cada painel.
 - [ ] **Redundância Multicanal em Gráficos**: Gráficos não dependem exclusivamente da cor para distinguir curvas ou categorias (possuem traços, marcadores ou rótulos diretos).

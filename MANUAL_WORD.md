@@ -42,9 +42,10 @@ Ao redigir seu texto, aplique **exclusivamente** os estilos da folha de estilos 
 | :--- | :--- | :--- |
 | **Título do Artigo** | `SBCTitulo` | 16,5pt negrito, alinhado à esquerda. |
 | **Subtítulo** | `SBCTituloTraduzido` | 12,5pt negrito, cor cinza institucional `#6E6E6E`. |
-| **Autores** | `SBCAutores` | 11,5pt negrito centralizado, com sobrescritos e link ORCID no estilo `SBCLink`. |
-| **Instituições** | `SBCInstituicoes` | 9,5pt itálico centralizado, com números sobrescritos. |
-| **E-mails** | `SBCEmail` | 8,5pt monoespaçado (`Courier New`) centralizado com links diretos. |
+| **Autores (por Linha)** | `SBCAutorLinha` | 9,5pt, alinhado à esquerda. Nome em negrito, instituição em itálico, e-mail e link ORCID. |
+| **Autores (Geral / Bloco)** | `SBCAutores` | 11,5pt negrito, utilizado na tarja de avaliação anônima duplo-cega. |
+| **Instituições** | `SBCInstituicoes` | 9,5pt itálico (mantido para compatibilidade). |
+| **E-mails** | `SBCEmail` | 8,5pt monoespaçado (`Courier New`) (mantido para compatibilidade). |
 | **Resumo / Abstract** | `SBCResumo` | 9,5pt, filete lateral azul `#1051C1` e fundo suave `#F8FAFC`. |
 | **Palavras-Chave** | `SBCPalavrasChave` | 9,5pt, continuidade da moldura institucional `#1051C1`. |
 | **Caixas de Destaque** | `SBCDestaque` / `SBCDefinicao` | 9,5pt, barra azul institucional `#1051C1` e fundo `#F8FAFC`. |
@@ -63,20 +64,20 @@ Ao redigir seu texto, aplique **exclusivamente** os estilos da folha de estilos 
 
 ## 4. Cadastramento de Autores no Word
 
-### 4.1 Disposição Horizontal de Autores, Instituições e E-mails
-Os nomes dos autores são dispostos **horizontalmente** em linha contínua sob o subtítulo, seguidos de suas respectivas instituições e e-mails:
+### 4.1 Estrutura de Autores por Linha (Nome, Instituição, E-mail e ORCID)
+No modelo SBCArt, **cada autor é disposto em sua própria linha**, contendo seu nome completo em negrito, sua respectiva instituição (em itálico), seu endereço de e-mail e seu link textual ORCID:
 
-> **João da Silva Exemplo**¹˒² [iD: 0000-0002-1825-0097], **Maria dos Santos Modelo**² [iD: 0000-0001-5109-3700], **Carlos Eduardo Fictício**³ [iD: 0000-0002-1694-233X] e **Ana Paula Demonstrativa**⁴˒² [iD: 0000-0003-4567-8901]  
-> *¹ Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brasil, ² Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brasil, ³ Faculdade Fictícia de Computação, Cidade Exemplo, Brasil, ⁴ Centro de Pesquisa Demonstrativo, Cidade Modelo, Brasil*  
-> `joao@uniexemplo.edu.br, maria@instmodelo.org.br, carlos@facficticia.edu.br, ana@pesquisamodelo.org.br`
+> **João da Silva Exemplo** – *Universidade de Exemplo (UniExemplo) / Instituto Modelo de Tecnologia (IMT)* – joao@uniexemplo.edu.br – [iD: 0000-0002-1825-0097]  
+> **Maria dos Santos Modelo** – *Instituto Modelo de Tecnologia (IMT)* – maria@instmodelo.org.br – [iD: 0000-0001-5109-3700]  
+> **Carlos Eduardo Fictício** – *Faculdade Fictícia de Computação (FFC)* – carlos@facficticia.edu.br – [iD: 0000-0002-1694-233X]  
+> **Ana Paula Demonstrativa** – *Centro de Pesquisa Demonstrativo (CPD) / Instituto Modelo de Tecnologia (IMT)* – ana@pesquisamodelo.org.br – [iD: 0000-0003-4567-8901]
 
 - **Estilos utilizados**:
-  - `SBCAutores`: Nomes dos autores em negrito, números de afiliação em expoente (`SBCExpoente`) e links de perfil ORCID textual (`SBCLink`).
-  - `SBCInstituicoes`: Instituições em itálico com seus respectivos números identificadores sobrescritos.
-  - `SBCEmail`: Lista de e-mails em fonte monoespaçada com hiperlinks navegáveis.
+  - `SBCAutorLinha`: Estilo de parágrafo dedicado para cada linha de autor (9,5pt, alinhado à esquerda, entrelinhas 13pt, espaçamento após 2,5pt).
+  - Estilos de caractere: Nome em negrito (`SBCNegrito`), Instituição em itálico (`SBCItalico`), e-mail e ORCID como hiperlinks navegáveis (`SBCLink`).
 
 ### 4.2 Modelo Duplo-Cego (`SBCArt_doubleblind.docx`)
-No modo de avaliação duplo-cega, o bloco de autores é substituído pela tarja oficial de anonimização:
+No modo de avaliação duplo-cega, as linhas de autores são substituídas pela tarja oficial de anonimização no estilo `SBCAutores`:
 > `[Autores omitidos para avaliação double-blind]`
 
 ---
@@ -216,6 +217,7 @@ Por essa razão, para artigos escritos no Word, **é obrigatório executar o uti
 ## 13. Checklist Pré-Submissão para Autores Word
 
 - [ ] Todos os parágrafos utilizam os estilos oficiais da folha de estilos (`SBCTitulo`, `Heading1`, `SBCTexto`, etc.).
+- [ ] Autores dispostos um por linha (`SBCAutorLinha`), contendo nome, respectiva instituição, e-mail e link ORCID.
 - [ ] O bloco de resumo utiliza os estilos `SBCResumo` e `SBCPalavrasChave` com moldura institucional.
 - [ ] Caixas de destaque aplicadas com os estilos `SBCDestaque`, `SBCDefinicao`, `SBCExemplo`, `SBCObservacao`, `SBCAviso`.
 - [ ] Nenhuma imagem está flutuante (todas configuradas como "Alinhar com o Texto").

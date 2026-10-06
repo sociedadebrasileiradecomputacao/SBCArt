@@ -56,8 +56,8 @@ The template accepts options in **English** and **Portuguese** interchangeably:
    - `doubleblind`, `blind`, `anonymous`, or `duplocego`: Anonymous submission for double-blind peer review. Author names, affiliations, emails, ORCID badges, acknowledgements, and funding sections are automatically suppressed and replaced with anonymization markers without disrupting pagination or cross-references.
 
 3. **Author Disposition**:
-   - `autoresTradicional` or `authorsTraditional` (*Canonical default and base of examples*): Traditional authorship layout with names displayed horizontally, textual ORCID links, numbered superscripts, stacked institutional affiliations, and an email row.
-   - `autoresEmLinha` or `authorsRunIn`: Alternative linear layout with author name, affiliation, email, and ORCID grouped sequentially per author.
+   - `autoresTradicional` or `authorsTraditional` (*Canonical default and base of examples*): Each author is placed on their own dedicated line, followed by their respective institution, email, and ORCID link. Eliminates cognitive decoupling of distant superscripts and ensures seamless linear audio reading in assistive technologies.
+   - `autoresEmLinha` or `authorsRunIn`: Maintained as an alias for backwards compatibility.
 
 4. **Primary Document Language**:
    - `portuguese` or `portugues` (*Default*): Portuguese hyphenation and section labels ("Resumo", "Figura", "Tabela", "Algoritmo", "Referências").
@@ -105,12 +105,12 @@ Declare the title in the preamble. Non-English articles must supply an English t
 \shortauthor{Example et al. (2026)} % or \autorcurto{...}
 ```
 
-### 4.2 Horizontal Author Layout, Affiliations, and Emails
-In SBCArt, author names are arranged **horizontally** in a clean, unified line, accompanied by their textual ORCID links and affiliation superscripts. Immediately below, the respective institutions (in italic) and email addresses (in monospace font with clickable links) are presented:
+### 4.2 Author-per-Line Structure (Name, Institution, Email, and ORCID)
+In SBCArt, **each author is displayed on their own dedicated line**, containing their bold name, respective institution (in italic), hyperlinked email, and textual ORCID link:
 
-$$\text{\textbf{Author Name}}^{\text{marker}} \ [\text{iD: ORCID}]$$
-$$\text{}^{\text{marker}}\text{Institution and Physical Address}$$
-$$\text{\texttt{email@domain.edu}}$$
+$$\text{\textbf{Author Name}} \ \text{\textendash} \ \text{\textit{Institution}} \ \text{\textendash} \ \text{\texttt{email@domain.edu}} \ \text{\textendash} \ [\text{iD: ORCID}]$$
+
+This direct arrangement removes the cognitive overhead of resolving distant superscript numbers and guarantees uninterrupted sequential listening in assistive technologies (NVDA, JAWS, VoiceOver), adhering to the CEIHC accessibility recommendations (Sacramento, Rodrigues and Oliveira, 2026).
 
 ### 4.3 Registering Authors in LaTeX
 Register each author individually using `\author{...}` or `\autor{...}`:
@@ -138,9 +138,9 @@ Register each author individually using `\author{...}` or `\autor{...}`:
     orcid=0000-0001-5109-3700,
   }
 
-% Institutional mappings and physical addresses:
-\institution{UniExemplo}{Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brazil}
-\institution{IMT}{Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brazil}
+% Institutional mappings:
+\institution{UniExemplo}{Universidade de Exemplo (UniExemplo)}
+\institution{IMT}{Instituto Modelo de Tecnologia (IMT)}
 ```
 
 #### Automated Features in LaTeX:
@@ -619,9 +619,10 @@ Overleaf imposes hard memory limits and compilation timeouts (typically 1–2 mi
 When using Microsoft Word, open `docx/SBCArt.docx`:
 
 1. **Strict Use of Named Styles**:
-   - `SBCAutores`: Horizontal author names with textual ORCID links;
-   - `SBCInstituicoes`: Affiliations in italic with numbered superscripts;
-   - `SBCEmail`: Monospace list of hyperlinked emails;
+   - `SBCAutorLinha`: Dedicated style for each author line (bold name, italic institution, email and ORCID links);
+   - `SBCAutores`: Used for double-blind anonymization notice or legacy block;
+   - `SBCInstituicoes`: Affiliations in italic (kept for compatibility);
+   - `SBCEmail`: Monospace list of hyperlinked emails (kept for compatibility);
    - `SBCLink`: Hyperlink style with `#1051C1` color and underline;
    - `SBCResumo` and `SBCPalavrasChave`: Abstract and keywords with institutional blue sidebar and soft tint;
    - `Heading1`, `Heading2`, `Heading3`: Section and subsection headings;
@@ -650,7 +651,7 @@ When using Microsoft Word, open `docx/SBCArt.docx`:
 Before submitting your final PDF to JEMS3, verify every item below:
 
 - [ ] **Clean Compilation**: Compiles without errors or undefined reference warnings (`LaTeX Warning: Reference undefined`).
-- [ ] **Horizontal Authors & Affiliations**: Author names are arranged horizontally, followed by respective institutions and emails.
+- [ ] **Authors & Affiliations per Line**: Each author is formatted on their own dedicated line with respective institution, email, and ORCID link.
 - [ ] **Hover-Enabled Figures**: All graphics use `\accessiblefigure` (or `\figuraacessivel`) with descriptive alternative text.
 - [ ] **Subfigures with Individual Alt**: Multi-panel figures include individual alternative text for every panel.
 - [ ] **Multichannel Charts**: Data series do not rely solely on color (they use line styles, geometric markers, or direct labels).

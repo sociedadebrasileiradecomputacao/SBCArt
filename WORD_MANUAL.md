@@ -42,9 +42,10 @@ Format every document element **exclusively** with its corresponding style:
 | :--- | :--- | :--- |
 | **Article Title** | `SBCTitulo` | 16.5pt bold, left-aligned. |
 | **Subtitle** | `SBCTituloTraduzido` | 12.5pt bold, institutional gray `#6E6E6E`. |
-| **Authors** | `SBCAutores` | 11.5pt bold centered, with affiliation superscripts and textual `SBCLink` ORCID. |
-| **Institutions** | `SBCInstituicoes` | 9.5pt italic centered, with superscript identifiers. |
-| **Emails** | `SBCEmail` | 8.5pt monospace (`Courier New`) centered with clickable links. |
+| **Authors (per Line)** | `SBCAutorLinha` | 9.5pt, left-aligned. Author name bold, institution italic, email and ORCID link. |
+| **Authors (Block / Notice)**| `SBCAutores` | 11.5pt bold, used for double-blind anonymization notice. |
+| **Institutions** | `SBCInstituicoes` | 9.5pt italic centered (kept for backwards compatibility). |
+| **Emails** | `SBCEmail` | 8.5pt monospace (`Courier New`) centered (kept for backwards compatibility). |
 | **Abstract / Resumo** | `SBCResumo` | 9.5pt, blue left accent border `#1051C1` and soft `#F8FAFC` background. |
 | **Keywords** | `SBCPalavrasChave` | 9.5pt, continuous with institutional abstract box. |
 | **Callout Boxes** | `SBCDestaque` / `SBCDefinicao` | 9.5pt, blue border `#1051C1` and soft `#F8FAFC` background. |
@@ -63,20 +64,20 @@ Format every document element **exclusively** with its corresponding style:
 
 ## 4. Registering Authors in Word
 
-### 4.1 Horizontal Author Layout, Affiliations, and Emails
-Author names are arranged **horizontally** in a clean, unified line, followed directly by their respective institutions and emails:
+### 4.1 Author-per-Line Structure (Name, Institution, Email, and ORCID)
+In SBCArt, **each author is presented on their own dedicated line**, containing their bold name, respective institution (in italic), hyperlinked email, and textual ORCID link:
 
-> **João da Silva Exemplo**¹˒² [iD: 0000-0002-1825-0097], **Maria dos Santos Modelo**² [iD: 0000-0001-5109-3700], **Carlos Eduardo Fictício**³ [iD: 0000-0002-1694-233X] and **Ana Paula Demonstrativa**⁴˒² [iD: 0000-0003-4567-8901]  
-> *¹ Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brasil, ² Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brasil, ³ Faculdade Fictícia de Computação, Cidade Exemplo, Brasil, ⁴ Centro de Pesquisa Demonstrativo, Cidade Modelo, Brasil*  
-> `joao@uniexemplo.edu.br, maria@instmodelo.org.br, carlos@facficticia.edu.br, ana@pesquisamodelo.org.br`
+> **João da Silva Exemplo** – *Universidade de Exemplo (UniExemplo) / Instituto Modelo de Tecnologia (IMT)* – joao@uniexemplo.edu.br – [iD: 0000-0002-1825-0097]  
+> **Maria dos Santos Modelo** – *Instituto Modelo de Tecnologia (IMT)* – maria@instmodelo.org.br – [iD: 0000-0001-5109-3700]  
+> **Carlos Eduardo Fictício** – *Faculdade Fictícia de Computação (FFC)* – carlos@facficticia.edu.br – [iD: 0000-0002-1694-233X]  
+> **Ana Paula Demonstrativa** – *Centro de Pesquisa Demonstrativo (CPD) / Instituto Modelo de Tecnologia (IMT)* – ana@pesquisamodelo.org.br – [iD: 0000-0003-4567-8901]
 
 - **Styles utilized**:
-  - `SBCAutores`: Author names in bold, affiliation markers in superscript (`SBCExpoente`), and textual ORCID link (`SBCLink`).
-  - `SBCInstituicoes`: Affiliations in italic with numbered superscripts.
-  - `SBCEmail`: Monospace list of hyperlinked emails.
+  - `SBCAutorLinha`: Paragraph style for each author line (9.5pt, left-aligned, line spacing 13pt, after spacing 2.5pt).
+  - Character styles: Name in bold (`SBCNegrito`), Institution in italic (`SBCItalico`), email and ORCID with hyperlink style `SBCLink`.
 
 ### 4.2 Double-Blind Review Template (`SBCArt_doubleblind.docx`)
-Author details are replaced by the official anonymization notice:
+In double-blind peer review mode, author lines are replaced by the official anonymization notice styled with `SBCAutores`:
 > `[Autores omitidos para avaliação double-blind]`
 
 ---
@@ -205,6 +206,7 @@ Therefore, for Word manuscripts, **running the post-processing script is mandato
 ## 12. Pre-Submission Checklist for Word Authors
 
 - [ ] All paragraphs use official styles (`SBCTitulo`, `Heading1`, `SBCTexto`, etc.).
+- [ ] Authors formatted one per line (`SBCAutorLinha`) with name, respective institution, email, and ORCID link.
 - [ ] Abstract block styled with `SBCResumo` and `SBCPalavrasChave`.
 - [ ] Key takeaways, definitions, notes, examples, and warnings use `SBCDestaque`, `SBCDefinicao`, `SBCExemplo`, `SBCObservacao`, `SBCAviso`.
 - [ ] No image is floating (all configured as "In Line with Text").

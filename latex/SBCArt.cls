@@ -854,35 +854,43 @@
       { #1 , }
   }
 
-%% Autores em formato linear acessível
-\cs_new_protected:Npn \__sbc_autores_linear:
+%% Autores com um autor por linha (nome, instituicao respectiva, email e orcid)
+\cs_new_protected:Npn \__sbc_autores_por_linha:
   {
     \seq_map_inline:Nn \g__sbc_authors_seq
       {
         \__sbc_author_read:n {##1}
         \par\noindent
-        {\bfseries \__sbc_author_name: }%
+        {\bfseries\fontsize{9.3}{12}\selectfont \__sbc_author_name:}~%
+        \clist_if_empty:NF \l__sbc_instid_clist
+          {%
+            \seq_clear:N \l_tmpa_seq
+            \clist_map_inline:Nn \l__sbc_instid_clist
+              {
+                \prop_if_in:NnTF \g__sbc_inst_prop {####1}
+                  { \seq_put_right:Nn \l_tmpa_seq { \prop_item:Nn \g__sbc_inst_prop {####1} } }
+                  { \seq_put_right:Nn \l_tmpa_seq { ####1 } }
+              }
+            \seq_if_empty:NF \l_tmpa_seq
+              {%
+                {\color{sbc@cinza}\textendash}~{\itshape\fontsize{8.8}{11.5}\selectfont \seq_use:Nn \l_tmpa_seq { ~/~ }}~%
+              }%
+          }%
+        \tl_if_empty:NF \l__sbc_email_tl
+          {%
+            {\color{sbc@cinza}\textendash}~{\ttfamily\fontsize{8.2}{11}\selectfont \href{mailto:\l__sbc_email_tl}{\nolinkurl{\l__sbc_email_tl}}}~%
+          }%
         \tl_if_empty:NF \l__sbc_orcid_tl
           {%
-            ~%
-            {\normalfont\fontsize{9.5}{12}\selectfont
-              \href{https://orcid.org/\l__sbc_orcid_tl}{[iD:~\l__sbc_orcid_tl]}%
-            }%
+            {\color{sbc@cinza}\textendash}~{\normalfont\fontsize{8.2}{11}\selectfont \href{https://orcid.org/\l__sbc_orcid_tl}{[iD:~\l__sbc_orcid_tl]}}%
           }%
-        \hspace{0.4em}%
-        {\normalfont\fontsize{9.5}{12}\selectfont
-          [\,%
-          \clist_set:Nx \l_tmpa_clist
-            { \clist_map_function:NN \l__sbc_instid_clist \__sbc_instnome_item:n }
-          \clist_use:Nnnn \l_tmpa_clist { ~e~ } { ,~ } { ~e~ }
-          \tl_if_empty:NF \l__sbc_email_tl
-            { \space | \space \l__sbc_email_tl }
-          \tl_if_empty:NF \l__sbc_orcid_tl
-            { \space | \space \href{https://orcid.org/\l__sbc_orcid_tl}{ORCID:~\l__sbc_orcid_tl} }
-          \,]%
-        }
-        \par
+        \par\vspace{2.5pt}%
       }
+  }
+
+\cs_new_protected:Npn \__sbc_autores_linear:
+  {
+    \__sbc_autores_por_linha:
   }
 
 %% Autores tradicionais (bloco e expoente)
@@ -951,17 +959,7 @@
 
 \cs_new_protected:Npn \__sbc_bloco_autores_completo:
   {
-    {\bfseries\fontsize{11.55}{14}\selectfont \centering\@sbc@autorestradicional \par}
-    \seq_if_empty:NF \g__sbc_instorder_seq
-      {
-        \vspace{\sbc@afterAuthors}
-        {\itshape\fontsize{9.59}{12}\selectfont \centering\@sbc@instituicoesbloco \par}
-      }
-    \tl_if_empty:NF \g__sbc_emails_montados_tl
-      {
-        \vspace{3.5pt}
-        {\ttfamily\fontsize{9}{11}\selectfont \centering \tl_use:N \g__sbc_emails_montados_tl \par}
-      }
+    \__sbc_autores_por_linha:
   }
 
 \cs_new_protected:Npn \__sbc_autores_curtos:
@@ -1089,7 +1087,7 @@
       {\bfseries\fontsize{11.55}{14}\selectfont \@sbc@anontitle \par}
     \else
       \if@sbcart@authorsrunin
-        {\bfseries\fontsize{11.55}{14}\selectfont \@sbc@autoreslinear \par}
+        \@sbc@autoreslinear
       \else
         \@sbc@autorescompleto
       \fi

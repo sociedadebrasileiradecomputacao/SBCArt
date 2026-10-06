@@ -172,9 +172,12 @@ ESTILOS_XML = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
   {estilo_par("SBCTitulo", "SBC Título do artigo", proximo="SBCTituloTraduzido",
               fonte=SANS, tam=SS(16.5), negrito=True,
               alinhamento="left", entrelinhas=20, depois=4, sem_hifen=True)}
-  {estilo_par("SBCTituloTraduzido", "SBC Título traduzido", proximo="SBCAutores",
+  {estilo_par("SBCTituloTraduzido", "SBC Título traduzido", proximo="SBCAutorLinha",
               fonte=SANS, tam=SS(12.5), negrito=True, cor="6E6E6E",
               alinhamento="left", entrelinhas=15, depois=14, sem_hifen=True)}
+  {estilo_par("SBCAutorLinha", "SBC Autor por Linha", proximo="SBCAutorLinha",
+              fonte=SANS, tam=SS(9.5),
+              alinhamento="left", entrelinhas=13, depois=2.5, sem_hifen=True)}
   {estilo_par("SBCAutores", "SBC Autores", proximo="SBCInstituicoes",
               fonte=SANS, tam=SS(11.5), negrito=True,
               alinhamento="center", entrelinhas=14, depois=6, sem_hifen=True)}
@@ -470,34 +473,18 @@ def bloco_de_titulo(colunas=1, blind=False):
     if blind:
         p.append(par("SBCAutores", [run("[Autores omitidos para avaliação double-blind]")]))
     else:
-        # Autores horizontal com expoentes e ORCID textual
-        runs = []
-        for i, a in enumerate(AUTORES_DETALHADOS):
-            if i:
-                runs.append(run(L("econectivo") if i == len(AUTORES_DETALHADOS) - 1 else ", "))
-            runs += [
-                run(a["nome"]),
-                run(a["marca"], "SBCExpoente"),
-                run(" "),
+        # Autores: um autor por linha com nome, respectiva instituição, e-mail e ORCID
+        for a in AUTORES_DETALHADOS:
+            runs = [
+                run(a["nome"], "SBCNegrito"),
+                run(" – "),
+                run(a["inst"], "SBCItalico"),
+                run(" – "),
+                run(a["email"], "SBCLink"),
+                run(" – "),
                 run(f"[iD: {a['orcid']}]", "SBCLink"),
             ]
-        p.append(par("SBCAutores", runs))
-
-        # Instituições seguidas
-        runs = []
-        for i, nome in enumerate(INSTITUICOES):
-            if i:
-                runs.append(run(", "))
-            runs += [run(str(i + 1), "SBCExpoente"), run(f" {nome}")]
-        p.append(par("SBCInstituicoes", runs))
-
-        # E-mails seguidos
-        runs = []
-        for i, a in enumerate(AUTORES_DETALHADOS):
-            if i:
-                runs.append(run(", "))
-            runs += [run(a["email"], "SBCLink")]
-        p.append(par("SBCEmail", runs))
+            p.append(par("SBCAutorLinha", runs))
 
     # Em inglês o abstract vem antes do resumo; em espanhol vem Resumen
     if LANG == "en":

@@ -53,8 +53,8 @@ The class supports equivalent options in **English** and **Portuguese**:
 | | `twocolumn` | `duascolunas` | No | Classic two-column format (8.0 cm columns, 0.8 cm gutter). |
 | **Review** | `singleblind`, `notblind` | `aberto` | **Yes** | Open review with author names, affiliations, ORCIDs, and funding visible. |
 | | `doubleblind`, `blind`, `anonymous` | `duplocego`, `anonimo` | No | Anonymous review. Suppresses names, emails, ORCID badges, and funding statements. |
-| **Authorship**| `autoresTradicional` | `authorsTraditional` | **Yes** | **Base of examples**: Horizontal author names with ORCID links, followed by institutions and emails. |
-| | `autoresEmLinha` | `authorsRunIn` | No | Alternative list format for authors. |
+| **Authorship**| `autoresTradicional` | `authorsTraditional` | **Yes** | **Base of examples**: Each author on their own line with respective affiliation, email, and ORCID. |
+| | `autoresEmLinha` | `authorsRunIn` | No | Backward compatibility alias. |
 | **Language** | `english` | `ingles` | No | English labels and hyphenation ("Abstract", "Table", etc.). |
 | | `portuguese`, `brazilian` | `portugues` | **Yes** | Portuguese labels and hyphenation ("Resumo", "Tabela", etc.). |
 | | `spanish` | `espanhol` | No | Spanish labels and hyphenation ("Resumen", "Tabla", etc.). |
@@ -67,16 +67,16 @@ The class supports equivalent options in **English** and **Portuguese**:
 The `autoresTradicional` parameter is adopted as the canonical base in all example manuscripts:
 
 ```latex
-% Official base example (single column, open review, Portuguese, traditional horizontal authors):
+% Official base example (single column, open review, Portuguese, one author per line):
 \documentclass[autoresTradicional]{SBCArt}
 
-% Two-column manuscript with traditional authorship:
+% Two-column manuscript with one author per line:
 \documentclass[twocolumn,autoresTradicional]{SBCArt}
 
 % Anonymous double-blind review submission:
 \documentclass[doubleblind,autoresTradicional]{SBCArt}
 
-% English language article with traditional authorship:
+% English language article with one author per line:
 \documentclass[english,autoresTradicional]{SBCArt}
 
 % Spanish language article with serif typography:
@@ -97,8 +97,8 @@ The `autoresTradicional` parameter is adopted as the canonical base in all examp
 \shortauthor{Example et al. (2026)} % or \autorcurto{...}
 ```
 
-### 4.2 Horizontal Author Arrangement, Affiliations, and Emails
-Author names are arranged **horizontally** in a clean, unified line, accompanied by textual ORCID links and affiliation superscripts. Immediately below, the respective institutions (in italic) and emails (in monospace font with clickable links) are presented:
+### 4.2 Linear Author Arrangement (Name, Affiliation, Email, and ORCID)
+In the SBCArt template, **each author occupies their own line**, featuring their full name in bold, respective affiliation (in italic), contact email (in monospace), and direct ORCID link. This linear structure eliminates the cognitive load of distant superscript cross-references and guarantees seamless linear reading in screen reader software:
 
 ```latex
 \author
@@ -123,9 +123,9 @@ Author names are arranged **horizontally** in a clean, unified line, accompanied
     orcid=0000-0001-5109-3700,
   }
 
-% Institutional mappings and physical addresses:
-\institution{UniExemplo}{Universidade de Exemplo, Rua dos Exemplos, 0, Cidade Exemplo, Brazil}
-\institution{IMT}{Instituto Modelo de Tecnologia, Av. das Amostras, 100, Cidade Modelo, Brazil}
+% Institutional mappings:
+\institution{UniExemplo}{Universidade de Exemplo (UniExemplo)}
+\institution{IMT}{Instituto Modelo de Tecnologia (IMT)}
 ```
 
 ### 4.3 Publication Metadata for JEMS3 and SBC OpenLib (SOL)

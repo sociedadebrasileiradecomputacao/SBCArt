@@ -97,7 +97,7 @@ O **SBCArt** elimina a necessidade de múltiplos templates independentes. Ele co
 | :--- | :--- | :--- | :--- | :--- |
 | **Layout de Colunas** | Coluna simples (`onecolumn`) | Duas colunas (`twocolumn`, `2col`), `singlecolumn`, `1col` | `\documentclass[twocolumn]{SBCArt}` | `docx/SBCArt_2col.docx` |
 | **Modalidade de Revisão**| Aberta com autores (`singleblind`, `notblind`) | Duplo-cega anônima (`doubleblind`, `blind`, `anonymous`) | `\documentclass[doubleblind]{SBCArt}` | `docx/SBCArt_doubleblind.docx` |
-| **Disposição de Autores**| Autoria tradicional (`autoresTradicional`, `authorsTraditional`) | Autoria em linha (`autoresEmLinha`, `authorsRunIn`) | `\documentclass[autoresTradicional]{SBCArt}` | Estilos em bloco |
+| **Disposição de Autores**| Autoria por linha (`autoresTradicional`, `authorsTraditional`) | Alias mantido (`autoresEmLinha`, `authorsRunIn`) | `\documentclass[autoresTradicional]{SBCArt}` | Estilo `SBCAutorLinha` |
 | **Idioma Primário** | Português (`portuguese`, `brazilian`) | Inglês (`english`), Espanhol (`spanish`) | `\documentclass[english]{SBCArt}` | `docx/SBCArt_en.docx` |
 | **Família Tipográfica** | Sem serifa (`sans` / Nimbus / Arial) | Serifada (`serif` / Times) | `\documentclass[serif]{SBCArt}` | Estilos com base Serif |
 | **Estilo Bibliográfico**| Autor-data (`sbc.bst`) | Numérico (`sbc-num.bst`) | `bibstyle=sbc-num` em `\metadata` | Estilo SBCReferencia |
@@ -106,7 +106,7 @@ O **SBCArt** elimina a necessidade de múltiplos templates independentes. Ele co
 
 ### Exemplos de Configuração Combinada em LaTeX:
 ```latex
-% Artigo base oficial (português, coluna simples, autoria tradicional horizontal):
+% Artigo base oficial (português, coluna simples, autoria por linha):
 \documentclass[autoresTradicional]{SBCArt}
 
 % Artigo em inglês, coluna simples, avaliação duplo-cega:
@@ -149,12 +149,12 @@ O modelo SBCArt foi projetado em estrita concordância com as legislações naci
 
 ## 5. Recursos de Acessibilidade Implementados no SBCArt
 
-### 5.1 Disposição Horizontal de Autores, Instituições e E-mails
-No SBCArt, os nomes dos autores são dispostos **horizontalmente** em uma linha elegante e contínua, com seus identificadores textuais ORCID e marcadores de afiliação sobrescritos. Imediatamente abaixo, apresentam-se as respectivas instituições (em itálico) e os e-mails (em fonte monoespaçada com hiperlinks diretos):
+### 5.1 Estrutura de Autores por Linha (Nome, Instituição, E-mail e ORCID)
+No SBCArt, **cada autor é disposto em sua própria linha**, contendo seu nome completo em negrito, sua respectiva instituição (em itálico), seu endereço de e-mail (em fonte monoespaçada) e seu identificador textual ORCID interativo:
 
-$$\text{\textbf{Nome do Autor}}^{\text{índice}} \ [\text{iD: ORCID}]$$
-$$\text{}^{\text{índice}}\text{Instituição e Endereço}$$
-$$\text{\texttt{email@dominio.edu.br}}$$
+$$\text{\textbf{Nome do Autor}} \ \text{\textendash} \ \text{\textit{Instituição}} \ \text{\textendash} \ \text{\texttt{email@dominio.edu.br}} \ \text{\textendash} \ [\text{iD: ORCID}]$$
+
+Essa organização direta elimina a sobrecarga cognitiva de índices sobrescritos remotos e assegura leitura auditiva sequencial perfeita em tecnologias assistivas (NVDA, JAWS, VoiceOver), conforme preconizado pelo relatório de acessibilidade da CEIHC (Sacramento, Rodrigues e Oliveira, 2026).
 
 ### 5.2 Identificadores ORCID Integrados e Ultraleves
 Cada autor possui seu identificador ORCID registrado no preâmbulo:
