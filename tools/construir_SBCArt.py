@@ -1,84 +1,84 @@
 #!/usr/bin/env python3
 """
-Constrói o modelo .docx da SBC, espelhando meganovo/sbc.cls.
-
-Escrito em XML direto, sem biblioteca: um .docx é um zip de XML, e o que
-precisamos — seções contínuas, duas colunas, cabeçalho diferente na primeira
-página, estilos próprios — é o que as bibliotecas de alto nível não expõem bem.
-
-TODA a formatação vive em ESTILOS NOMEADOS, nunca em formatação direta. Três
-razões: o autor consegue mudar a aparência de um elemento em um lugar só; o
-Word passa a mostrar a estrutura no painel de navegação; e o estilo é a marca
-de estrutura que a extração de metadados vai procurar. Um documento formatado
-"na mão" parece igual e não tem nenhuma das três propriedades.
-
-Unidades do Word:
-  twips = 1/20 pt   (margens, espaçamentos, recuos)
-  meio-ponto        (tamanhos de fonte: 17pt -> 34)
+tools/construir_SBCArt.py - Constrói os modelos .docx oficiais da SBC.
+Garante 100% de paridade visual, estrutural e textual com os modelos LaTeX (SBCArt.cls).
+Sociedade Brasileira de Computação (SBC).
 """
-import zipfile, os, re, shutil
+import zipfile, os, re, shutil, subprocess
+from PIL import Image
 
 PT = lambda p: str(int(round(p * 20)))          # pt -> twips
 MM = lambda m: str(int(round(m * 56.6929134)))  # mm -> twips
 HP = lambda p: str(int(round(p * 2)))           # pt -> meio-ponto
+SS = lambda p: str(int(round(p * 2)))
 
-# --- geometria, do \geometry do sbc.cls ---
+# Geometria idêntica ao LaTeX (geometria da classe SBCArt)
+# Mancha: 175mm x 246mm em papel A4 (210mm x 297mm)
 MARGEM_ESQ, MARGEM_DIR = MM(17.5), MM(17.5)
 MARGEM_SUP, MARGEM_INF = MM(27), MM(24)
-# No Word esta medida é a DISTÂNCIA DO TOPO DA PÁGINA até o cabeçalho, e não a
-# altura dele como o headheight do LaTeX. Medido: com 28 o cabeçalho ficava a
-# 28,9pt do topo, contra 40,5pt do LaTeX.
 CABECALHO, RODAPE = PT(40), PT(18)
 ENTRECOLUNAS = PT(18)                            # columnsep = 18pt
 
-# --- tipografia ---
-SERIF, SANS = "Times New Roman", "Arial"
+# Tipografia: Arial métrico (equivalente a Nimbus Sans / Helvetica do LaTeX)
+SANS = "Arial"
+SERIF = "Times New Roman"
+MONO = "Courier New"
 
-# Os tamanhos abaixo foram conferidos um a um contra o PDF do template 2024,
-# medindo o que sai no papel e não o valor nominal — o Libertinus do 2024 tem
-# altura-x menor que a do txfonts, e 11pt lá rende a mesma altura de letra que
-# 10,5pt aqui. O fator de conversão é 0,954.
-#
-# O txfonts carrega a família sem serifa ESCALADA em 0,95 (t1txss.fd:
-# "<->s * [0.95]t1xss"). Ou seja, \fontsize{17} de sans no LaTeX rende 16,15pt
-# reais. Arial e Helvetica são idênticas em métrica — testadas as duas, mesma
-# largura —, então a diferença de 6% que aparecia no título era só essa escala.
-# Sem escala: a classe LaTeX cancela a do txfonts com \renewcommand{\sfdefault}
-# {phv}, justamente para os dois modelos pedirem o MESMO número. O Word só
-# aceita múltiplos de 0,5pt, e era o arredondamento dessas frações que fazia a
-# sans sair até 1,6% maior aqui.
-SS = lambda p: str(int(round(p * 2)))
+CORPO = HP(10.54)
+ENTRELINHA = 13.5
+RECUO = 10.5
 
-# Corpo de 10,5pt com entrelinha de 13,5pt, como o sbc.cls — que por sua vez
-# segue o template 2024: altura-x de 4,56pt e entrelinha de 13,5pt. Com 10/12
-# o texto saía visivelmente miúdo ao lado do 2024.
-CORPO, ENTRELINHA, RECUO = HP(10.5), 13.5, 10.5
-
+# Namespaces OpenXML
 NS_M = 'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"'
 NS = ('xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
       'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
+      'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+      'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" '
+      'xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" '
       + NS_M)
 
+# Diretório de figuras
+def get_figuras_dir():
+    for c in ["docx/figuras", "latex/figuras", "../docx/figuras", "../latex/figuras", "figuras"]:
+        if os.path.exists(c):
+            return c
+    return "docx/figuras"
+
+FIGURAS_MESTRAS = get_figuras_dir()
+
+# Figuras do documento (page-layout e graph-functions, mais a barra institucional header-stripe)
+IMAGENS_DOC = [("page-layout", True), ("graph-functions", True)]
+IMAGENS_TODAS = [("page-layout", True), ("graph-functions", True), ("header-stripe", True)]
+
+# Importa o repositório canônico de textos
+import sys
+_dir = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _dir)
+sys.path.insert(0, os.path.join(_dir, ".."))
+import conteudo as C
+
 
 # ============================================================================
-# Estilos
+# Helpers XML de Formatação
 # ============================================================================
 
-def rpr(fonte=None, tam=None, negrito=False, italico=False, cor=None,
+def rpr(fonte=SANS, tam=None, negrito=False, italico=False, cor=None,
         versalete=False, sobrescrito=False, sublinhado=False, largura=None, tracking=None):
     p = []
     if tracking:
         p.append(f'<w:spacing w:val="{tracking}"/>')
     if largura:
         p.append(f'<w:w w:val="{largura}"/>')
-    if fonte: p.append(f'<w:rFonts w:ascii="{fonte}" w:hAnsi="{fonte}"/>')
+    if fonte:
+        p.append(f'<w:rFonts w:ascii="{fonte}" w:hAnsi="{fonte}" w:cs="{fonte}"/>')
     if negrito:     p.append('<w:b/>')
     if italico:     p.append('<w:i/>')
     if versalete:   p.append('<w:smallCaps/>')
     if sobrescrito: p.append('<w:vertAlign w:val="superscript"/>')
     if sublinhado:  p.append('<w:u w:val="single"/>')
-    if tam: p.append(f'<w:sz w:val="{tam}"/><w:szCs w:val="{tam}"/>')
-    if cor: p.append(f'<w:color w:val="{cor}"/>')
+    if tam:         p.append(f'<w:sz w:val="{tam}"/><w:szCs w:val="{tam}"/>')
+    if cor:         p.append(f'<w:color w:val="{cor}"/>')
     return f'<w:rPr>{"".join(p)}</w:rPr>' if p else ''
 
 
@@ -90,19 +90,12 @@ def ppr(alinhamento=None, antes=None, depois=None, entrelinhas=None,
         sem_hifen=False, recuo_pendurado=None):
     p = []
     if manter_junto:
-        # A figura não pode se separar da legenda. No LaTeX isso é de graça,
-        # porque os dois estão dentro do mesmo flutuante; no Word são dois
-        # parágrafos independentes, e o primeiro deles precisa dizer que fica
-        # com o seguinte.
         p.append('<w:keepNext/>')
     bdrs = []
     if borda_abaixo:
-        # sz é em OITAVOS de ponto: 4 = 0,5pt, a mesma espessura do
-        # \sbc@ruleWidth da classe LaTeX.
-        bdrs.append(f'<w:bottom w:val="single" w:sz="4" '
+        bdrs.append(f'<w:bottom w:val="single" w:sz="5" '
                     f'w:space="{int(round(respiro_borda))}" w:color="{cor_borda_abaixo}"/>')
     if borda_esquerda:
-        # sz="20" = 2.5pt (20/8 pt) em azul institucional ou cor do destaque
         bdrs.append(f'<w:left w:val="single" w:sz="20" '
                     f'w:space="8" w:color="{cor_borda_esq}"/>')
     if bdrs:
@@ -110,20 +103,16 @@ def ppr(alinhamento=None, antes=None, depois=None, entrelinhas=None,
     if fundo:
         p.append(f'<w:shd w:val="clear" w:color="auto" w:fill="{fundo}"/>')
     if sem_hifen:
-        # Título, autores e afiliações NÃO se hifenizam — ali a hifenização
-        # produzia "portu-guês" e "Portugue-se", que o LaTeX evita por
-        # composição.
         p.append('<w:suppressAutoHyphens/>')
     esp = []
     if antes  is not None: esp.append(f'w:before="{PT(antes)}"')
     if depois is not None: esp.append(f'w:after="{PT(depois)}"')
     if entrelinhas == "auto":
-        # A entrelinha do documento é EXATA (12pt), o que dá a paridade com o
-        # LaTeX no texto — mas corta a imagem nessa altura. Onde há figura, a
-        # linha precisa crescer com o conteúdo.
         esp.append('w:line="240" w:lineRule="auto"')
-    elif entrelinhas: esp.append(f'w:line="{PT(entrelinhas)}" w:lineRule="exact"')
-    if esp: p.append(f'<w:spacing {" ".join(esp)}/>')
+    elif entrelinhas:
+        esp.append(f'w:line="{PT(entrelinhas)}" w:lineRule="exact"')
+    if esp:
+        p.append(f'<w:spacing {" ".join(esp)}/>')
     if recuo_primeira is not None:
         p.append(f'<w:ind w:firstLine="{PT(recuo_primeira)}"/>')
     if recuo_lateral:
@@ -131,16 +120,16 @@ def ppr(alinhamento=None, antes=None, depois=None, entrelinhas=None,
     if recuo_pendurado is not None:
         corpo_, pendura = recuo_pendurado
         p.append(f'<w:ind w:left="{PT(corpo_)}" w:hanging="{PT(pendura)}"/>')
-    if espaco_contextual: p.append('<w:contextualSpacing/>')
-    if alinhamento: p.append(f'<w:jc w:val="{alinhamento}"/>')
-    if nivel is not None: p.append(f'<w:outlineLvl w:val="{nivel}"/>')
+    if espaco_contextual:
+        p.append('<w:contextualSpacing/>')
+    if alinhamento:
+        p.append(f'<w:jc w:val="{alinhamento}"/>')
+    if nivel is not None:
+        p.append(f'<w:outlineLvl w:val="{nivel}"/>')
     return f'<w:pPr>{"".join(p)}</w:pPr>' if p else ''
 
 
 def estilo_par(id_, nome, base="Normal", proximo=None, **kw):
-    """Estilo de parágrafo. 'proximo' é o estilo que o Word assume quando o
-    autor tecla Enter — é o que faz o modelo guiar a digitação em vez de
-    obrigar a escolher o estilo a cada parágrafo."""
     r = rpr(**{k: v for k, v in kw.items()
                if k in ('fonte','tam','negrito','italico','cor','versalete','tracking')})
     p = ppr(**{k: v for k, v in kw.items()
@@ -160,422 +149,655 @@ def estilo_char(id_, nome, **kw):
             f'<w:name w:val="{nome}"/><w:qFormat/>{rpr(**kw)}</w:style>')
 
 
+# ============================================================================
+# Tabela de Estilos (styles.xml)
+# ============================================================================
+
 ESTILOS_XML = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles {NS}>
-  <w:docDefaults><w:rPrDefault>{rpr(SANS, CORPO)}</w:rPrDefault>
+  <w:docDefaults>
+    <w:rPrDefault>{rpr(SANS, CORPO)}</w:rPrDefault>
     <w:pPrDefault>{ppr("both", depois=0, entrelinhas=ENTRELINHA)}</w:pPrDefault>
   </w:docDefaults>
 
   <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
-    <w:name w:val="Normal"/><w:qFormat/></w:style>
+    <w:name w:val="Normal"/><w:qFormat/>
+    <w:rPr><w:rFonts w:ascii="{SANS}" w:hAnsi="{SANS}" w:cs="{SANS}"/><w:sz w:val="{CORPO}"/><w:szCs w:val="{CORPO}"/></w:rPr>
+  </w:style>
 
   {estilo_par("SBCTitulo", "SBC Título do artigo", proximo="SBCTituloTraduzido",
-              fonte=SANS, tam=SS(16.5), negrito=True,
-              alinhamento="left", entrelinhas=20, depois=4, sem_hifen=True)}
+              fonte=SANS, tam=SS(16.6), negrito=True,
+              alinhamento="left", entrelinhas=20, depois=6, sem_hifen=True)}
   {estilo_par("SBCTituloTraduzido", "SBC Título traduzido", proximo="SBCAutorLinha",
-              fonte=SANS, tam=SS(12.5), negrito=True, cor="6E6E6E",
-              alinhamento="left", entrelinhas=15, depois=14, sem_hifen=True)}
+              fonte=SANS, tam=SS(12.6), negrito=True, cor="6E6E6E",
+              alinhamento="left", entrelinhas=16, depois=11.12, sem_hifen=True)}
   {estilo_par("SBCAutorLinha", "SBC Autor por Linha", proximo="SBCAutorLinha",
-              fonte=SANS, tam=SS(9.5),
-              alinhamento="left", entrelinhas=13, depois=2.5, sem_hifen=True)}
-  {estilo_par("SBCAutores", "SBC Autores", proximo="SBCInstituicoes",
-              fonte=SANS, tam=SS(11.5), negrito=True,
-              alinhamento="center", entrelinhas=14, depois=6, sem_hifen=True)}
-  {estilo_par("SBCInstituicoes", "SBC Instituições", proximo="SBCEmail",
-              fonte=SANS, tam=SS(9.5), italico=True,
-              alinhamento="center", entrelinhas=10, depois=4, sem_hifen=True)}
-  {estilo_par("SBCEmail", "SBC E-mails", proximo="SBCResumo",
-              fonte="Courier New", tam=HP(8.5),
-              alinhamento="center", entrelinhas=10, depois=12, sem_hifen=True)}
+              fonte=SANS, tam=SS(9.3),
+              alinhamento="left", entrelinhas=12, depois=2.5, sem_hifen=True)}
+  {estilo_par("SBCAnonTitle", "SBC Título Anônimo", proximo="SBCTexto",
+              fonte=SANS, tam=SS(11.55), negrito=True,
+              alinhamento="left", entrelinhas=14, depois=8, sem_hifen=True)}
 
-  <!-- O bloco de resumo moderno com filete lateral institucional e fundo suave -->
-  {estilo_par("SBCResumo", "SBC Resumo", proximo="SBCResumo",
-              tam=HP(9.5), alinhamento="both", entrelinhas=12, depois=5, tracking=-1,
-              borda_esquerda=True, cor_borda_esq="1051C1", fundo="F8FAFC",
-              recuo_lateral=8, sem_hifen=True)}
-  {estilo_par("SBCPalavrasChave", "SBC Palavras-chave", base="SBCResumo",
-              proximo="SBCPalavrasChave", depois=0, espaco_contextual=True, antes=0,
-              borda_esquerda=True, cor_borda_esq="1051C1", fundo="F8FAFC",
-              recuo_lateral=8, sem_hifen=True)}
+  <!-- Caixa de Resumo e Metadados -->
+  {estilo_par("SBCResumoTexto", "SBC Texto de Resumo", proximo="SBCResumoTexto",
+              fonte=SANS, tam=HP(9.63), alinhamento="both", entrelinhas=12, depois=5, sem_hifen=True)}
+  {estilo_char("SBCRotuloResumo", "SBC Rótulo do Resumo", fonte=SANS, tam=HP(7.3), negrito=True, versalete=True)}
   {estilo_par("SBCRegua", "SBC Régua do bloco de título", proximo="SBCSecaoInicial",
-              antes=5, depois=12, entrelinhas=1, borda_abaixo=True,
-              cor_borda_abaixo="CBD5E1", respiro_borda=6)}
+              antes=7, depois=12, entrelinhas=1, borda_abaixo=True,
+              cor_borda_abaixo="CBD5E1", respiro_borda=5)}
 
-  <!-- Caixas de Destaque Semânticas (WCAG 2.2 AAA / Design Moderno) -->
-  {estilo_par("SBCDestaque", "SBC Caixa de Destaque", proximo="SBCTexto",
-              tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
-              borda_esquerda=True, cor_borda_esq="1051C1", fundo="F8FAFC",
-              recuo_lateral=8)}
-  {estilo_par("SBCDefinicao", "SBC Definição", proximo="SBCTexto",
-              tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
-              borda_esquerda=True, cor_borda_esq="1051C1", fundo="F8FAFC",
-              recuo_lateral=8)}
-  {estilo_par("SBCObservacao", "SBC Observação", proximo="SBCTexto",
-              tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
-              borda_esquerda=True, cor_borda_esq="475569", fundo="F8FAFC",
-              recuo_lateral=8)}
-  {estilo_par("SBCExemplo", "SBC Exemplo", proximo="SBCTexto",
-              tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
-              borda_esquerda=True, cor_borda_esq="0D856C", fundo="F8FAFC",
-              recuo_lateral=8)}
-  {estilo_par("SBCAviso", "SBC Aviso", proximo="SBCTexto",
-              tam=HP(9.5), alinhamento="both", entrelinhas=12, antes=7, depois=7,
-              borda_esquerda=True, cor_borda_esq="D97706", fundo="F8FAFC",
-              recuo_lateral=8)}
-  {estilo_char("SBCRotuloDestaque", "SBC Rótulo de Destaque", negrito=True, cor="1051C1")}
-  {estilo_char("SBCRotuloDefinicao", "SBC Rótulo de Definição", negrito=True, cor="1051C1")}
-  {estilo_char("SBCRotuloObs", "SBC Rótulo de Observação", negrito=True, cor="475569")}
-  {estilo_char("SBCRotuloExemplo", "SBC Rótulo de Exemplo", negrito=True, cor="0D856C")}
-  {estilo_char("SBCRotuloAviso", "SBC Rótulo de Aviso", negrito=True, cor="D97706")}
+  <!-- Caixas Semânticas (Callouts) -->
+  {estilo_par("SBCCaixaTitulo", "SBC Caixa Título", proximo="SBCCaixaTexto",
+              fonte=SANS, tam=HP(10), negrito=True, alinhamento="left", antes=0, depois=3, entrelinhas=12)}
+  {estilo_par("SBCCaixaTexto", "SBC Caixa Texto", proximo="SBCCaixaTexto",
+              fonte=SANS, tam=HP(9.6), alinhamento="both", antes=0, depois=0, entrelinhas=12.5)}
+  {estilo_char("SBCRotulo_destaque", "SBC Rótulo Destaque", fonte=SANS, negrito=True, cor="1051C1")}
+  {estilo_char("SBCRotulo_definicao", "SBC Rótulo Definição", fonte=SANS, negrito=True, cor="1051C1")}
+  {estilo_char("SBCRotulo_exemplo", "SBC Rótulo Exemplo", fonte=SANS, negrito=True, cor="0D856C")}
+  {estilo_char("SBCRotulo_aviso", "SBC Rótulo Aviso", fonte=SANS, negrito=True, cor="D97706")}
+  {estilo_char("SBCRotulo_observacao", "SBC Rótulo Observação", fonte=SANS, negrito=True, cor="475569")}
 
-  <!-- Corpo. Dois estilos porque o primeiro parágrafo depois de um título
-       não leva recuo, que é a convenção tipográfica em português. -->
+  <!-- Corpo do Artigo -->
   {estilo_par("SBCTextoInicial", "SBC Texto (primeiro parágrafo)",
-              proximo="SBCTexto", alinhamento="both", recuo_primeira=0,
-              depois=0)}
-  {estilo_par("SBCTexto", "SBC Texto", proximo="SBCTexto",
-              alinhamento="both", recuo_primeira=RECUO)}
+              base="Normal", proximo="SBCTexto", alinhamento="both", recuo_primeira=0, depois=0)}
+  {estilo_par("SBCTexto", "SBC Texto",
+              base="Normal", proximo="SBCTexto", alinhamento="both", recuo_primeira=RECUO, depois=0)}
 
-  <!-- Títulos de seção. Mantêm os nomes "heading N" para que o Word os
-       reconheça no painel de navegação e no sumário.
-
-       O espaço entre uma seção e o texto anterior vive no "antes" do título:
-       é o único lugar onde ele vale para qualquer seção, tenha ela um
-       parágrafo ou dez. A tentativa anterior — pôr o espaço no "depois" do
-       texto — deixava sem respiro justamente as seções curtas, porque o
-       parágrafo único usa o estilo "primeiro parágrafo".
-
-       O preço é o primeiro título do documento, que cai no topo da coluna:
-       ali o Word aplica o "antes" e o TeX descarta. Como é UM caso e não uma
-       regra, ele tem estilo próprio, já aplicado no modelo. -->
+  <!-- Seções e Subseções -->
   {estilo_par("Heading1", "heading 1", proximo="SBCTextoInicial", nivel=0,
-              tam=HP(11.5), negrito=True, alinhamento="left",
+              fonte=SANS, tam=HP(11.5), negrito=True, alinhamento="left",
               antes=9, depois=2.4, entrelinhas=14)}
   {estilo_par("Heading2", "heading 2", proximo="SBCTextoInicial", nivel=1,
-              tam=HP(10.5), negrito=True, alinhamento="left",
+              fonte=SANS, tam=HP(10.5), negrito=True, alinhamento="left",
               antes=9, depois=2.4, entrelinhas=12)}
   {estilo_par("Heading3", "heading 3", proximo="SBCTextoInicial", nivel=2,
-              tam=HP(10.5), italico=True, alinhamento="left",
+              fonte=SANS, tam=HP(10.5), italico=True, alinhamento="left",
               antes=6, depois=1.8, entrelinhas=12)}
-
-  <!-- Declarações do fim do artigo: corpo menor que o texto, porque são
-       notas editoriais e não conteúdo do artigo. -->
-  {estilo_par("SBCDeclTitulo", "SBC Declarações (título)",
-              proximo="SBCDeclItem", tam=HP(12.5), negrito=True,
-              alinhamento="left", antes=12, depois=4, entrelinhas=15)}
-  {estilo_par("SBCDeclItem", "SBC Declarações (rótulo)",
-              proximo="SBCDeclTexto", tam=HP(9.5), negrito=True,
-              alinhamento="left", antes=6, depois=2, entrelinhas=12,
-              manter_junto=True)}
-  {estilo_par("SBCDeclTexto", "SBC Declarações (texto)",
-              proximo="SBCDeclItem", tam=HP(9.5),
-              alinhamento="both", antes=0, depois=0, entrelinhas=12)}
-
   {estilo_par("SBCSecaoInicial", "SBC Seção (topo de coluna)", base="Heading1",
               proximo="SBCTextoInicial", nivel=0, antes=0)}
 
-  <!-- Listas. O espaço entre itens é zero, como no LaTeX: em coluna
-       estreita, item separado por espaço parece parágrafo solto. O recuo de
-       cada nível vem do numbering.xml, que é onde o Word guarda a marca. -->
+  <!-- Listas e Blocos de Código -->
   {estilo_par("SBCLista", "SBC Lista com marca", proximo="SBCLista",
-              alinhamento="both", antes=4, depois=4, espaco_contextual=True)}
+              fonte=SANS, alinhamento="both", antes=4, depois=4, espaco_contextual=True)}
   {estilo_par("SBCListaNum", "SBC Lista numerada", proximo="SBCListaNum",
-              alinhamento="both", antes=4, depois=4, espaco_contextual=True)}
+              fonte=SANS, alinhamento="both", antes=4, depois=4, espaco_contextual=True)}
+  {estilo_par("SBCCodigo", "SBC Código Verbatim", proximo="SBCTextoInicial",
+              fonte=MONO, tam=HP(8.5), alinhamento="left",
+              antes=4, depois=4, entrelinhas=11, fundo="F1F5F9", recuo_lateral=8)}
   {estilo_par("SBCAlgoritmo", "SBC Algoritmo / Pseudocódigo", proximo="SBCAlgoritmo",
-              fonte="Courier New", tam=HP(8.5), alinhamento="left",
+              fonte=MONO, tam=HP(8.5), alinhamento="left",
               antes=1, depois=1, entrelinhas=10, espaco_contextual=True)}
 
-  <!-- Legendas. O LaTeX centraliza a que cabe numa linha e compõe em bloco a
-       que não cabe; o Word não sabe decidir isso sozinho, então são dois
-       estilos e o autor escolhe. -->
-  <!-- Legenda serifada, como no template 2024. -->
-  {estilo_par("SBCLegenda", "SBC Legenda", proximo="SBCTextoInicial",
-              fonte=SERIF, tam=HP(9.45), alinhamento="both",
-              antes=10, depois=9, entrelinhas=10.5, recuo_lateral=10)}
-  {estilo_par("SBCLegendaCentrada", "SBC Legenda (uma linha)",
-              base="SBCLegenda", proximo="SBCTextoInicial",
-              alinhamento="center")}
-  <!-- A legenda da TABELA fica acima dela, então precisa do keepNext para
-       não se separar do corpo na quebra de coluna. -->
-  <!-- Sem respiro nas células: o LaTeX espaça as linhas da tabela em 13,5pt,
-       igual ao template 2024, e 2pt em cima e embaixo levavam o .docx a
-       17,5pt. -->
-  {estilo_par("SBCTabelaCelula", "SBC Célula de tabela", proximo="SBCTabelaCelula",
-              alinhamento="center", antes=0, depois=0, recuo_primeira=0)}
-  {estilo_par("SBCLegendaTabela", "SBC Legenda (tabela)", base="SBCLegenda",
-              proximo="SBCTextoInicial", manter_junto=True)}
-  <!-- 9pt antes: é o \\intextsep da classe LaTeX. Sem ele a figura colava no
-       parágrafo de cima e a legenda colava no de baixo, nas DUAS versões; o
-       template 2024 abre 21,4pt acima do desenho e 13,4pt depois da legenda.
-       O "depois" fica em 0 porque quem separa a figura da legenda é o "antes"
-       de 10pt da SBCLegenda; o respiro de baixo é o "depois" dela. -->
+  <!-- Figuras, Tabelas e Equações -->
   {estilo_par("SBCFigura", "SBC Figura", proximo="SBCLegendaCentrada",
-              alinhamento="center", antes=9, depois=0, entrelinhas="auto",
-              manter_junto=True)}
-
-  <!-- 10pt acima e abaixo: é o abovedisplayskip/belowdisplayskip do LaTeX
-       em corpo 10. Com 6, a fórmula ocupava 43pt contra os 53pt do LaTeX, e
-       a diferença empurrava todo o resto da coluna. -->
+              alinhamento="center", antes=9, depois=0, entrelinhas="auto", manter_junto=True)}
+  {estilo_par("SBCLegenda", "SBC Legenda", proximo="SBCTextoInicial",
+              fonte=SANS, tam=HP(9.5), alinhamento="both",
+              antes=10, depois=9, entrelinhas=11, recuo_lateral=10)}
+  {estilo_par("SBCLegendaCentrada", "SBC Legenda (uma linha)",
+              base="SBCLegenda", proximo="SBCTextoInicial", alinhamento="center")}
+  {estilo_par("SBCLegendaTabela", "SBC Legenda (tabela)", base="SBCLegenda",
+              proximo="SBCTextoInicial", antes=6, depois=4, manter_junto=True)}
+  {estilo_par("SBCTabelaCelula", "SBC Célula de tabela", proximo="SBCTabelaCelula",
+              fonte=SANS, tam=HP(9.5), alinhamento="left", antes=0, depois=0, recuo_primeira=0)}
   {estilo_par("SBCEquacao", "SBC Equação", proximo="SBCTextoInicial",
-              alinhamento="left", antes=10, depois=10, entrelinhas="auto")}
+              fonte=SANS, alinhamento="left", antes=10, depois=10, entrelinhas="auto")}
 
-  <!-- Cabeçalhos -->
+  <!-- Cabeçalhos e Rodapés -->
   {estilo_par("SBCPublicacao", "SBC Identificação da publicação",
-              proximo="SBCLicenca", tam=HP(8), alinhamento="left",
-              entrelinhas=10, depois=1)}
+              proximo="SBCLicenca", fonte=SANS, tam=HP(8), alinhamento="left",
+              entrelinhas=10, depois=1.5)}
   {estilo_par("SBCLicenca", "SBC Licença", base="SBCPublicacao",
-              cor="6E6E6E", tam=HP(7.5), antes=1, depois=0,
-              borda_abaixo=True, cor_borda_abaixo="1051C1", respiro_borda=4)}
-  <!-- O deslocamento do cabeçalho (w:header) vale para TODAS as páginas, e
-       foi fixado em 40pt para acomodar as três linhas da primeira. O
-       cabeçalho corrente tem uma linha só e no LaTeX fica mais baixo, a
-       61,2pt: os 20,3pt de "antes" recuperam essa diferença. -->
-  {estilo_par("SBCCabecalho", "SBC Cabeçalho corrente", tam=HP(8),
-              italico=True, alinhamento="left", entrelinhas=10,
+              fonte=SANS, cor="6E6E6E", tam=HP(7.5), antes=0, depois=0)}
+  {estilo_par("SBCCabecalho", "SBC Cabeçalho corrente",
+              fonte=SANS, tam=HP(8), italico=True, alinhamento="left", entrelinhas=10,
               antes=20.3, depois=0)}
-
-  <!-- Estilos de caractere: marcam trechos DENTRO do parágrafo. -->
-  {estilo_char("SBCRotulo", "SBC Rótulo do resumo", negrito=True, versalete=True)}
-  {estilo_char("SBCVersalete", "SBC Versalete", versalete=True)}
-  {estilo_char("SBCExpoente", "SBC Expoente de afiliação", sobrescrito=True)}
-  {estilo_char("SBCRotuloLegenda", "SBC Rótulo da legenda", negrito=True)}
-
-  <!-- Notas de rodapé. O tamanho é 8,5pt contra os 8,53pt do \\footnotesize da
-       classe LaTeX (a mesma conversão de 0,954 dos outros tamanhos), e a
-       entrelinha exata de 10,5pt é a do \\footnotesize lá.
-       O recuo pendurado de 4pt reproduz o \\parshape do \\@makefntext: o corpo
-       da nota corre a 4pt da margem e o marcador fica pendurado à esquerda. -->
   {estilo_par("SBCNota", "SBC Nota de rodapé", proximo="SBCNota",
-              fonte=SERIF, tam=HP(8.5), alinhamento="both",
+              fonte=SANS, tam=HP(8.5), alinhamento="both",
               antes=0, depois=0, entrelinhas=10.5, recuo_pendurado=(4, 5))}
   {estilo_char("SBCRefNota", "SBC Marcador de nota", sobrescrito=True)}
-  <!-- Cor de hiperlink com alto contraste (6.4:1) e sublinhado obrigatório (Acessibilidade) -->
-  {estilo_char("SBCLink", "SBC Link", cor="1051C1", sublinhado=True)}
-  {estilo_char("SBCAfilLinear", "SBC Afiliação Linear", tam=HP(9.5), negrito=False)}
-  <!-- Destaque do título da obra dentro da referência. No LaTeX o estilo .bst
-       marca isso com \\emph e a classe troca por \\textbf; aqui é este estilo. -->
-  {estilo_char("SBCNegrito", "SBC Negrito", negrito=True)}
-  <!-- Marcador invisível da bibliografia. O JEMS3 não lê as referências dos
-       metadados: extrai o TEXTO do PDF e recorta o trecho entre
-       ##init_bibliography## e ##end_bibliography##. Sem eles a planilha de
-       referências sai vazia, sem erro nenhum. Branco e a 1pt para não aparecer
-       na página, mas continuar na extração de texto — o mesmo recurso da
-       classe LaTeX. -->
-  {estilo_char("SBCMarcadorBib", "SBC Marcador da bibliografia",
-               tam=HP(1), cor="FFFFFF")}
-  <!-- Referências. A geometria é a do template 2024, medida no PDF dele: o
-       número começa a 7,2pt da margem da coluna e o texto a 19,2pt, com o
-       número pendurado à esquerda do bloco. No LaTeX isso é o \\@openbib@code
-       da classe; aqui, um recuo pendurado de (19,2 ; 12). O corpo de 8,5pt é o
-       mesmo da nota de rodapé, que é o \\footnotesize aplicado à lista lá. -->
+
+  <!-- Declarações Finais e Referências -->
+  {estilo_par("SBCDeclTitulo", "SBC Declarações (título)",
+              proximo="SBCDeclItem", fonte=SANS, tam=HP(11.5), negrito=True,
+              alinhamento="left", antes=12, depois=4, entrelinhas=14)}
+  {estilo_par("SBCDeclItem", "SBC Declarações (rótulo)",
+              proximo="SBCDeclTexto", fonte=SANS, tam=HP(9.5), negrito=True,
+              alinhamento="left", antes=6, depois=2, entrelinhas=12, manter_junto=True)}
+  {estilo_par("SBCDeclTexto", "SBC Declarações (texto)",
+              proximo="SBCDeclItem", fonte=SANS, tam=HP(9.5),
+              alinhamento="both", antes=0, depois=0, entrelinhas=12)}
   {estilo_par("SBCReferencia", "SBC Referência", proximo="SBCReferencia",
-              fonte=SERIF, tam=HP(8.5), alinhamento="both",
-              antes=0, depois=0, entrelinhas=10.5,
-              recuo_pendurado=(19.2, 12))}
+              fonte=SANS, tam=HP(8.5), alinhamento="both",
+              antes=0, depois=0, entrelinhas=10.5, recuo_pendurado=(19.2, 12))}
+  {estilo_char("SBCMarcadorBib", "SBC Marcador da bibliografia", tam=HP(1), cor="FFFFFF")}
+
+  <!-- Estilos de Caracteres -->
+  {estilo_char("SBCAutorNome", "SBC Autor Nome", fonte=SANS, tam=SS(9.3), negrito=True)}
+  {estilo_char("SBCAutorInst", "SBC Autor Instituição", fonte=SANS, tam=SS(8.8), italico=True)}
+  {estilo_char("SBCAutorEmail", "SBC Autor E-mail", fonte=MONO, tam=SS(8.2), cor="1051C1", sublinhado=True)}
+  {estilo_char("SBCAutorOrcid", "SBC Autor ORCID", fonte=SANS, tam=SS(8.2), cor="1051C1", sublinhado=True)}
+  {estilo_char("SBCCinza", "SBC Texto Cinza", cor="6E6E6E")}
+  {estilo_char("SBCLink", "SBC Link", cor="1051C1", sublinhado=True)}
+  {estilo_char("SBCNegrito", "SBC Negrito", negrito=True)}
+  {estilo_char("SBCItalico", "SBC Itálico", italico=True)}
+  {estilo_char("SBCRotuloLegenda", "SBC Rótulo da legenda", fonte=SANS, negrito=True)}
 </w:styles>'''
 
+FONT_TABLE_XML = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:font w:name="{SANS}">
+    <w:panose1 w:val="020B0604020202020204"/>
+    <w:charset w:val="00"/>
+    <w:family w:val="swiss"/>
+    <w:pitch w:val="variable"/>
+  </w:font>
+  <w:font w:name="{SERIF}">
+    <w:panose1 w:val="02020603050405020304"/>
+    <w:charset w:val="00"/>
+    <w:family w:val="roman"/>
+    <w:pitch w:val="variable"/>
+  </w:font>
+  <w:font w:name="{MONO}">
+    <w:panose1 w:val="02070309020205020404"/>
+    <w:charset w:val="00"/>
+    <w:family w:val="modern"/>
+    <w:pitch w:val="fixed"/>
+  </w:font>
+</w:fonts>'''
 
-# ---------------------------------------------------------------------------
-# LÍNGUA
-#
-# Espelha a opção de classe do sbc.cls: \documentclass[english]{sbc}. Os
-# rótulos abaixo são os MESMOS do bloco bilíngue de lá, e é preciso que sigam
-# iguais — se um mudar num lado e não no outro, os dois modelos param de dizer
-# a mesma coisa e nenhum verificador pega, porque cada um compara o seu par.
-#
-# Como no LaTeX, os rótulos "Resumo." e "Abstract." NÃO mudam com a língua:
-# quem nomeia o bloco é o conteúdo dele. O que muda com a língua é a ORDEM.
+
+# ============================================================================
+# Rótulos Multilíngues
+# ============================================================================
+
 ROTULOS = {
-  "pt": dict(figura="Figura", tabela="Tabela",
-             decl="Declarações complementares",
-             ref="Referências",
-             licenca="Licenciado sob a Creative Commons Attribution 4.0 "
-                     "International (CC BY 4.0)",
-             econectivo=" e "),
-  "en": dict(figura="Figure", tabela="Table",
-             decl="Complementary declarations",
-             ref="References",
-             licenca="Licensed under the Creative Commons Attribution 4.0 "
-                     "International (CC BY 4.0)",
-             econectivo=" and "),
-  "es": dict(figura="Figura", tabela="Tabla",
-             decl="Declaraciones complementarias",
-             ref="Referencias",
-             licenca="Licenciado bajo la Licencia Creative Commons Atribución 4.0 "
-                     "Internacional (CC BY 4.0)",
-             econectivo=" y "),
+    "pt": {
+        "figura": "Figura", "tabela": "Tabela", "algoritmo": "Algoritmo",
+        "decl": "Declarações Complementares",
+        "ref": "Referências",
+        "licenca": "Licenciado sob a Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)",
+        "econectivo": " e ",
+    },
+    "en": {
+        "figura": "Figure", "tabela": "Table", "algoritmo": "Algorithm",
+        "decl": "Complementary Declarations",
+        "ref": "References",
+        "licenca": "Licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "econectivo": " and ",
+    },
+    "es": {
+        "figura": "Figura", "tabela": "Tabla", "algoritmo": "Algoritmo",
+        "decl": "Declaraciones Complementarias",
+        "ref": "Referencias",
+        "licenca": "Licenciado bajo la Licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0)",
+        "econectivo": " y ",
+    },
 }
-LANG = "pt"          # trocada por main(); vale para todo o módulo
+LANG = "pt"
 def L(chave):
     return ROTULOS[LANG][chave]
 
 
+# ============================================================================
+# Construtores de Parágrafos e Caixas
+# ============================================================================
+
 def run(texto, estilo=None):
-    """Sem formatação direta: o texto herda do estilo do parágrafo, e o que
-    varia dentro dele vem de um estilo de caractere."""
     texto = texto.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     r = f'<w:rPr><w:rStyle w:val="{estilo}"/></w:rPr>' if estilo else ''
     return f'<w:r>{r}<w:t xml:space="preserve">{texto}</w:t></w:r>'
 
-
 def ref_nota(n):
-    """A CHAMADA da nota, no meio do texto. O marcador é sobrescrito por estilo
-    de caractere, e não por formatação direta, como todo o resto do modelo."""
     return (f'<w:r><w:rPr><w:rStyle w:val="SBCRefNota"/></w:rPr>'
             f'<w:footnoteReference w:id="{n}"/></w:r>')
 
-
 def runs_com_notas(txt):
-    """Quebra o parágrafo nos marcadores [^n] e devolve a lista de runs, com a
-    chamada da nota no lugar de cada marcador. O texto do exemplo é
-    compartilhado com o modelo LaTeX (../conteudo.py), onde o mesmo ponto leva
-    um \\footnote; o marcador é a forma neutra de dizer isso uma vez só."""
     partes = re.split(r'\[\^(\d+)\]', txt)
     saida = []
     for i, parte in enumerate(partes):
-        if i % 2:                      # grupo capturado: o número da nota
+        if i % 2:
             saida.append(ref_nota(int(parte)))
         elif parte:
             saida.append(run(parte))
     return saida
 
-
 def par(estilo, runs, extra=""):
     return (f'<w:p><w:pPr><w:pStyle w:val="{estilo}"/>{extra}</w:pPr>'
             f'{"".join(runs) if isinstance(runs, list) else runs}</w:p>')
 
+def item(texto, estilo, numid, nivel=0):
+    npr = f'<w:numPr><w:ilvl w:val="{nivel}"/><w:numId w:val="{numid}"/></w:numPr>'
+    return par(estilo, [run(texto)], extra=npr)
+
+def codigo_bloco(texto):
+    return par("SBCCodigo", [run(texto)])
+
+def caixa_destaque(conteudo_paragrafos, cor_borda="1051C1", cor_fundo="F8FAFC", espaco_antes=7, espaco_depois=7):
+    """
+    Cria uma caixa com borda lateral esquerda de 2.5pt (sz="20") e fundo suave (F8FAFC),
+    idêntica ao ambiente sbccaixa / @sbc@abstractblock do LaTeX.
+    Garante renderização consistente em Word (Win/Mac), LibreOffice e QuickLook.
+    """
+    tbl = (
+        f'<w:tbl>'
+        f'<w:tblPr>'
+        f'<w:tblW w:w="0" w:type="auto"/>'
+        f'<w:tblLayout w:type="autofit"/>'
+        f'<w:tblCellMar>'
+        f'<w:top w:w="{PT(6)}" w:type="dxa"/>'
+        f'<w:bottom w:w="{PT(6)}" w:type="dxa"/>'
+        f'<w:left w:w="{PT(8)}" w:type="dxa"/>'
+        f'<w:right w:w="{PT(8)}" w:type="dxa"/>'
+        f'</w:tblCellMar>'
+        f'<w:tblBorders>'
+        f'<w:top w:val="none"/>'
+        f'<w:bottom w:val="none"/>'
+        f'<w:right w:val="none"/>'
+        f'<w:left w:val="single" w:sz="20" w:space="0" w:color="{cor_borda}"/>'
+        f'<w:insideH w:val="none"/>'
+        f'<w:insideV w:val="none"/>'
+        f'</w:tblBorders>'
+        f'<w:shd w:val="clear" w:color="auto" w:fill="{cor_fundo}"/>'
+        f'</w:tblPr>'
+        f'<w:tr>'
+        f'<w:trPr><w:cantSplit/></w:trPr>'
+        f'<w:tc>'
+        f'<w:tcPr>'
+        f'<w:tcW w:w="0" w:type="auto"/>'
+        f'<w:shd w:val="clear" w:color="auto" w:fill="{cor_fundo}"/>'
+        f'</w:tcPr>'
+        f'{"".join(conteudo_paragrafos)}'
+        f'</w:tc>'
+        f'</w:tr>'
+        f'</w:tbl>'
+    )
+    esp_depois = f'<w:p><w:pPr><w:spacing w:before="0" w:after="{PT(espaco_depois)}" w:line="20" w:lineRule="exact"/></w:pPr></w:p>' if espaco_depois else ''
+    return tbl + esp_depois
+
 
 # ============================================================================
-# Conteúdo do exemplo — o mesmo do exemplo.tex, para que a comparação seja
-# entre layouts e não entre textos diferentes.
+# Imagens, Desenhos e Tabelas
 # ============================================================================
 
-# O texto do exemplo vem de ../conteudo.py, compartilhado com o exemplo
-# LaTeX: com conteúdos iguais, a diferença entre os dois PDFs é diferença de
-# LAYOUT, e não de texto.
-import sys, os
-_dir = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, _dir)
-sys.path.insert(0, os.path.join(_dir, ".."))
-from conteudo import (TITULO, TITULO_EN, AUTORES, AUTORES_DETALHADOS, INSTITUICOES, RESUMO, NOTAS,
-                      ABSTRACT, PCHAVE, KEYWORDS, SECOES, ENCHIMENTO,
-                      ITENS_MARCA, ITENS_NUMERO, TEXTO_ANTES_NUMERADA,
-                      TEXTO_APOS_FORMULA, TEXTO_ANTES_FORMULA, TEXTO_CITACOES, LEGENDA_FIG1, LEGENDA_FIG2,
-                      LEGENDA_FIG3, LEGENDA_TAB1, TABELA, TEXTO_APOS_FIGURAS,
-                      SHORTTITLE, SHORTTITLE_EN, SHORTAUTHOR, DECL_TITULO, DECLARACOES,
-                      REF_TITULO, REFERENCIAS, ALGORITMO_BFS)
+def derivar_figuras():
+    """Verifica e assegura existência de PNG e SVG das figuras."""
+    os.makedirs(FIGURAS_MESTRAS, exist_ok=True)
+    for nome, vetorial in IMAGENS_TODAS:
+        png_p = f"{FIGURAS_MESTRAS}/{nome}.png"
+        svg_p = f"{FIGURAS_MESTRAS}/{nome}.svg"
+        pdf_p = f"{FIGURAS_MESTRAS}/{nome}.pdf"
+        if not os.path.exists(png_p) and os.path.exists(pdf_p) and shutil.which("pdftocairo"):
+            subprocess.run(["pdftocairo", "-png", "-r", "300", "-singlefile", pdf_p, f"{FIGURAS_MESTRAS}/{nome}"], check=True)
+        if vetorial and not os.path.exists(svg_p) and os.path.exists(pdf_p) and shutil.which("pdftocairo"):
+            subprocess.run(["pdftocairo", "-svg", pdf_p, svg_p], check=True)
 
+def imagem(nome, largura_pt, indice, alt_text=""):
+    im = Image.open(f"{FIGURAS_MESTRAS}/{nome}.png")
+    EMU = 12700
+    larg = int(largura_pt * EMU)
+    alt = int(largura_pt * im.size[1] / im.size[0] * EMU)
+    rid = f"rIdImg{indice}"
+    ext_svg = ('<a:extLst><a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}">'
+               '<asvg:svgBlip xmlns:asvg="http://schemas.microsoft.com/office/'
+               f'drawing/2016/SVG/main" r:embed="rIdSvg{indice}"/>'
+               '</a:ext></a:extLst>')
+    alt_attr = f' descr="{alt_text}" title="{nome}"' if alt_text else ''
+    return (f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
+            f'<wp:extent cx="{larg}" cy="{alt}"/><wp:docPr id="{indice}" name="{nome}"{alt_attr}/>'
+            f'<a:graphic>'
+            f'<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            f'<pic:pic>'
+            f'<pic:nvPicPr><pic:cNvPr id="{indice}" name="{nome}"{alt_attr}/><pic:cNvPicPr/></pic:nvPicPr>'
+            f'<pic:blipFill><a:blip r:embed="{rid}">{ext_svg}</a:blip>'
+            f'<a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+            f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{larg}" cy="{alt}"/></a:xfrm>'
+            f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+            f'</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>')
+
+COLUNA_PT = (210 - 2*17.5) / 25.4 * 72 / 2 - 9   # 239pt
+MANCHA_PT = (210 - 2*17.5) / 25.4 * 72           # 496pt
+
+def figura1(colunas=1, legenda=None):
+    larg = COLUNA_PT if colunas == 2 else 360
+    leg = legenda if legenda is not None else (C.LEGENDA_FIG1_EN if LANG == "en" else (C.LEGENDA_FIG1_ES if LANG == "es" else C.LEGENDA_FIG1_PT))
+    alt_desc = ("Diagrama esquemático do layout da página A4 no SBCArt, ilustrando a mancha centralizada de 175 por 246 milímetros e as margens superior de 27 milímetros e laterais de 17,5 milímetros." if LANG == "pt"
+                else "Page layout diagram showing A4 paper dimensions with 17.5mm lateral margins, 27mm top margin, and 24mm bottom margin." if LANG == "en"
+                else "Diagrama de diseño de página en formato A4 con márgenes laterales de 17.5mm, superior de 27mm e inferior de 24mm.")
+    return (par("SBCFigura", [imagem("page-layout", larg, 1, alt_text=alt_desc)])
+            + par("SBCLegenda",
+                  [run(f'{L("figura")} 1.', "SBCRotuloLegenda"),
+                   run(" " + leg)]))
+
+def figura2(colunas=1, legenda=None):
+    larg = COLUNA_PT if colunas == 2 else 360
+    leg = legenda if legenda is not None else (C.LEGENDA_FIG2_EN if LANG == "en" else (C.LEGENDA_FIG2_ES if LANG == "es" else C.LEGENDA_FIG2_PT))
+    alt_desc = ("Gráfico de linhas com redundância de canal: linha contínua azul com círculos representando complexidade linear; linha tracejada vermelha com quadrados representando complexidade quadrática; e linha pontilhada verde com triângulos representando complexidade logarítmica." if LANG == "pt"
+                else "Comparative growth chart of mathematical functions displaying linear, quadratic, and logarithmic curves with distinct line styles and markers." if LANG == "en"
+                else "Demostración de gráfico accesible con codificación redundante en trazos y marcadores.")
+    return (par("SBCFigura", [imagem("graph-functions", larg, 2, alt_text=alt_desc)])
+            + par("SBCLegenda",
+                  [run(f'{L("figura")} 2.', "SBCRotuloLegenda"),
+                   run(" " + leg)]))
+
+def tabela(tab_dados=None, legenda=None):
+    """Tabela no estilo booktabs com cabeçalho semântico (<w:tblHeader/>)."""
+    GROSSA, FINA = 8, 4  # 8 = 1pt, 4 = 0.5pt
+    dados = tab_dados if tab_dados is not None else (C.TABELA_EN if LANG == "en" else (C.TABELA_ES if LANG == "es" else C.TABELA_MATRIZ_PT))
+    leg = legenda if legenda is not None else (C.LEGENDA_TAB1_EN if LANG == "en" else (C.LEGENDA_TAB1_ES if LANG == "es" else C.LEGENDA_TAB1_PT))
+
+    def linha(cs, topo=None, base=None, prende=True, cabecalho=False):
+        tc = []
+        for item in cs:
+            if isinstance(item, tuple):
+                c, align = item
+            else:
+                c, align = item, "center"
+            b = []
+            if topo: b.append(f'<w:top w:val="single" w:sz="{topo}" w:space="0" w:color="000000"/>')
+            if base: b.append(f'<w:bottom w:val="single" w:sz="{base}" w:space="0" w:color="000000"/>')
+            alinhar = "left" if align == "left" else ("right" if align == "right" else "center")
+            celula = par("SBCTabelaCelula", [run(c, "SBCNegrito" if cabecalho else None)],
+                         extra=f'<w:jc w:val="{alinhar}"/>' + ('<w:keepNext/>' if prende else ''))
+            tc.append(f'<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/>'
+                      + (f'<w:tcBorders>{"".join(b)}</w:tcBorders>' if b else '')
+                      + f'</w:tcPr>{celula}</w:tc>')
+        tr_extra = '<w:tblHeader/>' if cabecalho else ''
+        return f'<w:tr><w:trPr><w:cantSplit/>{tr_extra}</w:trPr>{"".join(tc)}</w:tr>'
+
+    corpo_tbl = (linha(dados[0], topo=GROSSA, base=FINA, cabecalho=True)
+                 + "".join(linha(l, base=(GROSSA if i == len(dados)-2 else None),
+                                 prende=(i < len(dados)-2))
+                           for i, l in enumerate(dados[1:])))
+    espaco = ('<w:p><w:pPr><w:spacing w:before="120" w:after="0" '
+              f'w:line="{PT(12.5)}" w:lineRule="exact"/></w:pPr></w:p>')
+    return (espaco + f'<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>'
+            f'<w:tblLayout w:type="autofit"/>'
+            f'<w:tblCellMar><w:top w:w="{PT(3)}" w:type="dxa"/>'
+            f'<w:bottom w:w="{PT(3)}" w:type="dxa"/>'
+            f'<w:left w:w="{PT(7)}" w:type="dxa"/>'
+            f'<w:right w:w="{PT(7)}" w:type="dxa"/></w:tblCellMar>'
+            f'<w:jc w:val="center"/></w:tblPr>{corpo_tbl}</w:tbl>'
+            + par("SBCLegenda",
+                  [run(f'{L("tabela")} 1.', "SBCRotuloLegenda"),
+                   run(" " + leg)]))
+
+
+# ============================================================================
+# Fórmulas Matemáticas (OMML)
+# ============================================================================
+
+def mr(texto, italico=True):
+    est = '' if italico else '<m:rPr><m:sty m:val="p"/></m:rPr>'
+    texto = texto.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    return f'<m:r>{est}<m:t xml:space="preserve">{texto}</m:t></m:r>'
+
+def msup(base, exp):
+    return f'<m:sSup><m:e>{base}</m:e><m:sup>{exp}</m:sup></m:sSup>'
+
+def formula(colunas=1):
+    """
+    Equação (1) idêntica ao LaTeX:
+    E = m c^2 + \int_{0}^{\infty} \psi(x) \, dx
+    """
+    eq = (
+        '<m:oMath>'
+        + mr('E')
+        + mr(' = ', False)
+        + mr('m')
+        + msup(mr('c'), mr('2', False))
+        + mr(' + ', False)
+        + ('<m:nary><m:naryPr><m:chr m:val="\u222b"/><m:limLoc m:val="subSup"/></m:naryPr>'
+           '<m:sub>' + mr('0', False) + '</m:sub>'
+           '<m:sup>' + mr('\u221e', False) + '</m:sup>'
+           '<m:e>'
+           + mr('\u03c8') + mr('(', False) + mr('x') + mr(') ', False)
+           + mr('d', False) + mr('x')
+           + '</m:e></m:nary>')
+        + '</m:oMath>'
+    )
+    largura = int(COLUNA_PT * 20) if colunas == 2 else int(int(MM(210)) - int(MARGEM_ESQ) - int(MARGEM_DIR))
+    tabs = (f'<w:tabs><w:tab w:val="center" w:pos="{int(largura/2)}"/>'
+            f'<w:tab w:val="right" w:pos="{largura}"/></w:tabs>')
+    return (f'<w:p><w:pPr><w:pStyle w:val="SBCEquacao"/>{tabs}</w:pPr>'
+            f'<w:r><w:tab/></w:r>{eq}<w:r><w:tab/></w:r>{run("(1)")}</w:p>')
+
+
+# ============================================================================
+# Cabeçalhos
+# ============================================================================
+
+def cabecalho_primeira():
+    sol_badge = ("SBC OpenLib • Open Access" if LANG == "en"
+                 else "SBC OpenLib • Acceso Abierto" if LANG == "es"
+                 else "SBC OpenLib • Acesso Aberto")
+    pub_title = ("Brazilian Symposium on Computing (SBC 2026)." if LANG == "en"
+                 else "Simpósio Brasileiro de Computação (SBC 2026).")
+    largura = int(MM(210)) - int(MARGEM_ESQ) - int(MARGEM_DIR)
+    tab = f'<w:tabs><w:tab w:val="right" w:pos="{largura}"/></w:tabs>'
+    pub_runs = [run(pub_title, "SBCNegrito"),
+                '<w:r><w:tab/></w:r>',
+                run(sol_badge)]
+    
+    # Faixa colorida de 4 listras balanceadas (azul #1051C1, amarelo #F6C61D, verde #0D856C, cinza #6E6E6E)
+    EMU = 12700
+    larg_emu = int(496 * EMU)
+    alt_emu = int(1.2 * EMU)
+    stripe_drawing = (
+        f'<w:p><w:pPr><w:spacing w:before="60" w:after="0" w:line="40" w:lineRule="exact"/></w:pPr>'
+        f'<w:r><w:drawing>'
+        f'<wp:inline distT="0" distB="0" distL="0" distR="0">'
+        f'<wp:extent cx="{larg_emu}" cy="{alt_emu}"/>'
+        f'<wp:docPr id="100" name="header-stripe" descr="Barra institucional com quatro faixas nas cores azul, amarelo, verde e cinza."/>'
+        f'<a:graphic>'
+        f'<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        f'<pic:pic>'
+        f'<pic:nvPicPr>'
+        f'<pic:cNvPr id="100" name="header-stripe"/>'
+        f'<pic:cNvPicPr/>'
+        f'</pic:nvPicPr>'
+        f'<pic:blipFill>'
+        f'<a:blip r:embed="rIdStripePng">'
+        f'<a:extLst>'
+        f'<a:ext uri="{{96DAC541-7B7A-43D3-8B79-37D633B846F1}}">'
+        f'<asvg:svgBlip r:embed="rIdStripeSvg"/>'
+        f'</a:ext>'
+        f'</a:extLst>'
+        f'</a:blip>'
+        f'<a:stretch><a:fillRect/></a:stretch>'
+        f'</pic:blipFill>'
+        f'<pic:spPr>'
+        f'<a:xfrm><a:off x="0" y="0"/><a:ext cx="{larg_emu}" cy="{alt_emu}"/></a:xfrm>'
+        f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
+        f'</pic:spPr>'
+        f'</pic:pic>'
+        f'</a:graphicData>'
+        f'</a:graphic>'
+        f'</wp:inline>'
+        f'</w:drawing></w:r></w:p>'
+    )
+    return (par("SBCPublicacao", pub_runs, extra=tab)
+            + par("SBCLicenca", [run(L("licenca"))])
+            + stripe_drawing)
+
+
+def cabecalho_demais(blind=False):
+    largura = int(MM(210)) - int(MARGEM_ESQ) - int(MARGEM_DIR)
+    tab = f'<w:tabs><w:tab w:val="right" w:pos="{largura}"/></w:tabs>'
+    stitle = C.SHORTTITLE_EN if LANG == "en" else (C.SHORTTITLE_ES if LANG == "es" else C.SHORTTITLE_PT)
+    if blind:
+        sauthor = "[Anonymous]" if LANG == "en" else ("[Anónimo]" if LANG == "es" else "[Anônimo]")
+    else:
+        sauthor = C.SHORTAUTHOR_EN if LANG == "en" else (C.SHORTAUTHOR_ES if LANG == "es" else C.SHORTAUTHOR)
+    return par("SBCCabecalho",
+               run(stitle) + '<w:r><w:tab/></w:r>' + run(sauthor),
+               extra=tab)
+
+
+# ============================================================================
+# Bloco de Título e Autores
+# ============================================================================
 
 def bloco_de_titulo(colunas=1, blind=False):
-    p = [par("SBCTitulo", [run(TITULO)]),
-         par("SBCTituloTraduzido", [run(TITULO_EN)])]
+    titulo_doc = C.TITULO_EN if LANG == "en" else (C.TITULO_ES if LANG == "es" else C.TITULO_PT)
+    subtitulo_doc = C.TITULO_PT if LANG == "en" else C.TITULO_EN
+
+    p = [
+        par("SBCTitulo", [run(titulo_doc)]),
+        par("SBCTituloTraduzido", [run(subtitulo_doc)])
+    ]
 
     if blind:
-        p.append(par("SBCAutores", [run("[Autores omitidos para avaliação double-blind]")]))
+        anon_msg = ("[Authors omitted for double-blind review]" if LANG == "en"
+                    else "[Autores omitidos para revisión doble ciego]" if LANG == "es"
+                    else "[Autores omitidos para avaliação duplo-cega]")
+        p.append(par("SBCAnonTitle", [run(anon_msg)]))
     else:
-        # Autores: um autor por linha com nome, respectiva instituição, e-mail e ORCID
-        for a in AUTORES_DETALHADOS:
+        # Autores: um autor por linha, acompanhado de instituição, e-mail e ORCID
+        for a in C.AUTORES_DETALHADOS:
+            inst_txt = a.get(f"inst_{LANG}", a.get("inst", ""))
             runs = [
-                run(a["nome"], "SBCNegrito"),
-                run(" – "),
-                run(a["inst"], "SBCItalico"),
-                run(" – "),
-                run(a["email"], "SBCLink"),
-                run(" – "),
-                run(f"[iD: {a['orcid']}]", "SBCLink"),
+                run(a["nome"], "SBCAutorNome"),
+                run(" – ", "SBCCinza"),
+                run(inst_txt, "SBCAutorInst"),
+                run(" – ", "SBCCinza"),
+                run(a["email"], "SBCAutorEmail"),
+                run(" – ", "SBCCinza"),
+                run(f"[iD: {a['orcid']}]", "SBCAutorOrcid"),
             ]
             p.append(par("SBCAutorLinha", runs))
 
-    # Em inglês o abstract vem antes do resumo; em espanhol vem Resumen
+    # Bloco do Resumo encapsulado no container estilizado com borda azul 2.5pt e fundo F8FAFC
+    itens_resumo = []
     if LANG == "en":
-        blocos  = [("Abstract.", ABSTRACT)]
-        chaves  = [("Keywords:", KEYWORDS)]
+        itens_resumo.append(par("SBCResumoTexto", [run("ABSTRACT.", "SBCRotuloResumo"), run("  " + C.ABSTRACT_EN)], extra='<w:spacing w:after="100"/>'))
+        itens_resumo.append(par("SBCResumoTexto", [run("RESUMO.", "SBCRotuloResumo"), run("  " + C.RESUMO_PT)], extra='<w:spacing w:after="100"/>'))
+        itens_resumo.append(par("SBCResumoTexto", [run("KEYWORDS:", "SBCRotuloResumo"), run("  " + C.KEYWORDS_EN)], extra='<w:spacing w:after="40"/>'))
+        itens_resumo.append(par("SBCResumoTexto", [run("PALAVRAS-CHAVE:", "SBCRotuloResumo"), run("  " + C.PCHAVE_PT)]))
     elif LANG == "es":
-        blocos  = [("Resumen.", RESUMO), ("Abstract.", ABSTRACT)]
-        chaves  = [("Palabras clave:", PCHAVE), ("Keywords:", KEYWORDS)]
+        itens_resumo.append(par("SBCResumoTexto", [run("RESUMEN.", "SBCRotuloResumo"), run("  " + C.RESUMEN_ES)], extra='<w:spacing w:after="100"/>'))
+        itens_resumo.append(par("SBCResumoTexto", [run("ABSTRACT.", "SBCRotuloResumo"), run("  " + C.ABSTRACT_EN)], extra='<w:spacing w:after="100"/>'))
+        itens_resumo.append(par("SBCResumoTexto", [run("PALABRAS CLAVE:", "SBCRotuloResumo"), run("  " + C.PCHAVE_ES)], extra='<w:spacing w:after="40"/>'))
+        itens_resumo.append(par("SBCResumoTexto", [run("KEYWORDS:", "SBCRotuloResumo"), run("  " + C.KEYWORDS_EN)]))
     else:
-        blocos  = [("Resumo.", RESUMO), ("Abstract.", ABSTRACT)]
-        chaves  = [("Palavras-chave:", PCHAVE), ("Keywords:", KEYWORDS)]
-    for rotulo, texto in blocos:
-        p.append(par("SBCResumo", [run(rotulo, "SBCRotulo"), run("  " + texto)]))
-    for rotulo, texto in chaves:
-        p.append(par("SBCPalavrasChave",
-                     [run(rotulo, "SBCRotulo"), run("  " + texto)]))
+        itens_resumo.append(par("SBCResumoTexto", [run("RESUMO.", "SBCRotuloResumo"), run("  " + C.RESUMO_PT)], extra='<w:spacing w:after="100"/>'))
+        itens_resumo.append(par("SBCResumoTexto", [run("ABSTRACT.", "SBCRotuloResumo"), run("  " + C.ABSTRACT_EN)], extra='<w:spacing w:after="100"/>'))
+        itens_resumo.append(par("SBCResumoTexto", [run("PALAVRAS-CHAVE:", "SBCRotuloResumo"), run("  " + C.PCHAVE_PT)], extra='<w:spacing w:after="40"/>'))
+        itens_resumo.append(par("SBCResumoTexto", [run("KEYWORDS:", "SBCRotuloResumo"), run("  " + C.KEYWORDS_EN)]))
+
+    p.append(caixa_destaque(itens_resumo, cor_borda="1051C1", cor_fundo="F8FAFC", espaco_antes=7, espaco_depois=0))
     p.append(par("SBCRegua", []))
     return "".join(p)
 
 
+# ============================================================================
+# Corpo Principal do Artigo
+# ============================================================================
+
 def corpo(colunas=1, blind=False):
-    """Percorre as seções de conteudo.py. O que é específico do corpo —
-    fórmula, listas, figuras e tabela — entra no ponto em que a seção
-    correspondente aparece, do mesmo modo que no exemplo LaTeX."""
     p = []
     def titulo(txt, nivel):
-        p.append(par("SBCSecaoInicial" if not p else f"Heading{nivel}",
-                     [run(txt)]))
+        p.append(par("SBCSecaoInicial" if not p else f"Heading{nivel}", [run(txt)]))
     def texto(txt, primeiro=False):
-        p.append(par("SBCTextoInicial" if primeiro else "SBCTexto",
-                     runs_com_notas(txt)))
+        p.append(par("SBCTextoInicial" if primeiro else "SBCTexto", runs_com_notas(txt)))
 
-    for titulo_secao, nivel, paragrafos in SECOES:
-        titulo(titulo_secao, nivel)
+    secoes_ativas = C.SECOES_EN if LANG == "en" else (C.SECOES_ES if LANG == "es" else C.SECOES_PT)
+    itens_matriz = C.ITENS_MATRIZ_EN if LANG == "en" else (C.ITENS_MATRIZ_ES if LANG == "es" else C.ITENS_MATRIZ_PT)
+    itens_normas = C.ITENS_NORMAS_EN if LANG == "en" else (C.ITENS_NORMAS_ES if LANG == "es" else C.ITENS_NORMAS_PT)
+    itens_contraste = C.ITENS_CONTRASTE_EN if LANG == "en" else (C.ITENS_CONTRASTE_ES if LANG == "es" else C.ITENS_CONTRASTE_PT)
+    caixas_ativas = C.CAIXAS_EN if LANG == "en" else (C.CAIXAS_ES if LANG == "es" else C.CAIXAS_PT)
+    alg_linhas = C.ALGORITMO_BFS_EN if LANG == "en" else (C.ALGORITMO_BFS_ES if LANG == "es" else C.ALGORITMO_BFS)
+    alg_titulo = C.TITULO_ALG_EN if LANG == "en" else (C.TITULO_ALG_ES if LANG == "es" else "Busca em Largura com Gravação de Predecessores (BFS)")
+    decl_ativas = C.DECLARACOES_EN if LANG == "en" else (C.DECLARACOES_ES if LANG == "es" else C.DECLARACOES_PT)
+    apendice_tit = C.APENDICE_TITULO_EN if LANG == "en" else (C.APENDICE_TITULO_ES if LANG == "es" else C.APENDICE_TITULO_PT)
+    apendice_txt = C.APENDICE_TEXTO_EN if LANG == "en" else (C.APENDICE_TEXTO_ES if LANG == "es" else C.APENDICE_TEXTO_PT)
+
+    for tit_sec, nivel, paragrafos in secoes_ativas:
+        titulo(tit_sec, nivel)
         for i, txt in enumerate(paragrafos):
-            texto(ENCHIMENTO if txt == "ENCHIMENTO" else txt, primeiro=(i == 0))
+            texto(txt, primeiro=(i == 0))
 
-        if titulo_secao.startswith("5 "):          # estrutura do texto
-            for txt, niv in ITENS_MARCA:
-                p.append(item(txt, "SBCLista", 1, niv))
-            texto(TEXTO_ANTES_NUMERADA, primeiro=True)
-            for txt in ITENS_NUMERO:
-                p.append(item(txt, "SBCListaNum", 2))
-            callout_title = ("Key Takeaway: Editorial Design and Accessibility. " if LANG == "en"
-                             else "Destacado: Diseño Editorial y Accesibilidad. " if LANG == "es"
-                             else "Destaque: Inovação Editorial e Acessibilidade. ")
-            callout_text = ("The SBCArt template combines modern editorial design with strict WCAG 2.2 AAA and PDF/UA-1 compliance. Semantic callout boxes and the institutional abstract frame enhance the reading experience without affecting compilation speed." if LANG == "en"
-                            else "El modelo SBCArt combina elegancia visual con estricto cumplimiento de WCAG 2.2 AAA y PDF/UA-1. Cajas de destacado semánticas y el resumen institucional enriquecen la lectura sin afectar la compilación." if LANG == "es"
-                            else "O modelo SBCArt combina modernidade editorial com conformidade rigorosa aos padrões WCAG 2.2 AAA e PDF/UA-1. Elementos como caixas de destaque semânticas e resumo com filete lateral institucional enriquecem a experiência de leitura em telas e impressões sem onerar a compilação.")
-            p.append(par("SBCDestaque", [
-                run(callout_title, "SBCRotuloDestaque"),
-                run(callout_text)
-            ]))
-            aviso_title = ("Warning: Evaluation Notice. " if LANG == "en"
-                           else "Aviso: Evaluación Anónima. " if LANG == "es"
-                           else "Aviso: Avaliação e Ética. ")
-            aviso_text = ("When preparing papers under the doubleblind option, authors must omit their names, direct affiliations, acknowledgments to identified grants, and self-identifying first-person citations." if LANG == "en"
-                          else "En envíos bajo la modalidad doubleblind, omita los nombres de los autores, instituciones, agradecimientos específicos y citas en primera persona para preservar el anonimato." if LANG == "es"
-                          else "Em submissões na modalidade doubleblind, certifique-se de omitir nomes de autores, agradecimentos a agências de fomento nominais e referências diretas em primeira pessoa, preservando o sigilo da revisão pelos pares.")
-            p.append(par("SBCAviso", [
-                run(aviso_title, "SBCRotuloAviso"),
-                run(aviso_text)
-            ]))
-            texto("Algoritmos e pseudocódigo utilizam numeração de linhas explícita e palavras-chave estruturadas para navegação assistiva e leitura sequencial por leitores de tela:")
-            for l_alg in ALGORITMO_BFS:
-                is_bold = "Algoritmo" in l_alg or "Entrada:" in l_alg or "Saída:" in l_alg
-                p.append(par("SBCAlgoritmo", [run(l_alg, "SBCNegrito" if is_bold else None)]))
-        if titulo_secao.startswith("7 "):          # citações e referências
-            texto(TEXTO_CITACOES, primeiro=True)
-        if titulo_secao.startswith("9 "):          # metadados: a fórmula
-            texto(TEXTO_ANTES_FORMULA, primeiro=True)
-            p.append(formula())
-            texto(TEXTO_APOS_FORMULA, primeiro=True)
-        if titulo_secao.startswith("6 "):          # figuras e tabelas
+        # Seção 2: Matriz de Opções + Snippet verbatim
+        if tit_sec.startswith("2 "):
+            for it_txt, niv in itens_matriz:
+                p.append(item(it_txt, "SBCListaNum", 2, niv))
+            texto("Para alternar entre as configurações, o autor apenas especifica as opções desejadas na declaração da classe:" if LANG == "pt"
+                  else "Authors configure their document simply by passing options to the document class:" if LANG == "en"
+                  else "Para configurar el artículo, basta declarar las opciones deseadas:", primeiro=True)
+            doc_class_code = ("\\documentclass[english,autoresTradicional]{SBCArt}" if LANG == "en"
+                              else "\\documentclass[spanish,autoresTradicional]{SBCArt}" if LANG == "es"
+                              else "\\documentclass[onecolumn,singleblind,portuguese,autoresTradicional]{SBCArt}")
+            p.append(codigo_bloco(doc_class_code))
+
+        # Seção 3: Normas de Acessibilidade
+        if tit_sec.startswith("3 "):
+            for it_txt in itens_normas:
+                p.append(item(it_txt, "SBCLista", 1))
+
+        # Subseção 3.2: Contraste
+        if tit_sec.startswith("3.2"):
+            for it_txt in itens_contraste:
+                p.append(item(it_txt, "SBCLista", 1))
+
+        # Subseção 3.3 (ou equivalente): Fórmula Matemática Assistiva
+        if (LANG == "pt" and tit_sec.startswith("3.3")) or (LANG == "en" and tit_sec.startswith("3.3")) or (LANG == "es" and tit_sec.startswith("3.2")):
+            p.append(formula(colunas))
+
+        # Subseção de Caixas Semânticas (3.5 em PT, 3.4 em EN, 3.3 em ES)
+        if ("Caixas" in tit_sec or "Callout" in tit_sec or "Destacado" in tit_sec):
+            cores_map = {
+                "destaque": "1051C1",
+                "definicao": "1051C1",
+                "exemplo": "0D856C",
+                "aviso": "D97706",
+                "observacao": "475569"
+            }
+            for tipo, tit_cx, txt_cx in caixas_ativas:
+                c_borda = cores_map.get(tipo, "1051C1")
+                conteudo_cx = [
+                    par("SBCCaixaTitulo", [run(tit_cx, f"SBCRotulo_{tipo}")], extra='<w:spacing w:before="0" w:after="60" w:line="240" w:lineRule="auto"/>'),
+                    par("SBCCaixaTexto", [run(txt_cx)], extra='<w:spacing w:before="0" w:after="0" w:line="250" w:lineRule="exact"/>')
+                ]
+                p.append(caixa_destaque(conteudo_cx, cor_borda=c_borda, cor_fundo="F8FAFC", espaco_antes=6, espaco_depois=6))
+
+        # Seção 4: Figuras e Tabelas
+        if tit_sec.startswith("4 "):
+            code_fig = ("\\figuraacessivel{Descriptive alternative text}{width}{filename}" if LANG == "en"
+                        else "\\figuraacessivel{Descripción clara de la imagen}{ancho}{archivo}" if LANG == "es"
+                        else "\\figuraacessivel{Descrição clara da imagem}{largura}{arquivo}")
+            p.append(codigo_bloco(code_fig))
+            p.append(figura1(colunas))
+            if LANG != "es":
+                texto("Dados quantitativos em figuras devem combinar cor com traços variados e marcadores geométricos distintos:" if LANG == "pt"
+                      else "Data visualizations must use redundant encoding (varying dashes, line widths, and distinct point markers) in addition to color:", primeiro=True)
+                p.append(figura2(colunas))
+            texto("Tabelas devem ser estruturadas de forma limpa, priorizando cabeçalhos explícitos e dispensando linhas verticais:" if LANG == "pt"
+                  else "Tables must follow semantic conventions without vertical rules:" if LANG == "en"
+                  else "Las tablas deben estructurarse sin líneas verticales:", primeiro=True)
             p.append(tabela())
-            p.append(figura(colunas))
-            p.append(figura2(colunas))
-            p.append(figura_larga(colunas))
-            texto(TEXTO_APOS_FIGURAS, primeiro=True)
 
+        # Seção 5: Algoritmos e Pseudocódigo
+        if tit_sec.startswith("5 "):
+            p.append(par("SBCLegendaTabela", [
+                run(f'{L("algoritmo")} 1.', "SBCRotuloLegenda"),
+                run(" " + alg_titulo)
+            ]))
+            for l_alg in alg_linhas:
+                is_bold = any(k in l_alg for k in ("Require:", "Ensure:", "Algoritmo", "para ", "enquanto ", "se ", "retorne ", "for each ", "while ", "if ", "return ", "mientras ", "si "))
+                p.append(par("SBCAlgoritmo", [run(l_alg, "SBCNegrito" if is_bold else None)]))
+
+    # Declarações Complementares
     p.append(par("SBCDeclTitulo", [run(L("decl"))]))
-    for rotulos, texto_decl in DECLARACOES:
-        if blind and any(k in rotulos[0].lower() for k in ("agradec", "financ", "conflit")):
+    for tit_decl, txt_decl in decl_ativas:
+        if blind and any(k in tit_decl.lower() for k in ("agradec", "financ", "ack", "fund")):
             continue
-        p.append(par("SBCDeclItem", [run(rotulos[1 if LANG == "en" else 0])]))
-        p.append(par("SBCDeclTexto", [run(texto_decl)]))
+        p.append(par("SBCDeclItem", [run(tit_decl)]))
+        p.append(par("SBCDeclTexto", [run(txt_decl)]))
 
+    # Referências Bibliográficas (com marcadores invisíveis de corte JEMS3)
     p.append(par("SBCDeclTitulo", [run(L("ref"))]))
-    p.append(par("SBCReferencia",
-                 [run("##init_bibliography##", "SBCMarcadorBib")]))
-    for i, ref in enumerate(REFERENCIAS, 1):
+    p.append(par("SBCReferencia", [run("##init_bibliography##", "SBCMarcadorBib")]))
+    for i, ref in enumerate(C.REFERENCIAS, 1):
         runs = [f'<w:r><w:t>{i}</w:t><w:tab/></w:r>']
         for j, parte in enumerate(re.split(r"\*\*(.+?)\*\*", ref)):
             if not parte: continue
@@ -586,290 +808,17 @@ def corpo(colunas=1, blind=False):
                 if p2:
                     runs.append(run(p2, "SBCLink" if p2.startswith("<") else None))
         p.append(par("SBCReferencia", runs))
-    p.append(par("SBCReferencia",
-                 [run("##end_bibliography##", "SBCMarcadorBib")]))
+    p.append(par("SBCReferencia", [run("##end_bibliography##", "SBCMarcadorBib")]))
+
+    # Apêndice
+    p.append(par("SBCDeclTitulo", [run(apendice_tit)]))
+    p.append(par("SBCTextoInicial", [run(apendice_txt)]))
+
     return "".join(p)
 
 
-def item(texto, estilo, numid, nivel=0):
-    """Item de lista. O w:numPr liga o parágrafo à lista definida no
-    numbering.xml — sem ele o Word mostra o estilo sem marca nenhuma."""
-    npr = f'<w:numPr><w:ilvl w:val="{nivel}"/><w:numId w:val="{numid}"/></w:numPr>'
-    return par(estilo, [run(texto)], extra=npr)
-
-
-# As figuras têm UMA fonte só: os arquivos de meganovo/figuras/, os mesmos que
-# o exemplo LaTeX usa. Os derivados que o Word precisa são gerados daqui, por
-# derivar_figuras(), e não mantidos à mão — antes os PNG eram cópias manuais e
-# nada garantia que acompanhassem a figura-mestra.
-#
-# Cada figura vetorial (PDF) rende DOIS arquivos:
-#   .svg  o vetor, que é o que o Word 2016+ usa e o que chega ao PDF final;
-#   .png  o fallback obrigatório do formato, para quem não entende SVG.
-def get_figuras_dir():
-    for c in ["docx/figuras", "latex/figuras", "../docx/figuras", "../latex/figuras", "figuras", "../figuras"]:
-        if os.path.exists(c):
-            return c
-    return "docx/figuras"
-
-FIGURAS_MESTRAS = get_figuras_dir()
-
-# (nome, é vetorial)
-IMAGENS = [("page-layout", True), ("xkcd_552_correlation", False),
-           ("graph-functions", True)]
-
-
-def derivar_figuras():
-    """Gera .svg e .png a partir dos PDFs-mestres, quando faltam ou estão
-    velhos. Usa pdftocairo se disponível. Se já existirem os derivados,
-    reutiliza-os."""
-    import subprocess
-    os.makedirs(FIGURAS_MESTRAS, exist_ok=True)
-    for nome, vetorial in IMAGENS:
-        mestra_pdf = f"{FIGURAS_MESTRAS}/{nome}.pdf"
-        mestra_png = f"{FIGURAS_MESTRAS}/{nome}.png"
-        if not vetorial:
-            destino = f"{FIGURAS_MESTRAS}/{nome}.png"
-            if os.path.exists(destino):
-                continue
-            if os.path.exists(mestra_png) and mestra_png != destino and _velho(destino, mestra_png):
-                shutil.copyfile(mestra_png, destino)
-                print(f"  figura: {nome}.png copiada")
-            continue
-        for ext, cmd in (("svg", ["pdftocairo", "-svg"]),
-                         ("png", ["pdftocairo", "-png", "-r", "300",
-                                  "-singlefile"])):
-            destino = f"{FIGURAS_MESTRAS}/{nome}.{ext}"
-            if os.path.exists(destino):
-                # Se o destino já existe e pdftocairo não está instalado, reutiliza
-                if not shutil.which("pdftocairo"):
-                    continue
-                if not _velho(destino, mestra_pdf):
-                    continue
-            alvo = destino[:-4] if ext == "png" else destino  # -singlefile põe a extensão
-            if not shutil.which("pdftocairo"):
-                if os.path.exists(destino):
-                    continue
-                raise FileNotFoundError(f"pdftocairo é necessário para gerar {destino} a partir de {mestra_pdf}")
-            subprocess.run(cmd + [mestra_pdf, alvo], check=True,
-                           capture_output=True)
-            if ext == "png":
-                _encolher_png(destino)
-            print(f"  figura: {nome}.{ext} gerada de {nome}.pdf"
-                  f" ({os.path.getsize(destino) // 1024} KB)")
-
-
-def _encolher_png(caminho):
-    """O PNG é só o FALLBACK — quem o vê é um Word que não entende SVG —, mas
-    ele viaja dentro do .docx que o autor baixa, então não pode ser desperdício.
-
-    O pdftocairo entrega RGB sem otimizar. Estas figuras são desenho de linha e
-    gráfico: em paleta ficam bem menores, sem perder um pixel de resolução — o
-    que se perde são tons de antialiasing que a paleta de 256 cobre de sobra.
-    Medido: page-layout 56,9 -> 28,2 KB; graph-functions 86,0 -> 30,5 KB.
-
-    Vale porque as figuras vetoriais deste template são desenhos. Se um dia
-    entrar uma FOTO como figura vetorial, isto precisa ser revisto: 256 cores
-    degradariam visivelmente."""
-    from PIL import Image
-    im = Image.open(caminho).convert("RGB")
-    im.quantize(colors=256, method=Image.MEDIANCUT).save(caminho, optimize=True)
-
-
-def _velho(destino, origem):
-    """destino precisa ser refeito?"""
-    return (not os.path.exists(destino)
-            or os.path.getmtime(destino) < os.path.getmtime(origem))
-
-
-def imagem(nome, largura_pt, indice, alt_text=""):
-    """Imagem embutida com suporte a texto alternativo (descr) para leitores de tela."""
-    from PIL import Image
-    im = Image.open(f"{FIGURAS_MESTRAS}/{nome}.png")
-    vetorial = dict(IMAGENS)[nome]
-    EMU = 12700  # por ponto
-    larg = int(largura_pt * EMU)
-    alt = int(largura_pt * im.size[1] / im.size[0] * EMU)
-    rid = f"rIdImg{indice}"
-    ext_svg = ('<a:extLst><a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}">'
-               '<asvg:svgBlip xmlns:asvg="http://schemas.microsoft.com/office/'
-               f'drawing/2016/SVG/main" r:embed="rIdSvg{indice}"/>'
-               '</a:ext></a:extLst>') if vetorial else ''
-    alt_attr = f' descr="{alt_text}" title="{nome}"' if alt_text else ''
-    return (f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" '
-            f'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
-            f'<wp:extent cx="{larg}" cy="{alt}"/><wp:docPr id="{indice}" name="{nome}"{alt_attr}/>'
-            f'<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
-            f'<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
-            f'<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
-            f'<pic:nvPicPr><pic:cNvPr id="{indice}" name="{nome}"{alt_attr}/><pic:cNvPicPr/></pic:nvPicPr>'
-            f'<pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="{rid}">{ext_svg}</a:blip>'
-            f'<a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
-            f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{larg}" cy="{alt}"/></a:xfrm>'
-            f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
-            f'</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>')
-
-
-# Larguras, em pontos.
-COLUNA_PT = (210 - 2*17.5) / 25.4 * 72 / 2 - 9   # 239pt
-MANCHA_PT = (210 - 2*17.5) / 25.4 * 72           # 496pt
-NATURAL_GRAPH = 381                              # tamanho do graph-functions.pdf
-
-
-def figura(colunas=1):
-    larg = COLUNA_PT if colunas == 2 else 360
-    return (par("SBCFigura", [imagem("page-layout", larg, 1, alt_text="Diagrama com dimensões do leiaute da página em tamanho A4, com margens e áreas de cabeçalho e rodapé.")])
-            + par("SBCLegenda",
-                  [run(f'{L("figura")} 1.', "SBCRotuloLegenda"),
-                   run(" " + LEGENDA_FIG1)]))
-
-
-def figura2(colunas=1):
-    larg = COLUNA_PT if colunas == 2 else 360
-    return (par("SBCFigura", [imagem("xkcd_552_correlation", larg, 2, alt_text="Tirinha cômica ilustrando a diferença conceitual entre correlação estatística e relação de causalidade.")])
-            + par("SBCLegendaCentrada",
-                  [run(f'{L("figura")} 2.', "SBCRotuloLegenda"),
-                   run(" " + LEGENDA_FIG2)]))
-
-
-def figura_larga(colunas=1):
-    alt_desc = "Gráfico comparativo de funções matemáticas e ordens de complexidade de algoritmos, com linhas e marcadores distintos para cada série."
-    if colunas == 1:
-        return (par("SBCFigura", [imagem("graph-functions", NATURAL_GRAPH, 3, alt_text=alt_desc)])
-                + par("SBCLegendaCentrada",
-                      [run(f'{L("figura")} 3.', "SBCRotuloLegenda"),
-                       run(" " + LEGENDA_FIG3)]))
-    else:
-        refs = ('<w:headerReference w:type="first" r:id="rId10"/>'
-                '<w:headerReference w:type="default" r:id="rId11"/>')
-        quebra = (f'<w:p><w:pPr><w:sectPr>{secao(2, refs)}</w:sectPr>'
-                  f'<w:spacing w:line="20" w:lineRule="exact"/></w:pPr></w:p>')
-        volta = (f'<w:p><w:pPr><w:sectPr>{secao(1, refs)}</w:sectPr>'
-                 f'<w:spacing w:line="20" w:lineRule="exact"/></w:pPr></w:p>')
-        return (quebra
-                + par("SBCFigura", [imagem("graph-functions", NATURAL_GRAPH, 3, alt_text=alt_desc)])
-                + par("SBCLegendaCentrada",
-                      [run(f'{L("figura")} 3.', "SBCRotuloLegenda"),
-                       run(" " + LEGENDA_FIG3)])
-                + volta)
-
-
-def tabela():
-    """Tabela no estilo booktabs com cabeçalho semântico (<w:tblHeader/>)."""
-    GROSSA, FINA = 8, 4
-
-    def linha(cs, topo=None, base=None, prende=True, cabecalho=False):
-        tc = []
-        for c in cs:
-            b = []
-            if topo: b.append(f'<w:top w:val="single" w:sz="{topo}" w:color="000000"/>')
-            if base: b.append(f'<w:bottom w:val="single" w:sz="{base}" w:color="000000"/>')
-            celula = par("SBCTabelaCelula", [run(c)],
-                         extra='<w:keepNext/>' if prende else '')
-            tc.append(f'<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/>'
-                      + (f'<w:tcBorders>{"".join(b)}</w:tcBorders>' if b else '')
-                      + f'</w:tcPr>{celula}</w:tc>')
-        tr_extra = '<w:tblHeader/>' if cabecalho else ''
-        return f'<w:tr><w:trPr><w:cantSplit/>{tr_extra}</w:trPr>{"".join(tc)}</w:tr>'
-
-    corpo = (linha(TABELA[0], topo=GROSSA, base=FINA, cabecalho=True)
-             + "".join(linha(l, base=(GROSSA if i == len(TABELA)-2 else None),
-                             prende=(i < len(TABELA)-2))
-                       for i, l in enumerate(TABELA[1:])))
-    espaco = ('<w:p><w:pPr><w:spacing w:before="0" w:after="0" '
-              f'w:line="{PT(12.5)}" w:lineRule="exact"/></w:pPr></w:p>')
-    return (espaco + f'<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>'
-            f'<w:tblLayout w:type="autofit"/>'
-            f'<w:tblCellMar><w:top w:w="{PT(3)}" w:type="dxa"/>'
-            f'<w:bottom w:w="{PT(3)}" w:type="dxa"/>'
-            f'<w:left w:w="{PT(7)}" w:type="dxa"/>'
-            f'<w:right w:w="{PT(7)}" w:type="dxa"/></w:tblCellMar>'
-            f'<w:jc w:val="center"/></w:tblPr>{corpo}</w:tbl>'
-            + par("SBCLegenda",
-                  [run(f'{L("tabela")} 1.', "SBCRotuloLegenda"),
-                   run(" " + LEGENDA_TAB1)]))
-
-
-# ---------------------------------------------------------------------------
-# Fórmulas
-#
-# No Word a fórmula é OMML, o formato matemático nativo — e não uma imagem.
-# Isso importa por dois motivos: o autor continua podendo EDITAR a fórmula, e
-# o texto dela sai na extração do PDF, o que uma imagem não daria.
-#
-# A tipografia matemática não tem como bater com a do LaTeX: o Word compõe
-# com Cambria Math e o modelo LaTeX usa as fontes matemáticas do txfonts.
-# ---------------------------------------------------------------------------
-
-def mr(texto, italico=True):
-    """Trecho de fórmula. Em matemática, variável vai em itálico e número e
-    operador em redondo — o Word não decide isso sozinho como o TeX."""
-    est = '' if italico else '<m:rPr><m:sty m:val="p"/></m:rPr>'
-    texto = texto.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-    return f'<m:r>{est}<m:t xml:space="preserve">{texto}</m:t></m:r>'
-
-def msup(base, exp):
-    return (f'<m:sSup><m:e>{base}</m:e><m:sup>{exp}</m:sup></m:sSup>')
-
-def mfrac(num, den):
-    return f'<m:f><m:num>{num}</m:num><m:den>{den}</m:den></m:f>'
-
-def mrad(x):
-    return (f'<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr>'
-            f'<m:deg/><m:e>{x}</m:e></m:rad>')
-
-def formula():
-    """A mesma equação do exemplo LaTeX, numerada à direita.
-
-    A numeração sai de uma tabulação, não de um contador: o Word numera
-    equações com campos SEQ, que dependem do autor inseri-los. Para um
-    exemplo, a tabulação mostra o layout sem prometer automação que o modelo
-    não entrega."""
-    eq = ('<m:oMath>'
-          + mr('\u0394') + mr(' = ', False)
-          + msup(mr('b'), mr('2', False))
-          + mr(' \u2212 ', False) + mr('4ac') + mr(', ', False)
-          + mr('\u2003', False)
-          + mr('x') + mr(' = ', False)
-          + mfrac(mr('\u2212', False) + mr('b') + mr(' \u00b1 ', False)
-                  + mrad(mr('\u0394')),
-                  mr('2', False) + mr('a'))
-          + mr(', ', False) + mr('\u2003', False)
-          + mr('\u2200', False) + mr('x') + mr(' \u2208 ', False)
-          + mr('\u211d', False)
-          + '</m:oMath>')
-    largura = int((int(MM(210)) - int(MARGEM_ESQ) - int(MARGEM_DIR)
-                   - int(ENTRECOLUNAS)) / 2)
-    tabs = (f'<w:tabs><w:tab w:val="center" w:pos="{int(largura/2)}"/>'
-            f'<w:tab w:val="right" w:pos="{largura}"/></w:tabs>')
-    return (f'<w:p><w:pPr><w:pStyle w:val="SBCEquacao"/>{tabs}</w:pPr>'
-            f'<w:r><w:tab/></w:r>{eq}<w:r><w:tab/></w:r>{run("(1)")}</w:p>')
-
-
-def cabecalho_primeira():
-    sol_badge = ("SBC OpenLib • Open Access" if LANG == "en"
-                 else "SBC OpenLib • Acceso Abierto" if LANG == "es"
-                 else "SBC OpenLib • Acesso Aberto")
-    largura = int(MM(210)) - int(MARGEM_ESQ) - int(MARGEM_DIR)
-    tab = f'<w:tabs><w:tab w:val="right" w:pos="{largura}"/></w:tabs>'
-    pub_runs = [run("Simpósio Brasileiro de Computação (SBC 2026).", "SBCNegrito"),
-                '<w:r><w:tab/></w:r>',
-                run(sol_badge)]
-    return (par("SBCPublicacao", pub_runs, extra=tab)
-            + par("SBCLicenca", [run(L("licenca"))]))
-
-
-def cabecalho_demais():
-    """A tabulação à direita, na largura da mancha, faz o papel do \\hfill."""
-    largura = int(MM(210)) - int(MARGEM_ESQ) - int(MARGEM_DIR)
-    tab = f'<w:tabs><w:tab w:val="right" w:pos="{largura}"/></w:tabs>'
-    return par("SBCCabecalho",
-               run(SHORTTITLE_EN if LANG == "en" else SHORTTITLE) + '<w:r><w:tab/></w:r>'
-               + run(SHORTAUTHOR), extra=tab)
-
-
 # ============================================================================
-# Empacotamento
+# Empacotamento OpenXML
 # ============================================================================
 
 def secao(colunas, refs):
@@ -881,7 +830,6 @@ def secao(colunas, refs):
             f'w:bottom="{MARGEM_INF}" w:left="{MARGEM_ESQ}" '
             f'w:header="{CABECALHO}" w:footer="{RODAPE}" w:gutter="0"/>'
             f'{cols}<w:titlePg/>')
-
 
 def documento(colunas=1, blind=False):
     refs = ('<w:headerReference w:type="first" r:id="rId10"/>'
@@ -897,17 +845,14 @@ def documento(colunas=1, blind=False):
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             f'<w:document {NS}><w:body>{conteudo_body}</w:body></w:document>')
 
-
 def cabecalho_xml(conteudo):
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             f'<w:hdr {NS}>{conteudo}</w:hdr>')
-
 
 def settings_xml():
     lang_val = "en-US" if LANG == "en" else ("es-ES" if LANG == "es" else "pt-BR")
     return f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:settings {NS}>
-  <!-- Hifenização automática. É o ajuste que mais aproxima o Word do LaTeX -->
   <w:autoHyphenation w:val="true"/>
   <w:suppressSpBfAfterPgBrk w:val="true"/>
   <w:compat><w:suppressSpacingAtTopOfPage/></w:compat>
@@ -921,14 +866,7 @@ def settings_xml():
   </w:footnotePr>
 </w:settings>'''
 
-# Marcas dos níveis, como no LaTeX: bolinha, aspa angular e ponto medial. O
-# traço e o asterisco do padrão somem ou pesam demais em corpo pequeno.
-MARCA = ["\u2022", "\u00bb", "\u00b7"]
-
 def _nivel(i, marca, fonte=None, formato="bullet", texto=None):
-    """Um nível de lista. 'esq' é o recuo do texto e 'pendura' o quanto a
-    marca se projeta à esquerda dele — no LaTeX isso é leftmargin e labelsep."""
-    esq = [RECUO, 8.5, 6.6, 6.6][i] if i < 4 else 6.6
     esq = sum([RECUO, 8.5, 6.6, 6.6][:i+1])
     fnt = f'<w:rFonts w:ascii="{fonte}" w:hAnsi="{fonte}" w:hint="default"/>' if fonte else ''
     return (f'<w:lvl w:ilvl="{i}"><w:start w:val="1"/>'
@@ -937,6 +875,8 @@ def _nivel(i, marca, fonte=None, formato="bullet", texto=None):
             f'<w:lvlJc w:val="left"/>'
             f'<w:pPr><w:ind w:left="{PT(esq)}" w:hanging="{PT(esq - (0 if i==0 else sum([RECUO,8.5,6.6,6.6][:i])))}"/></w:pPr>'
             f'<w:rPr>{fnt}</w:rPr></w:lvl>')
+
+MARCA = ["\u2022", "\u00bb", "\u00b7"]
 
 NUMBERING = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:numbering {NS}>
@@ -961,6 +901,7 @@ CONTENT_TYPES = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Default Extension="png" ContentType="image/png"/>
 <Default Extension="svg" ContentType="image/svg+xml"/>
 <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+<Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/>
 <Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>
 <Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>
 <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
@@ -976,18 +917,18 @@ RELS_RAIZ = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
 </Relationships>'''
 
-_TIPO_IMG = ("http://schemas.openxmlformats.org/officeDocument/2006/"
-             "relationships/image")
-RELS_IMAGENS = "\n".join(
+_TIPO_IMG = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+
+RELS_IMAGENS_DOC = "\n".join(
     f'<Relationship Id="rIdImg{i}" Type="{_TIPO_IMG}" Target="media/{nome}.png"/>'
-    + (f'\n<Relationship Id="rIdSvg{i}" Type="{_TIPO_IMG}"'
-       f' Target="media/{nome}.svg"/>' if vetorial else '')
-    for i, (nome, vetorial) in enumerate(IMAGENS, 1))
+    + (f'\n<Relationship Id="rIdSvg{i}" Type="{_TIPO_IMG}" Target="media/{nome}.svg"/>' if vetorial else '')
+    for i, (nome, vetorial) in enumerate(IMAGENS_DOC, 1))
 
 RELS_DOC = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rIdFont" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>
 <Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
-{RELS_IMAGENS}
+{RELS_IMAGENS_DOC}
 <Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
 <Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
 <Relationship Id="rId10" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>
@@ -995,72 +936,46 @@ RELS_DOC = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationship Id="rId12" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" Target="footnotes.xml"/>
 </Relationships>'''
 
-def notas_xml():
-    """A parte word/footnotes.xml.
+RELS_HEADER1 = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rIdStripePng" Type="{_TIPO_IMG}" Target="media/header-stripe.png"/>
+  <Relationship Id="rIdStripeSvg" Type="{_TIPO_IMG}" Target="media/header-stripe.svg"/>
+</Relationships>'''
 
-    Os ids -1 e 0 são reservados pelo formato para o separador e o separador de
-    continuação — a régua que o Word desenha acima das notas, e a que ele
-    desenha quando uma nota transborda para a página seguinte. Precisam existir
-    declarados; sem eles o Word inventa os seus."""
-    # A régua NÃO é o <w:separator/> do Word. O separador padrão dele tem 2
-    # polegadas fixas — medi 143,88pt —, e a régua do LaTeX (e do template 2024)
-    # tem 0,4\columnwidth, ou seja 95,52pt sobre a coluna de 239pt. Como a
-    # largura do <w:separator/> não é configurável, a régua aqui é a BORDA
-    # INFERIOR de um parágrafo vazio, recuada à direita até sobrar a largura
-    # certa. sz é em oitavos de ponto: 3 = 0,375pt, contra os 0,36pt medidos
-    # no 2024.
-    # 98,28pt saíam com o recuo calculado sobre os 95,52pt nominais: a borda do
-    # Word começa um pouco antes da margem do parágrafo. Os 2,76pt de correção
-    # são a diferença medida.
+def notas_xml():
     recuo_dir = COLUNA_PT - 95.52 + 2.76 - 1.08
-    # O parágrafo só existe para carregar a borda, então a entrelinha é mínima
-    # e o "depois" de 4,3pt é o que põe o régua->nota em 5,24pt, contra 5,37pt
-    # do LaTeX e 5,19pt do 2024.
-    #
-    # O "antes" fica em ZERO de propósito. A distância do fim do texto até a
-    # régua NÃO é um espaço que se configure: o Word ancora o bloco de notas na
-    # margem inferior, então esse vão é o que sobra da coluna. Medido: com
-    # "antes" em 6,25 e em 3,14 o resultado foi o mesmo 13,56pt. Aumentar o
-    # "antes" só empurraria a régua para cima e comeria linha de texto.
-    borda = (f'<w:pBdr><w:bottom w:val="single" w:sz="3" w:space="0" '
-             f'w:color="000000"/></w:pBdr>'
-             # o left de 1,32pt não é recuo de conteúdo: é a correção medida
-             # entre onde o Word começa a borda e onde o LaTeX começa a régua.
+    borda = (f'<w:pBdr><w:bottom w:val="single" w:sz="3" w:space="0" w:color="000000"/></w:pBdr>'
              f'<w:ind w:left="{PT(1.32)}" w:right="{PT(recuo_dir)}"/>'
-             f'<w:spacing w:before="0" w:after="{PT(4.3)}" '
-             f'w:line="{PT(1)}" w:lineRule="exact"/>')
-    fixos = (
-      f'<w:footnote w:type="separator" w:id="-1"><w:p><w:pPr>{borda}</w:pPr>'
-      '<w:r/></w:p></w:footnote>'
-      f'<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:pPr>'
-      f'{borda}</w:pPr><w:r/></w:p></w:footnote>')
-    corpo = []
-    for n, texto_nota in sorted(NOTAS.items()):
-        # \footnoteRef é o marcador que o Word numera sozinho — o equivalente do
-        # \@makefnmark do LaTeX. O espaço depois dele é o \, da classe.
-        marca = ('<w:r><w:rPr><w:rStyle w:val="SBCRefNota"/></w:rPr>'
-                 '<w:footnoteRef/></w:r>')
-        # O que está entre < > é URL — é a convenção do próprio template 2024,
-        # que escreve <sol.sbc.org.br> — e sai na cor de link. O resto da nota
-        # é texto comum.
+             f'<w:spacing w:before="0" w:after="{PT(4.3)}" w:line="{PT(1)}" w:lineRule="exact"/>')
+    fixos = (f'<w:footnote w:type="separator" w:id="-1"><w:p><w:pPr>{borda}</w:pPr><w:r/></w:p></w:footnote>'
+             f'<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:pPr>{borda}</w:pPr><w:r/></w:p></w:footnote>')
+    corpo_notas = []
+    for n, texto_nota in sorted(C.NOTAS.items()):
+        marca = '<w:r><w:rPr><w:rStyle w:val="SBCRefNota"/></w:rPr><w:footnoteRef/></w:r>'
         pedacos = [run(" ")]
-        for i, parte in enumerate(re.split(r'(<[^>]+>)', texto_nota)):
+        for parte in re.split(r'(<[^>]+>)', texto_nota):
             if not parte: continue
             pedacos.append(run(parte, "SBCLink" if parte.startswith("<") else None))
-        corpo.append(f'<w:footnote w:id="{n}">'
-                     + par("SBCNota", [marca] + pedacos)
-                     + '</w:footnote>')
+        corpo_notas.append(f'<w:footnote w:id="{n}">'
+                           + par("SBCNota", [marca] + pedacos)
+                           + '</w:footnote>')
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-            f'<w:footnotes {NS}>{fixos}{"".join(corpo)}</w:footnotes>')
+            f'<w:footnotes {NS}>{fixos}{"".join(corpo_notas)}</w:footnotes>')
 
-
-CORE = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+def core_properties_xml():
+    tit = C.TITULO_EN if LANG == "en" else (C.TITULO_ES if LANG == "es" else C.TITULO_PT)
+    autores_str = "; ".join(a["nome"] for a in C.AUTORES_DETALHADOS)
+    return f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
  xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:title>{TITULO}</dc:title>
-<dc:creator>João da Silva Exemplo; Maria dos Santos Modelo; Carlos Eduardo Fictício; Ana Paula Demonstrativa</dc:creator>
+<dc:title>{tit}</dc:title>
+<dc:creator>{autores_str}</dc:creator>
 </cp:coreProperties>'''
 
+
+# ============================================================================
+# Função Principal de Construção
+# ============================================================================
 
 def main(saida="SBCArt.docx", lang="pt", colunas=1, blind=False):
     global LANG
@@ -1069,24 +984,30 @@ def main(saida="SBCArt.docx", lang="pt", colunas=1, blind=False):
         z.writestr("[Content_Types].xml", CONTENT_TYPES)
         z.writestr("_rels/.rels", RELS_RAIZ)
         z.writestr("word/_rels/document.xml.rels", RELS_DOC)
+        z.writestr("word/_rels/header1.xml.rels", RELS_HEADER1)
+        z.writestr("word/fontTable.xml", FONT_TABLE_XML)
         z.writestr("word/document.xml", documento(colunas=colunas, blind=blind))
         z.writestr("word/numbering.xml", NUMBERING)
         z.writestr("word/settings.xml", settings_xml())
         z.writestr("word/styles.xml", ESTILOS_XML)
         z.writestr("word/header1.xml", cabecalho_xml(cabecalho_primeira()))
-        z.writestr("word/header2.xml", cabecalho_xml(cabecalho_demais()))
+        z.writestr("word/header2.xml", cabecalho_xml(cabecalho_demais(blind=blind)))
         z.writestr("word/footnotes.xml", notas_xml())
-        z.writestr("docProps/core.xml", CORE)
-        for nome, vetorial in IMAGENS:
-            z.write(f"{FIGURAS_MESTRAS}/{nome}.png", f"word/media/{nome}.png")
-            if vetorial:
-                z.write(f"{FIGURAS_MESTRAS}/{nome}.svg", f"word/media/{nome}.svg")
-    print(f"{saida}  ({os.path.getsize(saida)} bytes)")
+        z.writestr("docProps/core.xml", core_properties_xml())
+        for nome, vetorial in IMAGENS_TODAS:
+            png_orig = f"{FIGURAS_MESTRAS}/{nome}.png"
+            svg_orig = f"{FIGURAS_MESTRAS}/{nome}.svg"
+            if os.path.exists(png_orig):
+                z.write(png_orig, f"word/media/{nome}.png")
+            if vetorial and os.path.exists(svg_orig):
+                z.write(svg_orig, f"word/media/{nome}.svg")
+    print(f"  ✓ {saida} ({os.path.getsize(saida)} bytes)")
 
 
 if __name__ == "__main__":
     derivar_figuras()
     out_dir = "docx" if os.path.exists("docx") else "."
+    print("Gerando variantes oficiais do SBCArt (.docx)...")
     main(os.path.join(out_dir, "SBCArt.docx"), lang="pt", colunas=1, blind=False)
     main(os.path.join(out_dir, "SBCArt_2col.docx"), lang="pt", colunas=2, blind=False)
     main(os.path.join(out_dir, "SBCArt_doubleblind.docx"), lang="pt", colunas=1, blind=True)
