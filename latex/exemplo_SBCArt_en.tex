@@ -1,3 +1,10 @@
+% Official SBCArt Template Example (LaTeX) - English Version
+% Brazilian Computer Society (SBC)
+%
+% This document serves as the official manual of the SBCArt template and a working example.
+% It exercises digital accessibility features (PDF/UA), the matrix of configurations,
+% and the semantic structure required by SBC.
+%
 \documentclass[english,autoresTradicional]{SBCArt}
 
 \title{SBCArt: Guidelines and Manual for the New Official SBC Article Template}
@@ -14,10 +21,12 @@
     publicationAcronym={SBC 2026},
     idjems={12345},
     publicationYear=2026,
-    bibstyle=sbc,
+    bibstyle=sbc, % sbc (author-date, recommended default) or sbc-num (numerical)
   }
 
 %% Authors and Affiliations
+%% In 'doubleblind' (or 'anonymous') mode, these fields are automatically suppressed.
+%% ORCID identifiers are rendered in inline text format with direct hyperlinks [iD: 0000-...].
 \author
   {
     first=João,
@@ -68,8 +77,11 @@
 \institution{CPD}{Demonstrative Research Center (CPD)}
 
 %% Abstract and Keywords
+\resumo{Este artigo apresenta o novo modelo oficial de artigos da Sociedade Brasileira de Computação (SBCArt), concebido para ser moderno, ultrarrápido na compilação e estritamente aderente às diretrizes de acessibilidade digital (PDF/UA e diretrizes de acessibilidade da SBC). O template unifica o suporte a coluna simples e dupla, modalidades de revisão aberta e duplo-cega, bem como operação multilíngue (Português, Inglês e Espanhol). Demonstram-se os padrões de contraste tipográfico, fórmulas matemáticas assistivas, imagens com descrição textual obrigatória e a preservação integral dos metadados para indexação automática na SBC OpenLib e submissão no JEMS3.}
+
 \abstract{This paper presents SBCArt, the new official article template of the Brazilian Computer Society (SBC). Designed for modern academic publishing, fast compilation, and strict digital accessibility compliance (PDF/UA and SBC accessibility guidelines), SBCArt provides unified support for single- and two-column layouts, single- and double-blind peer review, and multilingual capabilities (Portuguese, English, and Spanish). We describe typographic contrast requirements, assistive mathematical formulas, mandatory descriptive alternative text for graphics, and complete metadata interoperability with the JEMS3 submission platform and the SBC OpenLib digital repository.}
 
+\palavraschave{SBCArt \sep Modelo de Artigo \sep Acessibilidade Digital \sep PDF/UA \sep JEMS3}
 \keywords{SBCArt \sep Article Template \sep Digital Accessibility \sep PDF/UA \sep JEMS3}
 
 %% Complementary Declarations
@@ -98,14 +110,14 @@ SBCArt eliminates the proliferation of divergent templates by consolidating all 
 \begin{enumerate}
   \item \textbf{Layout:} Support for \texttt{onecolumn} (single column, recommended default for accessibility) and \texttt{twocolumn} (traditional two-column layout).
   \item \textbf{Review Mode:} Support for \texttt{singleblind} (with author names, affiliations, and funding) and \texttt{doubleblind} (anonymous review, automatically stripping author names, affiliations, acknowledgments, and XMP metadata).
-  \item \textbf{Authorship:} Support for traditional horizontal author arrangement (\texttt{autoresTradicional} / \linebreak\texttt{authorsTraditional}, recommended base) with text ORCID links, numbered superscripts, and block affiliations.
+  \item \textbf{Authorship:} Support for traditional horizontal author arrangement (\texttt{autoresTradicional} / \linebreak\texttt{authorsTraditional}, recommended base) with text ORCID links, numbered superscripts, and block affiliations, and \texttt{autoresEmLinha} (linear mode).
   \item \textbf{Languages:} Native support for English (\texttt{english}), Portuguese (\texttt{portuguese}), and Spanish (\texttt{spanish}), adjusting hyphenation, section labels, and license notices.
-  \item \textbf{Typography:} Accessible sans-serif family (\texttt{sans}, default) based on Nimbus Sans / Helvetica, and serif family (\texttt{serif}) based on Times.
+  \item \textbf{Typography:} Accessible sans-serif family (\texttt{sans}, default) based on Nimbus Sans / Helvetica (metric equivalent of Arial), and serif family (\texttt{serif}) based on Times.
 \end{enumerate}
 
 Authors configure their document simply by passing options to the document class:
 \begin{verbatim}
-\documentclass[english,autoresTradicional]{SBCArt}
+\documentclass[onecolumn,singleblind,english,autoresTradicional]{SBCArt}
 \end{verbatim}
 
 \section{Digital Accessibility Guidelines and Legal Standards}
@@ -114,7 +126,7 @@ SBCArt is designed in strict compliance with Brazilian and international accessi
 \begin{itemize}
   \item \textbf{Brazilian National Legislation}: Brazilian Inclusion Law (LBI -- Law No. 13.146/2015, Arts. 42 and 67), Federal Decree No. 5.296/2004, and Electronic Government Accessibility Model (eMAG -- Ordinance SEDGGD/ME No. 5.801/2020);
   \item \textbf{Brazilian Technical Standards}: ABNT NBR 17225 (\emph{Accessibility in Digital Documents -- PDF Format}) and ABNT NBR 9050 (\emph{Universal Design Principles});
-  \item \textbf{International Standards}: W3C Web Content Accessibility Guidelines (WCAG 2.2, Levels AA and AAA success criteria), ISO 14289-1 (PDF/UA-1), ISO 32000-1 (PDF), US Section 508 of the Rehabilitation Act, and European Standard EN 301 549;
+  \item \textbf{International Standards}: W3C Web Content Accessibility Guidelines (WCAG 2.2, Levels AA and AAA success criteria), ISO 14289-1 (PDF/UA-1), ISO 32000-1 (PDF Specification), US Section 508 of the Rehabilitation Act, and European Standard EN 301 549;
   \item \textbf{SBC Accessibility Guidelines}: Digital accessibility recommendations and requirements established by the Brazilian Computer Society.
 \end{itemize}
 
@@ -135,12 +147,19 @@ Formulas compiled via \LaTeX\ incorporate accessibility annotations using the \t
   E = m c^2 + \int_{0}^{\infty} \psi(x) \, dx
 \end{equation}
 
+\subsection{Language Switching in Text}
+Foreign-language passages must be semantically tagged with Babel's command \texttt{\string\foreignlanguage}\allowbreak\texttt{\{portuguese\}\{...\}}. This instructs voice synthesizers to switch pronunciation to the correct language, as in \foreignlanguage{portuguese}{computação científica}.
+
 \subsection{Semantic Callout Boxes}
 To emphasize core findings, definitions, examples, and warnings without breaking the assistive linear reading flow, SBCArt provides lightweight native callout environments featuring institutional sidebars and soft background shading:
 
 \begin{takeaway}[Key Takeaway: Editorial Design and Accessibility]
 The SBCArt template combines modern editorial design with strict WCAG 2.2 AAA and PDF/UA-1 compliance. Semantic callout boxes and the institutional abstract frame enhance the reading experience without affecting compilation speed.
 \end{takeaway}
+
+\begin{definition}[Digital Accessibility in Scientific Documents]
+A set of layout, semantic structuring, and contrast practices ensuring unrestricted access to technical knowledge for people with visual, motor, or cognitive disabilities, adhering to ABNT NBR 17225 and ISO 14289-1.
+\end{definition}
 
 \begin{example}[Multichannel Redundancy in Data Visualizations]
 In line charts, combine distinct stroke styles (solid, dashed, dotted) and geometric markers (circles, triangles, squares) with color, ensuring clarity in grayscale print or for readers with color vision deficiencies.
@@ -159,19 +178,17 @@ All figures must include concise and descriptive alternative text via \verb|\fig
 
 \noindent\textbf{Hover Tooltip Behavior:} In addition to embedding the accessible \texttt{/TU} (Text/Tooltip) attribute read by screen synthesizers, \verb|\figuraacessivel| renders a floating hover popup in compliant PDF readers (Adobe Acrobat, PDF-XChange, and modern web browsers) when the pointer rests over the image.
 
-\begin{figure}[htbp]
+\begin{figure}[!tb]
   \centering
-  \figuraacessivel{Page layout diagram showing A4 paper dimensions with 17.5mm lateral margins, 27mm top margin, and 24mm bottom margin.}{width=0.85\linewidth}{figuras/page-layout}
+  \figuraacessivel{Page layout diagram showing A4 paper dimensions with 17.5mm lateral margins, 27mm top margin, and 24mm bottom margin.}{height=5.0cm,keepaspectratio}{figuras/page-layout}
   \caption{SBCArt page layout and dimension specification (hover pointer to view alternative text).}
   \label{fig:layout}
 \end{figure}
 
-Data visualizations must use redundant encoding (varying dashes, line widths, and distinct point markers) in addition to color:
-
-\begin{figure}[htbp]
+\begin{figure}[!tb]
   \centering
-  \figuraacessivel{Comparative growth chart of mathematical functions displaying linear, quadratic, and logarithmic curves with distinct line styles and markers.}{width=0.85\linewidth}{figuras/graph-functions}
-  \caption{Mathematical complexity functions with redundant visual encoding.}
+  \sbcimage[width=0.70\linewidth]{figuras/graph-functions}{Comparative growth chart of mathematical functions displaying linear, quadratic, and logarithmic curves with distinct line styles and markers.}
+  \caption{Mathematical complexity functions with redundant visual encoding (inserted via \string\sbcimage).}
   \label{fig:grafico}
 \end{figure}
 
@@ -179,24 +196,25 @@ Tables must follow semantic conventions without vertical rules:
 
 \begin{table}[htbp]
   \centering
-  \caption{Accessibility contrast ratios in SBCArt elements.}
-  \label{tab:contraste}
-  \begin{tabular}{llcc}
+  \begin{tabular}{@{}lll@{}}
     \toprule
-    Element & Hex Color & Contrast Ratio & WCAG Level \\
+    \textbf{Editorial Feature} & \textbf{SBCArt Option} & \textbf{Default} \\
     \midrule
-    Body text & \#000000 & 21.0:1 & AAA \\
-    Subtitles & \#6E6E6E & 5.9:1 & AA \\
-    Hyperlinks & \#1051C1 & 6.4:1 & AA \\
+    Column Layout & \texttt{onecolumn} / \texttt{twocolumn} & \texttt{onecolumn} \\
+    Review Mode & \texttt{singleblind} / \texttt{doubleblind} & \texttt{singleblind} \\
+    Primary Language & \texttt{portuguese} / \texttt{english} / \texttt{spanish} & \texttt{portuguese} \\
+    Typographic Family & \texttt{sans} / \texttt{serif} & \texttt{sans} \\
     \bottomrule
   \end{tabular}
+  \caption{Summary of the parameterization matrix for the SBCArt class.}
+  \label{tab:matriz}
 \end{table}
 
 \section{Accessible Algorithms and Pseudocode}
 
 SBCArt natively bundles \texttt{algorithm} and \texttt{algpseudocode}, optimized for zero-overhead compilation and automated localization. Algorithms should provide line numbering and semantic keywords to maximize screen-reader navigation, as illustrated in Algorithm~\ref{alg:bfs_en}.
 
-\begin{algorithm}[H]
+\begin{algorithm}[htbp]
   \caption{Breadth-First Search with Predecessor Tracking (BFS)}\label{alg:bfs_en}
   \begin{algorithmic}[1]
     \Require Graph $G = (V, E)$, root vertex $s \in V$
@@ -221,19 +239,17 @@ SBCArt natively bundles \texttt{algorithm} and \texttt{algpseudocode}, optimized
   \end{algorithmic}
 \end{algorithm}
 
-\section{Citations and References}
+\section{Citations and JEMS3 Metadata}
 
-SBCArt supports author-date citations (\texttt{sbc.bst}, default) as well as numerical citations (\texttt{sbc-num.bst}). Citations can be formatted using \verb|\cite|~\cite{Knuth:96} or textual mentions.
+SBCArt supports author-date citations (\texttt{sbc.bst}, default) as well as numerical citations (\texttt{sbc-num.bst}). Citations can be formatted using \verb|\cite|~\cite{Knuth:96,floats2014}, conference proceedings~\cite{alves03:simi}, and book chapters~\cite{bobaoglu93:concepts}.
 
-\section{Conclusion}
+XMP metadata is encoded with template version \texttt{1.0}, ensuring immediate validation on JEMS3 upload. Automated reference extraction by the platform is guaranteed by invisible structural markers at the beginning and end of the bibliography section, printed via \mbox{\texttt{\string\SBCprintbibliography}}.
 
-SBCArt establishes an accessible and modern benchmark for Brazilian scientific publishing in Computer Science, bridging academic rigor with universal digital inclusion.
+\SBCprintbibliography
 
-\bibliography{bibliografia}
-
-\appendix
+\apendice
 \section{Supplementary Submission Guidelines}
 
-Supplementary documentation, detailed replication protocols, and mathematical proofs developed by the authors may be organized in appendix sections (\verb|\appendix|). For third-party official instruments, institutional review board approvals, or survey questionnaires, use \verb|\anexo|.
+Supplementary documentation, detailed replication protocols, and mathematical proofs developed by the authors may be organized in appendix sections (\verb|\apendice|). For third-party official instruments, institutional review board approvals, or survey questionnaires, use \verb|\anexo|.
 
 \end{document}

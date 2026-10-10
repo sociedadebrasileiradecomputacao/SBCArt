@@ -767,10 +767,10 @@ def corpo(colunas=1, blind=False):
                         else "\\figuraacessivel{Descrição clara da imagem}{largura}{arquivo}")
             p.append(codigo_bloco(code_fig))
             p.append(figura1(colunas))
-            if LANG != "es":
-                texto("Dados quantitativos em figuras devem combinar cor com traços variados e marcadores geométricos distintos:" if LANG == "pt"
-                      else "Data visualizations must use redundant encoding (varying dashes, line widths, and distinct point markers) in addition to color:", primeiro=True)
-                p.append(figura2(colunas))
+            texto("Dados quantitativos em figuras devem combinar cor com traços variados e marcadores geométricos distintos:" if LANG == "pt"
+                  else "Data visualizations must use redundant encoding (varying dashes, line widths, and distinct point markers) in addition to color:" if LANG == "en"
+                  else "Los datos cuantitativos en figuras deben combinar color con trazos variados y marcadores geométricos distintos:", primeiro=True)
+            p.append(figura2(colunas))
             texto("Tabelas devem ser estruturadas de forma limpa, priorizando cabeçalhos explícitos e dispensando linhas verticais:" if LANG == "pt"
                   else "Tables must follow semantic conventions without vertical rules:" if LANG == "en"
                   else "Las tablas deben estructurarse sin líneas verticales:", primeiro=True)

@@ -258,6 +258,18 @@
 \setlength{\cmidrulewidth}{0.3pt}
 \RequirePackage{float}
 
+%% Parâmetros calibrados para posicionamento de floats (evita páginas e colunas vazias)
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{4}
+
 \RequirePackage{algorithm}
 \RequirePackage{algpseudocode}
 
@@ -436,6 +448,7 @@
 }
 
 \raggedbottom
+\AtBeginDocument{\raggedbottom}
 \setlength{\intextsep}{9pt}
 \setlength{\textfloatsep}{12pt}
 \setlength{\floatsep}{12pt}
@@ -1057,7 +1070,12 @@
 \newlength{\sbc@afterTitle}      \setlength{\sbc@afterTitle}{6pt}
 \newlength{\sbc@afterSubtitle}   \setlength{\sbc@afterSubtitle}{11.12pt}
 \newlength{\sbc@afterAuthors}    \setlength{\sbc@afterAuthors}{7.48pt}
-\newlength{\sbc@afterBlock}      \setlength{\sbc@afterBlock}{10.1pt}
+\newlength{\sbc@afterBlock}
+\if@sbcart@twocolumn
+  \setlength{\sbc@afterBlock}{5pt}
+\else
+  \setlength{\sbc@afterBlock}{10.1pt}
+\fi
 
 \newcommand{\@sbc@defaultsdocabecalho}{%
   \ifx\@sbc@shorttitle\@empty \global\let\@sbc@shorttitle\@title \fi

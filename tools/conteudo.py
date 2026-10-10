@@ -274,7 +274,10 @@ SECOES_EN = [
     ("3.3  Assistive Mathematical Formulas", 2, [
         "Formulas compiled via LaTeX incorporate accessibility annotations using the axessibility package, enabling screen readers to vocalize mathematical structures properly:",
     ]),
-    ("3.4  Semantic Callout Boxes", 2, [
+    ("3.4  Language Switching in Text", 2, [
+        "Text passages in foreign languages must be semantically tagged in the document. This instructs voice synthesizers to switch pronunciation to the correct language, as in computação científica.",
+    ]),
+    ("3.5  Semantic Callout Boxes", 2, [
         "To emphasize core findings, definitions, examples, and warnings without breaking the assistive linear reading flow, "
         "SBCArt provides lightweight native callout environments featuring institutional sidebars and soft background shading:",
     ]),
@@ -287,13 +290,10 @@ SECOES_EN = [
         "SBCArt natively bundles algorithm and algpseudocode, optimized for zero-overhead compilation and automated localization. "
         "Algorithms should provide line numbering and semantic keywords to maximize screen-reader navigation, as illustrated in Algorithm 1.",
     ]),
-    ("6  Citations and References", 1, [
-        "SBCArt supports author-date citations (sbc.bst, default) as well as numerical citations (sbc-num.bst). "
-        "Citations can be formatted using \\cite (Knuth, 1996) or textual mentions.",
-    ]),
-    ("7  Conclusion", 1, [
-        "SBCArt establishes an accessible and modern benchmark for Brazilian scientific publishing in Computer Science, "
-        "bridging academic rigor with universal digital inclusion.",
+    ("6  Citations and JEMS3 Metadata", 1, [
+        "SBCArt adopts the ABNT author-date citation format by default, exemplified by Knuth (1996), recommended to minimize continuous eye fatigue between text body and references. If the program committee requires numerical citations, set bibstyle=sbc-num in the metadata declaration.",
+        "In-text citation examples: foundational references (Knuth, 1996; Floats, 2014), conference proceedings (Alves, 2003), and topical book chapters (Babaoglu and Marzullo, 1993).",
+        "XMP metadata is encoded with template version 1.0, ensuring immediate validation on JEMS3 upload. Automated reference extraction by the platform is guaranteed by invisible structural markers at the beginning and end of the bibliography section.",
     ]),
 ]
 
@@ -321,21 +321,25 @@ ITENS_CONTRASTE_EN = [
 CAIXAS_EN = [
     ("destaque", "Key Takeaway: Editorial Design and Accessibility",
      "The SBCArt template combines modern editorial design with strict WCAG 2.2 AAA and PDF/UA-1 compliance. Semantic callout boxes and the institutional abstract frame enhance the reading experience without affecting compilation speed."),
+    ("definicao", "Definition: Digital Accessibility in Scientific Documents",
+     "A set of layout, semantic structuring, and contrast practices ensuring unrestricted access to technical knowledge for people with visual, motor, or cognitive disabilities, adhering to ABNT NBR 17225 and ISO 14289-1."),
     ("exemplo", "Multichannel Redundancy in Data Visualizations",
      "In line charts, combine distinct stroke styles (solid, dashed, dotted) and geometric markers (circles, triangles, squares) with color, ensuring clarity in grayscale print or for readers with color vision deficiencies."),
     ("aviso", "Double-Blind Evaluation Notice",
      "When preparing papers under the doubleblind option, authors must omit their names, direct affiliations, acknowledgments to identified grants, and self-identifying first-person citations."),
 ]
 
-TABELA_EN = [
-    [("Element", "left"), ("Hex Color", "left"), ("Contrast Ratio", "center"), ("WCAG Level", "center")],
-    [("Body text", "left"), ("#000000", "left"), ("21.0:1", "center"), ("AAA", "center")],
-    [("Subtitles", "left"), ("#6E6E6E", "left"), ("5.9:1", "center"), ("AA", "center")],
-    [("Hyperlinks", "left"), ("#1051C1", "left"), ("6.4:1", "center"), ("AA", "center")],
+TABELA_MATRIZ_EN = [
+    [("Editorial Feature", "left"), ("SBCArt Option", "left"), ("Default", "left")],
+    [("Column Layout", "left"), ("onecolumn / twocolumn", "left"), ("onecolumn", "left")],
+    [("Review Mode", "left"), ("singleblind / doubleblind", "left"), ("singleblind", "left")],
+    [("Primary Language", "left"), ("portuguese / english / spanish", "left"), ("portuguese", "left")],
+    [("Typographic Family", "left"), ("sans / serif", "left"), ("sans", "left")],
 ]
-LEGENDA_TAB1_EN = "Accessibility contrast ratios in SBCArt elements."
+TABELA_EN = TABELA_MATRIZ_EN
+LEGENDA_TAB1_EN = "Summary of the parameterization matrix for the SBCArt class."
 LEGENDA_FIG1_EN = "SBCArt page layout and dimension specification (hover pointer to view alternative text)."
-LEGENDA_FIG2_EN = "Mathematical complexity functions with redundant visual encoding."
+LEGENDA_FIG2_EN = "Mathematical complexity functions with redundant visual encoding (inserted via \\sbcimage)."
 
 ALGORITMO_BFS_EN = [
     "1:  Require: Graph G = (V, E), root vertex s ∈ V",
@@ -378,12 +382,12 @@ SECOES_ES = [
         "para modernizar esta infraestructura editorial, garantizando documentos inclusivos, elegantes y mantenibles.",
         "El modelo se distribuye en dos versiones rigurosamente equivalentes: en LaTeX (SBCArt.cls) y en Microsoft Word (SBCArt.docx). "
         "Ambas versiones comparten los mismos principios visuales, tipografía de alto contraste, orden lógico de lectura asistiva y "
-        "soporte para la extracción de metadados editoriales.",
+        "soporte para la extracción de metadatos editoriales.",
     ]),
-    ("2  La Matriz de Variaciones", 1, [
-        "SBCArt consolida en un único paquete las siguientes configuraciones:",
+    ("2  La Matriz de Variaciones del SBCArt", 1, [
+        "SBCArt consolida en un único paquete las siguientes dimensiones editoriales:",
     ]),
-    ("3  Pautas de Accesibilidad Digital y Normas Legales", 1, [
+    ("3  Pautas y Normas de Accesibilidad Digital", 1, [
         "El modelo SBCArt fue concebido en estricta conformidad con las normas y legislaciones nacionales e internacionales de accesibilidad:",
     ]),
     ("3.1  Disposición de Autores y Afiliaciones", 2, [
@@ -391,11 +395,16 @@ SECOES_ES = [
         "Los nombres de los autores se disponen horizontalmente de forma elegante, seguidos directamente de sus respectivas instituciones y correos electrónicos, "
         "combinando armonía visual y trazabilidad académica completa.",
     ]),
-    ("3.2  Contraste Tipográfico y Fórmulas", 2, [
-        "Subtítulos en gris (#6E6E6E, 5.9:1) y enlaces en azul institucional (#1051C1, 6.4:1) con subrayado obligatorio. "
+    ("3.2  Colores y Contraste Tipográfico", 2, [
+        "Subtítulos en gris (#6E6E6E, 5.9:1) y enlaces en azul institucional (#1051C1, 6.4:1) con subrayado obligatorio.",
+    ]),
+    ("3.3  Fórmulas Matemáticas Asistivas", 2, [
         "Las fórmulas matemáticas incorporan anotaciones accesibles mediante axessibility:",
     ]),
-    ("3.3  Cajas de Destacado Semánticas", 2, [
+    ("3.4  Cambio de Idioma en el Texto", 2, [
+        "Los fragmentos en idioma extranjero deben señalarse semánticamente en el texto. Esto orienta a los sintetizadores de voz para cambiar la pronunciación al idioma correcto, como en la expresión computação científica.",
+    ]),
+    ("3.5  Cajas de Destacado Semánticas", 2, [
         "Para resaltar definiciones, ejemplos, advertencias y conclusiones clave manteniendo la fluidez de lectura asistiva, "
         "el modelo ofrece cajas semánticas de alto contraste:",
     ]),
@@ -404,12 +413,14 @@ SECOES_ES = [
         "Comportamiento Hover: Además del atributo accesible /TU (Text/Tooltip) leído por sintetizadores de voz, "
         "\\figuraacessivel genera un cuadro informativo flotante (hover tooltip) al pasar el cursor sobre la figura en visores de PDF compatibles.",
     ]),
-    ("5  Algoritmos e Pseudocódigo Accesible", 1, [
+    ("5  Algoritmos y Pseudocódigo Accesible", 1, [
         "El modelo incluye soporte nativo a los paquetes algorithm y algpseudocode, configurados para alto rendimiento y localización automática. "
         "Para optimizar la navegación con lectores de pantalla, se recomienda la numeración de líneas y palabras clave estructuradas, como en el Algoritmo 1.",
     ]),
-    ("6  Conclusión", 1, [
-        "SBCArt establece un estándar accesible y moderno para las publicaciones científicas de la Sociedad Brasileña de Computación.",
+    ("6  Citas y Metadatos de JEMS3", 1, [
+        "El modelo SBCArt adopta por defecto el sistema de citación autor-fecha de la ABNT, ejemplificado por Knuth (1996), recomendado para reducir el desplazamiento visual continuo. Si el comité exige formato numérico, basta declarar bibstyle=sbc-num en los metadatos.",
+        "Ejemplos de citas en el texto: obras de referencia (Knuth, 1996; Floats, 2014), artículos en congresos (Alves, 2003) y capítulos de libros (Babaoglu y Marzullo, 1993).",
+        "Los metadados en formato XMP se guardan con la versión de plantilla 1.0, garantizando validación inmediata en JEMS3. La extracción automática de referencias por la plataforma está asegurada mediante marcadores estructurales invisibles generados al inicio y al final de la sección bibliográfica.",
     ]),
 ]
 
@@ -437,21 +448,25 @@ ITENS_CONTRASTE_ES = [
 CAIXAS_ES = [
     ("destaque", "Destacado: Diseño Editorial y Accesibilidad",
      "El modelo SBCArt combina elegancia visual con estricto cumplimiento de WCAG 2.2 AAA y PDF/UA-1. Cajas de destacado semánticas y el resumen institucional enriquecen la lectura sin afectar la compilación."),
+    ("definicao", "Definición: Accesibilidad Digital en Documentos Científicos",
+     "Conjunto de prácticas de diagramación, estructuración semántica y contraste que aseguran el acceso irrestrito al conocimiento técnico para personas con discapacidad visual, motora o cognitiva, en conformidad con ABNT NBR 17225 e ISO 14289-1."),
     ("exemplo", "Redundancia Multicanal en Gráficos",
      "En gráficos de líneas y dispersión, combine color con patrones de trazo (continuo, punteado) y marcadores geométricos, garantizando legibilidad en blanco y negro o para personas con daltonismo."),
-    ("aviso", "Aviso de Evaluación Anónima",
+    ("aviso", "Aviso de Evaluación Ética",
      "En envíos bajo la modalidad doubleblind, omita los nombres de los autores, instituciones, agradecimientos específicos y citas en primera persona para preservar el anonimato."),
 ]
 
-TABELA_ES = [
-    [("Elemento", "left"), ("Color Hex", "left"), ("Contraste", "center"), ("Nivel WCAG", "center")],
-    [("Texto principal", "left"), ("#000000", "left"), ("21.0:1", "center"), ("AAA", "center")],
-    [("Subtítulos", "left"), ("#6E6E6E", "left"), ("5.9:1", "center"), ("AA", "center")],
-    [("Enlaces", "left"), ("#1051C1", "left"), ("6.4:1", "center"), ("AA", "center")],
+TABELA_MATRIZ_ES = [
+    [("Recurso Editorial", "left"), ("Opción SBCArt", "left"), ("Por Defecto", "left")],
+    [("Diseño de Columnas", "left"), ("onecolumn / twocolumn", "left"), ("onecolumn", "left")],
+    [("Modalidad de Evaluación", "left"), ("singleblind / doubleblind", "left"), ("singleblind", "left")],
+    [("Idioma Primario", "left"), ("portuguese / english / spanish", "left"), ("spanish", "left")],
+    [("Familia Tipográfica", "left"), ("sans / serif", "left"), ("sans", "left")],
 ]
-LEGENDA_TAB1_ES = "Niveles de contraste en el modelo SBCArt."
+TABELA_ES = TABELA_MATRIZ_ES
+LEGENDA_TAB1_ES = "Resumen de la matriz de parametrización de la clase SBCArt."
 LEGENDA_FIG1_ES = "Diseño y márgenes de página del modelo SBCArt (pase el cursor para ver el texto alternativo)."
-LEGENDA_FIG2_ES = "Demostración de gráfico accesible con codificación redundante en trazos y marcadores."
+LEGENDA_FIG2_ES = "Demostración de gráfico accesible con codificación redundante en trazos y marcadores (insertado mediante \\sbcimage)."
 
 ALGORITMO_BFS_ES = [
     "1:  Require: Grafo G = (V, E), vértice raíz s ∈ V",

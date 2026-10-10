@@ -195,23 +195,23 @@ Todas as figuras inseridas no artigo devem ser acompanhadas de texto alternativo
 
 Caso o autor tente inserir uma figura sem descrição textual, a classe emitirá um erro fatal de compilação, impedindo a submissão de artigos inacessíveis.
 
-\begin{figure}[!h]
+\begin{figure}[htbp]
   \centering
-  \figuraacessivel{Diagrama esquemático do layout da página A4 no SBCArt, ilustrando a mancha centralizada de 175 por 246 milímetros e as margens superior de 27 milímetros e laterais de 17,5 milímetros.}{width=0.85\linewidth}{figuras/page-layout}
+  \figuraacessivel{Diagrama esquemático do layout da página A4 no SBCArt, ilustrando a mancha centralizada de 175 por 246 milímetros e as margens superior de 27 milímetros e laterais de 17,5 milímetros.}{height=5.0cm,keepaspectratio}{figuras/page-layout}
   \caption{Esquema visual da geometria de página do modelo SBCArt (passe o mouse para ver o texto alternativo).}
   \label{fig:layout}
 \end{figure}
 
-\begin{figure}[!h]
+\begin{figure}[htbp]
   \centering
-  \sbcimage[width=0.85\linewidth]{figuras/graph-functions}{Gráfico de linhas com redundância de canal: linha contínua azul com círculos representando complexidade linear; linha tracejada vermelha com quadrados representando complexidade quadrática; e linha pontilhada verde com triângulos representando complexidade logarítmica.}
+  \sbcimage[width=0.70\linewidth]{figuras/graph-functions}{Gráfico de linhas com redundância de canal: linha contínua azul com círculos representando complexidade linear; linha tracejada vermelha com quadrados representando complexidade quadrática; e linha pontilhada verde com triângulos representando complexidade logarítmica.}
   \caption{Demonstração de gráfico acessível com traços e marcadores geométricos distintos para cada série, além do uso de cor (inserido via \string\sbcimage).}
   \label{fig:grafico}
 \end{figure}
 
 Tabelas devem ser estruturadas de forma limpa, priorizando cabeçalhos explícitos e dispensando linhas verticais:
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \begin{tabular}{@{}lll@{}}
     \toprule
@@ -233,7 +233,7 @@ O SBCArt inclui suporte nativo aos pacotes \texttt{algorithm} e \texttt{algpseud
 
 Para maximizar a acessibilidade cognitiva e a leitura sequencial por tecnologias assistivas, recomenda-se o uso de numeração de linhas explícita e palavras-chave estruturadas, como exemplificado no Algoritmo~\ref{alg:bfs}.
 
-\begin{algorithm}[H]
+\begin{algorithm}[htbp]
   \caption{Busca em Largura com Gravação de Predecessores (BFS)}\label{alg:bfs}
   \begin{algorithmic}[1]
     \Require Grafo $G = (V, E)$, vértice raiz $s \in V$
