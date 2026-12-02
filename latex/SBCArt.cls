@@ -135,7 +135,7 @@
 \RequirePackage{geometry}
 \geometry{
   headsep      = 8.04pt,
-  headheight   = 28pt,
+  headheight   = 34pt,
   columnsep    = 18pt,
   footskip     = 18pt,
   left         = 17.5mm,
@@ -151,15 +151,15 @@
 
 %% Carregamento do Babel com suporte multilíngue
 \if@sbcart@english
-  \RequirePackage[brazilian,spanish,english]{babel}
+  \RequirePackage[brazilian,spanish,main=english]{babel}
   \newcommand*{\@sbc@lang}{en}
   \newcommand*{\@sbc@shortlang}{en}
 \else\if@sbcart@spanish
-  \RequirePackage[brazilian,english,spanish]{babel}
+  \RequirePackage[brazilian,english,main=spanish]{babel}
   \newcommand*{\@sbc@lang}{es}
   \newcommand*{\@sbc@shortlang}{es}
 \else
-  \RequirePackage[english,spanish,brazilian]{babel}
+  \RequirePackage[english,spanish,main=brazilian]{babel}
   \newcommand*{\@sbc@lang}{pt-BR}
   \newcommand*{\@sbc@shortlang}{pt}
 \fi\fi
@@ -198,10 +198,10 @@
 \renewcommand\large{\fontsize{12.5}{15}\selectfont}
 \renewcommand\Large{\fontsize{15}{18}\selectfont}
 \renewcommand\LARGE{\fontsize{18}{22}\selectfont}
-\normalsize
+\normalfont\normalsize
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% CORES, ACESSIBILIDADE E LINKS (WCAG 2.2 / ABNT 17225)
+%% CORES, GRÁFICOS, TABELAS, ACESSIBILIDADE E LINKS (WCAG 2.2 / ABNT 17225)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage{xcolor}
 \definecolor{sbc@url}{HTML}{1051C1}        % 6.4:1 sobre branco (Alto Contraste WCAG AAA)
@@ -213,6 +213,27 @@
 \definecolor{sbc@boxbg}{HTML}{F8FAFC}      % Fundo suave de destaque (Slate 50, contraste >20:1)
 \definecolor{sbc@cinzaborda}{HTML}{CBD5E1} % Filete divisório refinado (Slate 300)
 \definecolor{sbc@cinzaescuro}{HTML}{475569}% Cinza ardósia para observações (Slate 600)
+
+%% Carregar graphicx, booktabs e float ANTES de hyperref evita destinos duplicados
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\heavyrulewidth}{0.8pt}
+\setlength{\lightrulewidth}{0.4pt}
+\setlength{\cmidrulewidth}{0.3pt}
+\RequirePackage{float}
+
+%% Parâmetros calibrados para posicionamento de floats (evita páginas e colunas vazias)
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{4}
 
 \RequirePackage{hyperref}
 \hypersetup{
@@ -247,31 +268,12 @@
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% FIGURAS E TABELAS ACESSÍVEIS
+%% ALGORITMOS E FIGURAS ACESSÍVEIS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\RequirePackage{graphicx}
-\RequirePackage{pdfcomment}
-\RequirePackage{booktabs}
-\renewcommand{\arraystretch}{1.18}
-\setlength{\heavyrulewidth}{0.8pt}
-\setlength{\lightrulewidth}{0.4pt}
-\setlength{\cmidrulewidth}{0.3pt}
-\RequirePackage{float}
-
-%% Parâmetros calibrados para posicionamento de floats (evita páginas e colunas vazias)
-\renewcommand{\topfraction}{0.90}
-\renewcommand{\bottomfraction}{0.80}
-\renewcommand{\textfraction}{0.10}
-\renewcommand{\floatpagefraction}{0.75}
-\renewcommand{\dbltopfraction}{0.90}
-\renewcommand{\dblfloatpagefraction}{0.75}
-\setcounter{topnumber}{4}
-\setcounter{bottomnumber}{3}
-\setcounter{totalnumber}{6}
-\setcounter{dbltopnumber}{4}
-
+%% algorithm deve ser carregado DEPOIS de hyperref (e float antes de hyperref)
 \RequirePackage{algorithm}
 \RequirePackage{algpseudocode}
+\providecommand*{\toclevel@algorithm}{0}
 
 \if@sbcart@english
   \floatname{algorithm}{Algorithm}
@@ -287,6 +289,43 @@
   \renewcommand{\algorithmicensure}{\textbf{Saída:}}
 \fi\fi
 
+%% Tooltip nativo de PDF (/TU) sem dependência de pdfcomment/soulutf8
+\newsavebox{\@sbc@imgbox}
+\newcount\@sbc@tooltipcnt
+\@sbc@tooltipcnt=0\relax
+\newcommand{\@sbc@tooltip}[2]{%
+  \leavevmode
+  \global\advance\@sbc@tooltipcnt by 1\relax
+  \sbox{\@sbc@imgbox}{#1}%
+  \pdfstringdef\@sbc@alt@pdf{#2}%
+  \ifdefined\pdfannot
+    \pdfannot width \wd\@sbc@imgbox height \ht\@sbc@imgbox depth \dp\@sbc@imgbox {%
+      /Subtype /Widget
+      /TU (\@sbc@alt@pdf)
+      /T (sbc-tooltip-\the\@sbc@tooltipcnt)
+      /C [ ]
+      /FT /Btn
+      /F 768
+      /Ff 65536
+      /H /N
+      /BS << /W 0 >>
+    }%
+  \else\ifdefined\pdfextension
+    \pdfextension annot width \wd\@sbc@imgbox height \ht\@sbc@imgbox depth \dp\@sbc@imgbox {%
+      /Subtype /Widget
+      /TU (\@sbc@alt@pdf)
+      /T (sbc-tooltip-\the\@sbc@tooltipcnt)
+      /C [ ]
+      /FT /Btn
+      /F 768
+      /Ff 65536
+      /H /N
+      /BS << /W 0 >>
+    }%
+  \fi\fi
+  \usebox{\@sbc@imgbox}%
+}
+
 %% \figuraacessivel{descrição}{opções}{arquivo}
 %% Toda figura requer texto alternativo (/TU e tooltip hover no leitor de PDF)
 \newcommand{\figuraacessivel}[3]{%
@@ -297,7 +336,7 @@
         {Toda figura requer descricao textual acessivel para leitores de tela (Diretrizes de Acessibilidade SBC).}%
     \fi
   \endgroup
-  \pdftooltip{\includegraphics[#2]{#3}}{#1}%
+  \@sbc@tooltip{\includegraphics[#2]{#3}}{#1}%
 }
 
 %% \sbcimage[opções]{arquivo}{descrição} — Equivalente direto e compatível com manual original

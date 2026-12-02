@@ -148,7 +148,7 @@ Formulas compiled via \LaTeX\ incorporate accessibility annotations using the \t
 \end{equation}
 
 \subsection{Language Switching in Text}
-Foreign-language passages must be semantically tagged with Babel's command \texttt{\string\foreignlanguage}\allowbreak\texttt{\{portuguese\}\{...\}}. This instructs voice synthesizers to switch pronunciation to the correct language, as in \foreignlanguage{portuguese}{computação científica}.
+Foreign-language passages should be tagged using Babel's \texttt{\string\foreignlanguage\{portuguese\}\{...\}} command. This instructs voice synthesizers to switch pronunciation to the correct language, as in \foreignlanguage{portuguese}{computação científica}.
 
 \subsection{Semantic Callout Boxes}
 To emphasize core findings, definitions, examples, and warnings without breaking the assistive linear reading flow, SBCArt provides lightweight native callout environments featuring institutional sidebars and soft background shading:
@@ -241,7 +241,9 @@ SBCArt natively bundles \texttt{algorithm} and \texttt{algpseudocode}, optimized
 
 \section{Citations and JEMS3 Metadata}
 
-SBCArt supports author-date citations (\texttt{sbc.bst}, default) as well as numerical citations (\texttt{sbc-num.bst}). Citations can be formatted using \verb|\cite|~\cite{Knuth:96,floats2014}, conference proceedings~\cite{alves03:simi}, and book chapters~\cite{bobaoglu93:concepts}.
+SBCArt supports author-date citations (\texttt{sbc.bst}, default) as well as numerical citations (\texttt{sbc-num.bst}).
+
+In-text citation examples using \verb|\cite|: reference works~\cite{Knuth:96,floats2014}, conference proceedings~\cite{alves03:simi}, and topical book chapters~\cite{bobaoglu93:concepts}.
 
 XMP metadata is encoded with template version \texttt{1.0}, ensuring immediate validation on JEMS3 upload. Automated reference extraction by the platform is guaranteed by invisible structural markers at the beginning and end of the bibliography section, printed via \mbox{\texttt{\string\SBCprintbibliography}}.
 
